@@ -1,286 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>算数アタック！ ｜ 学年選択</title>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --card-shadow: 0 8px 24px rgba(0,0,0,0.15);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html, body {
-    height: 100%;
-    font-family: 'M PLUS Rounded 1c', sans-serif;
-  }
-
-  body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(135deg,
-      #ff6b6b 0%,
-      #ff9f1c 16%,
-      #ffd166 32%,
-      #06d6a0 48%,
-      #2d9cdb 64%,
-      #6a5ce5 80%,
-      #c44ed8 100%);
-    background-size: 300% 300%;
-    animation: bgflow 18s ease infinite;
-    overflow-x: hidden;
-  }
-
-  @keyframes bgflow {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  /* floating deco */
-  .deco {
-    position: fixed;
-    font-size: 2.5rem;
-    opacity: 0.18;
-    animation: float 6s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .deco:nth-child(1) { top: 6%; left: 6%; animation-delay: 0s; font-size: 3.5rem; }
-  .deco:nth-child(2) { top: 12%; right: 8%; animation-delay: 1s; }
-  .deco:nth-child(3) { bottom: 14%; left: 10%; animation-delay: 2s; font-size: 4rem; }
-  .deco:nth-child(4) { bottom: 8%; right: 12%; animation-delay: 0.5s; }
-  .deco:nth-child(5) { top: 45%; left: 2%; animation-delay: 1.5s; font-size: 2rem; }
-  .deco:nth-child(6) { top: 50%; right: 3%; animation-delay: 2.5s; font-size: 3rem; }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-18px) rotate(8deg); }
-  }
-
-  /* ===== HEADER ===== */
-  header {
-    text-align: center;
-    padding: 2.2rem 1rem 1.4rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .header-title {
-    font-family: 'Kaisei Decol', serif;
-    font-size: clamp(2.2rem, 8vw, 4rem);
-    font-weight: 700;
-    color: white;
-    text-shadow: 4px 5px 0px rgba(0,0,0,0.18);
-    letter-spacing: 0.05em;
-  }
-
-  .header-title span {
-    display: inline-block;
-    animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-
-  .header-title span:nth-child(1) { animation-delay: 0.05s; }
-  .header-title span:nth-child(2) { animation-delay: 0.10s; }
-  .header-title span:nth-child(3) { animation-delay: 0.15s; }
-  .header-title span:nth-child(4) { animation-delay: 0.20s; }
-  .header-title span:nth-child(5) { animation-delay: 0.25s; }
-  .header-title span:nth-child(6) { animation-delay: 0.30s; }
-  .header-title span:nth-child(7) { animation-delay: 0.35s; }
-  .header-title span:nth-child(8) { animation-delay: 0.40s; }
-
-  @keyframes bounce-in {
-    0% { transform: translateY(-40px) scale(0.7); opacity: 0; }
-    100% { transform: translateY(0) scale(1); opacity: 1; }
-  }
-
-  .header-sub {
-    color: rgba(255,255,255,0.95);
-    font-size: 1.05rem;
-    margin-top: 0.5rem;
-    font-weight: 900;
-    letter-spacing: 0.15em;
-    text-shadow: 1px 2px 4px rgba(0,0,0,0.15);
-    opacity: 0;
-    animation: fade-up 0.6s ease 0.5s both;
-  }
-
-  @keyframes fade-up {
-    from { transform: translateY(14px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-
-  /* ===== MAIN GRID ===== */
-  main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem 1.2rem 2.5rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .grid {
-    width: 100%;
-    max-width: 760px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 1.4rem;
-  }
-
-  .card {
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(4px);
-    border-radius: 24px;
-    padding: 1.8rem 1rem;
-    text-align: center;
-    text-decoration: none;
-    color: #2d2d2d;
-    box-shadow: var(--card-shadow);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    border: 4px solid transparent;
-    opacity: 0;
-    animation: fade-up 0.55s ease both;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-    position: relative;
-    overflow: hidden;
-    min-height: 150px;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 7px;
-    background: var(--card-color);
-    border-radius: 24px 24px 0 0;
-  }
-
-  .card:hover {
-    transform: translateY(-8px) scale(1.04);
-    box-shadow: 0 16px 34px rgba(0,0,0,0.25);
-    border-color: var(--card-color);
-  }
-
-  .card:active { transform: scale(0.97); }
-
-  .card-emoji-row {
-    font-size: 2.6rem;
-    line-height: 1;
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.15));
-    transition: transform 0.2s ease;
-    letter-spacing: 0.05em;
-  }
-
-  .card:hover .card-emoji-row {
-    transform: scale(1.12) rotate(-4deg);
-  }
-
-  .card-grade {
-    font-size: 1.35rem;
-    font-weight: 900;
-    color: var(--card-color);
-    line-height: 1.2;
-  }
-
-  .card-grade small {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #999;
-    letter-spacing: 0.1em;
-    margin-top: 0.15em;
-  }
-
-  .grid .card:nth-child(1) { animation-delay: 0.15s; }
-  .grid .card:nth-child(2) { animation-delay: 0.25s; }
-  .grid .card:nth-child(3) { animation-delay: 0.35s; }
-  .grid .card:nth-child(4) { animation-delay: 0.45s; }
-  .grid .card:nth-child(5) { animation-delay: 0.55s; }
-  .grid .card:nth-child(6) { animation-delay: 0.65s; }
-
-  /* ===== FOOTER ===== */
-  footer {
-    text-align: center;
-    padding: 1.2rem;
-    font-size: 0.75rem;
-    color: rgba(255,255,255,0.85);
-    font-weight: 700;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 520px) {
-    .grid { gap: 0.9rem; }
-    .card { padding: 1.3rem 0.6rem; min-height: 120px; border-radius: 18px; }
-    .card-emoji-row { font-size: 2rem; }
-    .card-grade { font-size: 1.1rem; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="小学1〜6年生の算数アタック問題を学年・内容から探そう。">
+<meta name="theme-color" content="#234b7a">
+<title>算数アタック！｜1〜6年生の算数ポータル</title>
+<link rel="stylesheet" href="./src/portal.css">
+<script src="./src/portal.js" defer></script>
 </head>
 <body>
-
-<div class="deco">➕</div>
-<div class="deco">📐</div>
-<div class="deco">🔢</div>
-<div class="deco">➗</div>
-<div class="deco">📊</div>
-<div class="deco">✏️</div>
-
-<header>
-  <h1 class="header-title">
-    <span>算</span><span>数</span><span>ア</span><span>タ</span><span>ッ</span><span>ク</span><span>！</span><span>🎯</span>
-  </h1>
-  <p class="header-sub">学年をえらんでね！</p>
-</header>
-
-<main>
-  <div class="grid">
-
-    <a class="card" href="https://kou-no1.github.io/math-portal-01/index.html" style="--card-color:#ff6b6b">
-      <div class="card-emoji-row">🐣🍎🔢</div>
-      <div class="card-grade">1ねんせい<small>1年生</small></div>
-    </a>
-
-    <a class="card" href="https://kou-no1.github.io/math-portal-02/index.html" style="--card-color:#ff9f1c">
-      <div class="card-emoji-row">🐥🍊➕</div>
-      <div class="card-grade">2ねんせい<small>2年生</small></div>
-    </a>
-
-    <a class="card" href="https://kou-no1.github.io/math-portal-03/index.html" style="--card-color:#ffd166">
-      <div class="card-emoji-row">🐤🍋➗</div>
-      <div class="card-grade">3年生<small>3ねんせい</small></div>
-    </a>
-
-    <a class="card" href="https://kou-no1.github.io/math-portal-04/index.html" style="--card-color:#06d6a0">
-      <div class="card-emoji-row">🐢🍀📐</div>
-      <div class="card-grade">4年生<small>4ねんせい</small></div>
-    </a>
-
-    <a class="card" href="https://kou-no1.github.io/math-portal-05/index.html" style="--card-color:#2d9cdb">
-      <div class="card-emoji-row">🐬🌊📊</div>
-      <div class="card-grade">5年生<small>5ねんせい</small></div>
-    </a>
-
-    <a class="card" href="https://kou-no1.github.io/math-portal-06/index.html" style="--card-color:#9b5de5">
-      <div class="card-emoji-row">🦄✨🧮</div>
-      <div class="card-grade">6年生<small>6ねんせい</small></div>
-    </a>
-
-  </div>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="shell topbar"><a class="brand" href="#home" aria-label="算数アタック、トップへ"><span class="brand-mark" aria-hidden="true">＋</span><span>算数アタック！<small>1〜6年生の算数ポータル</small></span></a><a class="secondary" href="#home">トップへ</a></div></header>
+<main id="main" class="shell">
+<section id="home-view" aria-labelledby="home-heading">
+<div class="intro"><div><p class="eyebrow">1年生から6年生まで・85単元</p><h1 id="home-heading">きょうは、なにを学ぶ？</h1><p class="intro-copy">学年や学びたい内容から、算数の問題にチャレンジしよう。</p></div><div class="hero-math" aria-hidden="true"><span>7 × 8</span><span>△　□</span><span>1/2</span></div></div>
+<section id="recent-view" hidden aria-labelledby="recent-heading" class="recent"><div><h2 id="recent-heading">前に開いた単元</h2><p>この端末で最後に開いたページだよ。</p></div><a id="recent-link" class="primary" href="#home"></a><button id="forget-recent" class="secondary" type="button">履歴を消す</button></section>
+<section class="home-section" aria-labelledby="grades-heading"><div class="section-heading"><h2 id="grades-heading">学年からえらぶ</h2><span class="subtle">じぶんの学年・前の学年</span></div><div class="grade-grid"><a class="choice grade-choice grade-1" href="#grade-1"><span class="grade-num" aria-hidden="true">1</span><span class="choice-text"><strong>1ねんせいの算数</strong><span>かず・とけい・かたち</span><small>13単元</small></span><span class="preview" aria-hidden="true">8 + 5</span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice grade-choice grade-2" href="#grade-2"><span class="grade-num" aria-hidden="true">2</span><span class="choice-text"><strong>2ねんせいの算数</strong><span>ひっ算・九九・長さ</span><small>17単元</small></span><span class="preview" aria-hidden="true">3 × 4</span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice grade-choice grade-3" href="#grade-3"><span class="grade-num" aria-hidden="true">3</span><span class="choice-text"><strong>3年生の算数</strong><span>わり算・ぼうグラフ・暗算</span><small>7単元</small></span><span class="preview" aria-hidden="true">23 ÷ 4</span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice grade-choice grade-4" href="#grade-4"><span class="grade-num" aria-hidden="true">4</span><span class="choice-text"><strong>4年生の算数</strong><span>大きな数・角・面積</span><small>14単元</small></span><span class="preview" aria-hidden="true">90°</span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice grade-choice grade-5" href="#grade-5"><span class="grade-num" aria-hidden="true">5</span><span class="choice-text"><strong>5年生の算数</strong><span>小数・分数・割合</span><small>20単元</small></span><span class="preview" aria-hidden="true">1/2 + 1/3</span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice grade-choice grade-6" href="#grade-6"><span class="grade-num" aria-hidden="true">6</span><span class="choice-text"><strong>6年生の算数</strong><span>比・比例・円・体積</span><small>14単元</small></span><span class="preview" aria-hidden="true">2 : 3</span><span class="arrow" aria-hidden="true">›</span></a></div></section>
+<section class="home-section" aria-labelledby="topics-heading"><div class="section-heading"><h2 id="topics-heading">学びたいことからえらぶ</h2><span class="subtle">学年をこえてさがせる</span></div><div class="topic-grid"><a class="choice topic-choice topic-calc" href="#topic-calc"><span class="topic-preview" aria-hidden="true">36 + 27</span><span class="choice-text"><strong>数や計算をれんしゅうする</strong><span>たし算・九九・小数・分数</span><small>35単元</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice topic-choice topic-shape" href="#topic-shape"><span class="topic-preview" aria-hidden="true">△　□　○</span><span class="choice-text"><strong>図形のしくみを学ぶ</strong><span>形・角・対称・立体</span><small>12単元</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice topic-choice topic-measure" href="#topic-measure"><span class="topic-preview" aria-hidden="true">1 m = 100 cm</span><span class="choice-text"><strong>はかってくらべる</strong><span>時計・長さ・かさ</span><small>9単元</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice topic-choice topic-area" href="#topic-area"><span class="topic-preview" aria-hidden="true">3 × 4 = 12</span><span class="choice-text"><strong>広さや体積をもとめる</strong><span>面積・体積・円周</span><small>8単元</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice topic-choice topic-ratio" href="#topic-ratio"><span class="topic-preview" aria-hidden="true">2 : 3</span><span class="choice-text"><strong>数の関係を考える</strong><span>比例・割合・比・文字式</span><small>9単元</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="choice topic-choice topic-data" href="#topic-data"><span class="topic-preview" aria-hidden="true">▂ ▅ ▃ ▇</span><span class="choice-text"><strong>表やデータを読みとく</strong><span>グラフ・平均・考える力</span><small>12単元</small></span><span class="arrow" aria-hidden="true">›</span></a></div></section>
+<form id="search-form" class="search" role="search"><label for="search-input">単元名からさがす</label><div class="search-row"><input id="search-input" type="search" maxlength="80" placeholder="例：分数、九九、面積"><button class="primary" type="submit">さがす</button></div></form>
+<p class="micro">カードの式や記号は、学ぶ内容を表す見本です。実際の問題は各教材ページで確認できます。</p>
+</section>
+<section id="results-view" aria-labelledby="results-heading"><div class="result-head"><a class="secondary" href="#home">‹ トップにもどる</a><h2 id="results-heading" tabindex="-1">すべての単元</h2><p id="results-summary" role="status" aria-live="polite">85単元</p></div>
+<div id="empty" hidden><p>見つからなかったよ。べつのことばでさがしてみよう。</p><a class="primary" href="#home">トップへもどる</a></div>
+<div id="lesson-sections"><section class="grade-section" id="grade-1" data-grade-section="1" aria-labelledby="heading-1"><div class="section-heading"><h3 id="heading-1">1年生</h3><a class="old-index" href="https://kou-no1.github.io/math-portal-01/index.html">これまでの1年生ページ</a></div><div class="lesson-grid"><a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-01/06seiri.html" data-lesson-id="g1-06seiri" data-grade="1" data-topic="data" data-search="わかりやすくせいりしよう グラフのもとになるかんがえ ▂ ▅ ▃ グラフ・考える力 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">▂ ▅ ▃</span><span class="lesson-meta">1年生・06　グラフ・考える力</span><strong>わかりやすくせいりしよう</strong><span class="lesson-desc">グラフのもとになるかんがえ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-01/07ookii.html" data-lesson-id="g1-07ookii" data-grade="1" data-topic="calc" data-search="10よりおおきいかず じゅういちからにじゅうまで 10 + 4 数・計算 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">10 + 4</span><span class="lesson-meta">1年生・07　数・計算</span><strong>10よりおおきいかず</strong><span class="lesson-desc">じゅういちからにじゅうまで</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-01/08nanji.html" data-lesson-id="g1-08nanji" data-grade="1" data-topic="measure" data-search="なんじ なんじはん とけいをよもう 3:30 長さ・時間・かさ 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">3:30</span><span class="lesson-meta">1年生・08　長さ・時間・かさ</span><strong>なんじ なんじはん</strong><span class="lesson-desc">とけいをよもう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-01/09mittsu.html" data-lesson-id="g1-09mittsu" data-grade="1" data-topic="calc" data-search="3つのかずのけいさん じゅんにけいさんしよう 2 + 3 + 4 数・計算 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">2 + 3 + 4</span><span class="lesson-meta">1年生・09　数・計算</span><strong>3つのかずのけいさん</strong><span class="lesson-desc">じゅんにけいさんしよう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-01/10ooi.html" data-lesson-id="g1-10ooi" data-grade="1" data-topic="measure" data-search="どちらがおおい かさをくらべよう どちらが おおい？ 長さ・時間・かさ 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">どちらが おおい？</span><span class="lesson-meta">1年生・10　長さ・時間・かさ</span><strong>どちらがおおい</strong><span class="lesson-desc">かさをくらべよう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-01/11tashizan.html" data-lesson-id="g1-11tashizan" data-grade="1" data-topic="calc" data-search="たしざん くりあがりのあるたしざん 8 + 5 数・計算 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">8 + 5</span><span class="lesson-meta">1年生・11　数・計算</span><strong>たしざん</strong><span class="lesson-desc">くりあがりのあるたしざん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-01/12katachi.html" data-lesson-id="g1-12katachi" data-grade="1" data-topic="shape" data-search="かたちあそび いろいろなかたちであそぼう △ □ ○ 図形 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">△ □ ○</span><span class="lesson-meta">1年生・12　図形</span><strong>かたちあそび</strong><span class="lesson-desc">いろいろなかたちであそぼう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-01/13hikizan.html" data-lesson-id="g1-13hikizan" data-grade="1" data-topic="calc" data-search="ひきざん くりさがりのあるひきざん 13 − 6 数・計算 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">13 − 6</span><span class="lesson-meta">1年生・13　数・計算</span><strong>ひきざん</strong><span class="lesson-desc">くりさがりのあるひきざん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-01/14ookii.html" data-lesson-id="g1-14ookii" data-grade="1" data-topic="calc" data-search="おおきいかず 100くらいまでのかず 10・20・30 数・計算 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">10・20・30</span><span class="lesson-meta">1年生・14　数・計算</span><strong>おおきいかず</strong><span class="lesson-desc">100くらいまでのかず</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-01/15hirosa.html" data-lesson-id="g1-15hirosa" data-grade="1" data-topic="area" data-search="どちらがひろい ひろさをくらべよう □ □ □ 面積・体積 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">□ □ □</span><span class="lesson-meta">1年生・15　面積・体積</span><strong>どちらがひろい</strong><span class="lesson-desc">ひろさをくらべよう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-01/16jikan.html" data-lesson-id="g1-16jikan" data-grade="1" data-topic="measure" data-search="なんじなんぷん とけいをよもう（ふんもよめる） 7:15 長さ・時間・かさ 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">7:15</span><span class="lesson-meta">1年生・16　長さ・時間・かさ</span><strong>なんじなんぷん</strong><span class="lesson-desc">とけいをよもう（ふんもよめる）</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-01/17tashihiki.html" data-lesson-id="g1-17tashihiki" data-grade="1" data-topic="calc" data-search="たしざんとひきざん いろいろなけいさん 9 + 6 − 4 数・計算 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">9 + 6 − 4</span><span class="lesson-meta">1年生・17　数・計算</span><strong>たしざんとひきざん</strong><span class="lesson-desc">いろいろなけいさん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-01/18katachi.html" data-lesson-id="g1-18katachi" data-grade="1" data-topic="shape" data-search="かたちづくり いたやぼうでかたちをつくろう △ + △ 図形 1年生 1ねんせい"><span class="lesson-preview" aria-hidden="true">△ + △</span><span class="lesson-meta">1年生・18　図形</span><strong>かたちづくり</strong><span class="lesson-desc">いたやぼうでかたちをつくろう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a></div></section>
+<section class="grade-section" id="grade-2" data-grade-section="2" aria-labelledby="heading-2"><div class="section-heading"><h3 id="heading-2">2年生</h3><a class="old-index" href="https://kou-no1.github.io/math-portal-02/index.html">これまでの2年生ページ</a></div><div class="lesson-grid"><a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-02/01gurafu.html" data-lesson-id="g2-01gurafu" data-grade="2" data-topic="data" data-search="グラフとひょう ぐらふとひょう ▂ ▅ ▃ ▇ グラフ・考える力 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">▂ ▅ ▃ ▇</span><span class="lesson-meta">2年生・01　グラフ・考える力</span><strong>グラフとひょう</strong><span class="lesson-desc">ぐらふとひょう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/02tasizan.html" data-lesson-id="g2-02tasizan" data-grade="2" data-topic="calc" data-search="たし算のひっ算 たしざんのひっさん 28 + 46 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">28 + 46</span><span class="lesson-meta">2年生・02　数・計算</span><strong>たし算のひっ算</strong><span class="lesson-desc">たしざんのひっさん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/03hikizan.html" data-lesson-id="g2-03hikizan" data-grade="2" data-topic="calc" data-search="ひき算のひっ算 ひきざんのひっさん 72 − 38 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">72 − 38</span><span class="lesson-meta">2年生・03　数・計算</span><strong>ひき算のひっ算</strong><span class="lesson-desc">ひきざんのひっさん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-02/04nagasa.html" data-lesson-id="g2-04nagasa" data-grade="2" data-topic="measure" data-search="長さのたんい ながさのたんい 1 cm = 10 mm 長さ・時間・かさ 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">1 cm = 10 mm</span><span class="lesson-meta">2年生・04　長さ・時間・かさ</span><strong>長さのたんい</strong><span class="lesson-desc">ながさのたんい</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/053keta.html" data-lesson-id="g2-053keta" data-grade="2" data-topic="calc" data-search="３けたの数 3けたのかず 100 + 20 + 3 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">100 + 20 + 3</span><span class="lesson-meta">2年生・05　数・計算</span><strong>３けたの数</strong><span class="lesson-desc">3けたのかず</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-02/06mizu.html" data-lesson-id="g2-06mizu" data-grade="2" data-topic="measure" data-search="水のかさのたんい みずのかさのたんい 1 L = 10 dL 長さ・時間・かさ 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">1 L = 10 dL</span><span class="lesson-meta">2年生・06　長さ・時間・かさ</span><strong>水のかさのたんい</strong><span class="lesson-desc">みずのかさのたんい</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-02/07tokei.html" data-lesson-id="g2-07tokei" data-grade="2" data-topic="measure" data-search="時こくと時間 とけい・じかんの計算 8:10 → 8:40 長さ・時間・かさ 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">8:10 → 8:40</span><span class="lesson-meta">2年生・07　長さ・時間・かさ</span><strong>時こくと時間</strong><span class="lesson-desc">とけい・じかんの計算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/08keisan.html" data-lesson-id="g2-08keisan" data-grade="2" data-topic="calc" data-search="計算のくふう けいさんのくふう 29 + 31 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">29 + 31</span><span class="lesson-meta">2年生・08　数・計算</span><strong>計算のくふう</strong><span class="lesson-desc">けいさんのくふう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/09hissan.html" data-lesson-id="g2-09hissan" data-grade="2" data-topic="calc" data-search="たし算とひき算のひっ算 2・3けたのひっさん 126 − 48 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">126 − 48</span><span class="lesson-meta">2年生・09　数・計算</span><strong>たし算とひき算のひっ算</strong><span class="lesson-desc">2・3けたのひっさん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-02/10chouhoukei.html" data-lesson-id="g2-10chouhoukei" data-grade="2" data-topic="shape" data-search="長方形と正方形 ちょうほうけいとせいほうけい ▭　□ 図形 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">▭　□</span><span class="lesson-meta">2年生・10　図形</span><strong>長方形と正方形</strong><span class="lesson-desc">ちょうほうけいとせいほうけい</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/11kakezan1.html" data-lesson-id="g2-11kakezan1" data-grade="2" data-topic="calc" data-search="かけ算（１） 2〜6のだん 九九 3 × 4 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">3 × 4</span><span class="lesson-meta">2年生・11　数・計算</span><strong>かけ算（１）</strong><span class="lesson-desc">2〜6のだん 九九</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/12kakezan2.html" data-lesson-id="g2-12kakezan2" data-grade="2" data-topic="calc" data-search="かけ算（２） 7〜9・1のだん 九九 7 × 8 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">7 × 8</span><span class="lesson-meta">2年生・12　数・計算</span><strong>かけ算（２）</strong><span class="lesson-desc">7〜9・1のだん 九九</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/134keta.html" data-lesson-id="g2-134keta" data-grade="2" data-topic="calc" data-search="４けたの数 4けたのかず 1,234 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">1,234</span><span class="lesson-meta">2年生・13　数・計算</span><strong>４けたの数</strong><span class="lesson-desc">4けたのかず</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-02/14nagasa.html" data-lesson-id="g2-14nagasa" data-grade="2" data-topic="measure" data-search="長いものの長さのたんい m・km の長さ 1 m = 100 cm 長さ・時間・かさ 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">1 m = 100 cm</span><span class="lesson-meta">2年生・14　長さ・時間・かさ</span><strong>長いものの長さのたんい</strong><span class="lesson-desc">m・km の長さ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/15tashizan.html" data-lesson-id="g2-15tashizan" data-grade="2" data-topic="calc" data-search="たし算とひき算 たしざんとひきざん 56 + 19 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">56 + 19</span><span class="lesson-meta">2年生・15　数・計算</span><strong>たし算とひき算</strong><span class="lesson-desc">たしざんとひきざん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-02/16bunsu.html" data-lesson-id="g2-16bunsu" data-grade="2" data-topic="calc" data-search="分数 ぶんすう 1/2 数・計算 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">1/2</span><span class="lesson-meta">2年生・16　数・計算</span><strong>分数</strong><span class="lesson-desc">ぶんすう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-02/17hako.html" data-lesson-id="g2-17hako" data-grade="2" data-topic="shape" data-search="はこの形 面・辺・頂点 面・辺・頂点 図形 2年生 2ねんせい"><span class="lesson-preview" aria-hidden="true">面・辺・頂点</span><span class="lesson-meta">2年生・17　図形</span><strong>はこの形</strong><span class="lesson-desc">面・辺・頂点</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a></div></section>
+<section class="grade-section" id="grade-3" data-grade-section="3" aria-labelledby="heading-3"><div class="section-heading"><h3 id="heading-3">3年生</h3><a class="old-index" href="https://kou-no1.github.io/math-portal-03/index.html">これまでの3年生ページ</a></div><div class="lesson-grid"><a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-03/01kuku.html" data-lesson-id="g3-01kuku" data-grade="3" data-topic="calc" data-search="かけ算（九九） 九九の練習・かけ算の意味 6 × 7 数・計算 3年生 3ねんせい"><span class="lesson-preview" aria-hidden="true">6 × 7</span><span class="lesson-meta">3年生・01　数・計算</span><strong>かけ算（九九）</strong><span class="lesson-desc">九九の練習・かけ算の意味</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-03/02jikoku.html" data-lesson-id="g3-02jikoku" data-grade="3" data-topic="measure" data-search="時こくと時間のもとめ方 時刻・時間の求め方 9:20 → 10:05 長さ・時間・かさ 3年生 3ねんせい"><span class="lesson-preview" aria-hidden="true">9:20 → 10:05</span><span class="lesson-meta">3年生・02　長さ・時間・かさ</span><strong>時こくと時間のもとめ方</strong><span class="lesson-desc">時刻・時間の求め方</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-03/03warizan.html" data-lesson-id="g3-03warizan" data-grade="3" data-topic="calc" data-search="わり算 等分・包含除・余りのあるわり算 23 ÷ 4 数・計算 3年生 3ねんせい"><span class="lesson-preview" aria-hidden="true">23 ÷ 4</span><span class="lesson-meta">3年生・03　数・計算</span><strong>わり算</strong><span class="lesson-desc">等分・包含除・余りのあるわり算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-03/04tashizan.html" data-lesson-id="g3-04tashizan" data-grade="3" data-topic="calc" data-search="たし算とひき算の筆算 くり上がり・くり下がりの筆算 346 + 287 数・計算 3年生 3ねんせい"><span class="lesson-preview" aria-hidden="true">346 + 287</span><span class="lesson-meta">3年生・04　数・計算</span><strong>たし算とひき算の筆算</strong><span class="lesson-desc">くり上がり・くり下がりの筆算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-measure" href="https://kou-no1.github.io/math-portal-03/05nagasa.html" data-lesson-id="g3-05nagasa" data-grade="3" data-topic="measure" data-search="長いものの長さのはかり方と表し方 mm・cm・m・km の換算 1 km = 1,000 m 長さ・時間・かさ 3年生 3ねんせい"><span class="lesson-preview" aria-hidden="true">1 km = 1,000 m</span><span class="lesson-meta">3年生・05　長さ・時間・かさ</span><strong>長いものの長さのはかり方と表し方</strong><span class="lesson-desc">mm・cm・m・km の換算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-03/06bougurahu.html" data-lesson-id="g3-06bougurahu" data-grade="3" data-topic="data" data-search="ぼうグラフと表 棒グラフの読み方・かき方 ▂ ▅ ▃ ▇ グラフ・考える力 3年生 3ねんせい"><span class="lesson-preview" aria-hidden="true">▂ ▅ ▃ ▇</span><span class="lesson-meta">3年生・06　グラフ・考える力</span><strong>ぼうグラフと表</strong><span class="lesson-desc">棒グラフの読み方・かき方</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-03/07anzan.html" data-lesson-id="g3-07anzan" data-grade="3" data-topic="calc" data-search="暗算 くり上がり・くり下がりの暗算 48 + 32 数・計算 3年生 3ねんせい"><span class="lesson-preview" aria-hidden="true">48 + 32</span><span class="lesson-meta">3年生・07　数・計算</span><strong>暗算</strong><span class="lesson-desc">くり上がり・くり下がりの暗算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a></div></section>
+<section class="grade-section" id="grade-4" data-grade-section="4" aria-labelledby="heading-4"><div class="section-heading"><h3 id="heading-4">4年生</h3><a class="old-index" href="https://kou-no1.github.io/math-portal-04/index.html">これまでの4年生ページ</a></div><div class="lesson-grid"><a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-04/01ookiiiazu.html" data-lesson-id="g4-01ookiiiazu" data-grade="4" data-topic="calc" data-search="大きい数のしくみ おおきいかずのしくみ 1,000,000 数・計算 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">1,000,000</span><span class="lesson-meta">4年生・01　数・計算</span><strong>大きい数のしくみ</strong><span class="lesson-desc">おおきいかずのしくみ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-04/02oresen.html" data-lesson-id="g4-02oresen" data-grade="4" data-topic="data" data-search="折れ線グラフと表 グラフの読み方・かき方 ↗ → ↘ グラフ・考える力 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">↗ → ↘</span><span class="lesson-meta">4年生・02　グラフ・考える力</span><strong>折れ線グラフと表</strong><span class="lesson-desc">グラフの読み方・かき方</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-04/03warizan.html" data-lesson-id="g4-03warizan" data-grade="4" data-topic="calc" data-search="わり算のひっ算① わりざんのひっさん 84 ÷ 4 数・計算 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">84 ÷ 4</span><span class="lesson-meta">4年生・03　数・計算</span><strong>わり算のひっ算①</strong><span class="lesson-desc">わりざんのひっさん</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-04/04kaku.html" data-lesson-id="g4-04kaku" data-grade="4" data-topic="shape" data-search="角の大きさ 分度器・角の測り方 90°　45° 図形 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">90°　45°</span><span class="lesson-meta">4年生・04　図形</span><strong>角の大きさ</strong><span class="lesson-desc">分度器・角の測り方</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-04/05.shousuhtml.html" data-lesson-id="g4-05.shousuhtml" data-grade="4" data-topic="calc" data-search="小数のしくみ しょうすうのしくみ 0.1 + 0.2 数・計算 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">0.1 + 0.2</span><span class="lesson-meta">4年生・05　数・計算</span><strong>小数のしくみ</strong><span class="lesson-desc">しょうすうのしくみ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-04/06warihissan.html" data-lesson-id="g4-06warihissan" data-grade="4" data-topic="calc" data-search="わり算のひっ算を考えよう 2けた÷2けた 96 ÷ 12 数・計算 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">96 ÷ 12</span><span class="lesson-meta">4年生・06　数・計算</span><strong>わり算のひっ算を考えよう</strong><span class="lesson-desc">2けた÷2けた</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-04/07gaisu.html" data-lesson-id="g4-07gaisu" data-grade="4" data-topic="calc" data-search="およその数の使い方と表し方 四捨五入・がい数 398 ≈ 400 数・計算 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">398 ≈ 400</span><span class="lesson-meta">4年生・07　数・計算</span><strong>およその数の使い方と表し方</strong><span class="lesson-desc">四捨五入・がい数</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-04/08keisan.html" data-lesson-id="g4-08keisan" data-grade="4" data-topic="calc" data-search="計算のやくそくを調べよう 計算のきまり・順序 2 + 3 × 4 数・計算 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">2 + 3 × 4</span><span class="lesson-meta">4年生・08　数・計算</span><strong>計算のやくそくを調べよう</strong><span class="lesson-desc">計算のきまり・順序</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-04/09suichoku.html" data-lesson-id="g4-09suichoku" data-grade="4" data-topic="shape" data-search="垂直、平行と四角形 垂直・平行・四角形の性質 ⊥　∥ 図形 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">⊥　∥</span><span class="lesson-meta">4年生・09　図形</span><strong>垂直、平行と四角形</strong><span class="lesson-desc">垂直・平行・四角形の性質</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-04/10kawarikata.html" data-lesson-id="g4-10kawarikata" data-grade="4" data-topic="ratio" data-search="変わり方調べ 表と式で表す 1 → 2 → 3 変わり方・割合 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">1 → 2 → 3</span><span class="lesson-meta">4年生・10　変わり方・割合</span><strong>変わり方調べ</strong><span class="lesson-desc">表と式で表す</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-04/11menseki.html" data-lesson-id="g4-11menseki" data-grade="4" data-topic="area" data-search="面積のはかり方と表し方 ㎠・㎡・㎢ 4 cm × 5 cm 面積・体積 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">4 cm × 5 cm</span><span class="lesson-meta">4年生・11　面積・体積</span><strong>面積のはかり方と表し方</strong><span class="lesson-desc">㎠・㎡・㎢</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-04/12suichoku.html" data-lesson-id="g4-12suichoku" data-grade="4" data-topic="shape" data-search="垂直・平行と四角形 台形・平行四辺形・ひし形 ▱　◇ 図形 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">▱　◇</span><span class="lesson-meta">4年生・12　図形</span><strong>垂直・平行と四角形</strong><span class="lesson-desc">台形・平行四辺形・ひし形</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-04/13shosu.html" data-lesson-id="g4-13shosu" data-grade="4" data-topic="calc" data-search="小数のかけ算とわり算 小数×整数・小数÷整数 2.4 × 3 数・計算 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">2.4 × 3</span><span class="lesson-meta">4年生・13　数・計算</span><strong>小数のかけ算とわり算</strong><span class="lesson-desc">小数×整数・小数÷整数</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-04/14chokuhoutai.html" data-lesson-id="g4-14chokuhoutai" data-grade="4" data-topic="shape" data-search="直方体と立方体 面・辺・頂点・展開図 面・辺・頂点 図形 4年生 4ねんせい"><span class="lesson-preview" aria-hidden="true">面・辺・頂点</span><span class="lesson-meta">4年生・14　図形</span><strong>直方体と立方体</strong><span class="lesson-desc">面・辺・頂点・展開図</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a></div></section>
+<section class="grade-section" id="grade-5" data-grade-section="5" aria-labelledby="heading-5"><div class="section-heading"><h3 id="heading-5">5年生</h3><a class="old-index" href="https://kou-no1.github.io/math-portal-05/index.html">これまでの5年生ページ</a></div><div class="lesson-grid"><a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-05/01seisu.html" data-lesson-id="g5-01seisu" data-grade="5" data-topic="calc" data-search="整数と小数のしくみをまとめよう 十進数のしくみ 1 → 0.1 → 0.01 数・計算 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">1 → 0.1 → 0.01</span><span class="lesson-meta">5年生・01　数・計算</span><strong>整数と小数のしくみをまとめよう</strong><span class="lesson-desc">十進数のしくみ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-05/02rittai.html" data-lesson-id="g5-02rittai" data-grade="5" data-topic="area" data-search="直方体・立方体のかさ 体積の比べ方と表し方 2 × 3 × 4 面積・体積 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">2 × 3 × 4</span><span class="lesson-meta">5年生・02　面積・体積</span><strong>直方体・立方体のかさ</strong><span class="lesson-desc">体積の比べ方と表し方</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-05/03kawarikata.html" data-lesson-id="g5-03kawarikata" data-grade="5" data-topic="ratio" data-search="変わり方を調べよう 表と式で表す 1 → 3、2 → 6 変わり方・割合 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">1 → 3、2 → 6</span><span class="lesson-meta">5年生・03　変わり方・割合</span><strong>変わり方を調べよう</strong><span class="lesson-desc">表と式で表す</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-05/04kakezan.html" data-lesson-id="g5-04kakezan" data-grade="5" data-topic="calc" data-search="かけ算の世界を広げよう 小数のかけ算 2.4 × 1.5 数・計算 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">2.4 × 1.5</span><span class="lesson-meta">5年生・04　数・計算</span><strong>かけ算の世界を広げよう</strong><span class="lesson-desc">小数のかけ算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-05/05-1warizan.html" data-lesson-id="g5-05-1warizan" data-grade="5" data-topic="calc" data-search="わり算の世界を広げよう 小数のわり算 3.6 ÷ 1.2 数・計算 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">3.6 ÷ 1.2</span><span class="lesson-meta">5年生・05①　数・計算</span><strong>わり算の世界を広げよう</strong><span class="lesson-desc">小数のわり算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-05/05-2shousu.html" data-lesson-id="g5-05-2shousu" data-grade="5" data-topic="ratio" data-search="小数の倍 小数倍の意味 10 × 1.5 変わり方・割合 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">10 × 1.5</span><span class="lesson-meta">5年生・05②　変わり方・割合</span><strong>小数の倍</strong><span class="lesson-desc">小数倍の意味</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-05/06godo.html" data-lesson-id="g5-06godo" data-grade="5" data-topic="shape" data-search="形も大きさも同じ図形 合同な図形 △ ≅ △ 図形 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">△ ≅ △</span><span class="lesson-meta">5年生・06　図形</span><strong>形も大きさも同じ図形</strong><span class="lesson-desc">合同な図形</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-05/07zukeinokaku.html" data-lesson-id="g5-07zukeinokaku" data-grade="5" data-topic="shape" data-search="図形の角 三角形・多角形の角の和 60° + 60° + 60° 図形 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">60° + 60° + 60°</span><span class="lesson-meta">5年生・07　図形</span><strong>図形の角</strong><span class="lesson-desc">三角形・多角形の角の和</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-05/08baisu.html" data-lesson-id="g5-08baisu" data-grade="5" data-topic="calc" data-search="偶数と奇数・倍数と約数 公倍数・公約数 2・4・6・8 数・計算 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">2・4・6・8</span><span class="lesson-meta">5年生・08　数・計算</span><strong>偶数と奇数・倍数と約数</strong><span class="lesson-desc">公倍数・公約数</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-05/09-1bunsushousu.html" data-lesson-id="g5-09-1bunsushousu" data-grade="5" data-topic="calc" data-search="分数と小数・整数の関係 分数と小数の変換 1/2 = 0.5 数・計算 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">1/2 = 0.5</span><span class="lesson-meta">5年生・09　数・計算</span><strong>分数と小数・整数の関係</strong><span class="lesson-desc">分数と小数の変換</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-05/09-2kangaerutikara.html" data-lesson-id="g5-09-2kangaerutikara" data-grade="5" data-topic="data" data-search="考える力をのばそう 思考力・応用問題 条件を整理 グラフ・考える力 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">条件を整理</span><span class="lesson-meta">5年生・09②　グラフ・考える力</span><strong>考える力をのばそう</strong><span class="lesson-desc">思考力・応用問題</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-05/09-3yomitoko.html" data-lesson-id="g5-09-3yomitoko" data-grade="5" data-topic="data" data-search="算数で読みとこう データを読み解く ▂ ▅ ▃ ▇ グラフ・考える力 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">▂ ▅ ▃ ▇</span><span class="lesson-meta">5年生・09③　グラフ・考える力</span><strong>算数で読みとこう</strong><span class="lesson-desc">データを読み解く</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-05/10bunsu.html" data-lesson-id="g5-10bunsu" data-grade="5" data-topic="calc" data-search="分数のたし算とひき算 通分・約分 1/2 + 1/3 数・計算 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">1/2 + 1/3</span><span class="lesson-meta">5年生・10　数・計算</span><strong>分数のたし算とひき算</strong><span class="lesson-desc">通分・約分</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-05/11ave.html" data-lesson-id="g5-11ave" data-grade="5" data-topic="data" data-search="平均 平均の意味と求め方 (2 + 4 + 6) ÷ 3 グラフ・考える力 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">(2 + 4 + 6) ÷ 3</span><span class="lesson-meta">5年生・11　グラフ・考える力</span><strong>平均</strong><span class="lesson-desc">平均の意味と求め方</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-05/12taniryo.html" data-lesson-id="g5-12taniryo" data-grade="5" data-topic="ratio" data-search="単位量あたりの大きさ 人口密度・速さ 120 km ÷ 2 h 変わり方・割合 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">120 km ÷ 2 h</span><span class="lesson-meta">5年生・12　変わり方・割合</span><strong>単位量あたりの大きさ</strong><span class="lesson-desc">人口密度・速さ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-05/13menseki.html" data-lesson-id="g5-13menseki" data-grade="5" data-topic="area" data-search="四角形と三角形の面積 面積の求め方 底辺 × 高さ ÷ 2 面積・体積 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">底辺 × 高さ ÷ 2</span><span class="lesson-meta">5年生・13　面積・体積</span><strong>四角形と三角形の面積</strong><span class="lesson-desc">面積の求め方</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-05/14wariai.html" data-lesson-id="g5-14wariai" data-grade="5" data-topic="ratio" data-search="割合 百分率・歩合 25% = 0.25 変わり方・割合 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">25% = 0.25</span><span class="lesson-meta">5年生・14　変わり方・割合</span><strong>割合</strong><span class="lesson-desc">百分率・歩合</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-05/15gurahu.html" data-lesson-id="g5-15gurahu" data-grade="5" data-topic="data" data-search="帯グラフと円グラフ 割合のグラフ 25%・75% グラフ・考える力 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">25%・75%</span><span class="lesson-meta">5年生・15　グラフ・考える力</span><strong>帯グラフと円グラフ</strong><span class="lesson-desc">割合のグラフ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-05/16kawarikata.html" data-lesson-id="g5-16kawarikata" data-grade="5" data-topic="ratio" data-search="変わり方調べ 比例の関係 x が2倍 → yも2倍 変わり方・割合 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">x が2倍 → yも2倍</span><span class="lesson-meta">5年生・16　変わり方・割合</span><strong>変わり方調べ</strong><span class="lesson-desc">比例の関係</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-05/17enshu.html" data-lesson-id="g5-17enshu" data-grade="5" data-topic="area" data-search="正多角形と円周の長さ 円周率・円周の計算 直径 × 3.14 面積・体積 5年生 5ねんせい"><span class="lesson-preview" aria-hidden="true">直径 × 3.14</span><span class="lesson-meta">5年生・17　面積・体積</span><strong>正多角形と円周の長さ</strong><span class="lesson-desc">円周率・円周の計算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a></div></section>
+<section class="grade-section" id="grade-6" data-grade-section="6" aria-labelledby="heading-6"><div class="section-heading"><h3 id="heading-6">6年生</h3><a class="old-index" href="https://kou-no1.github.io/math-portal-06/index.html">これまでの6年生ページ</a></div><div class="lesson-grid"><a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-06/01taisyo.html" data-lesson-id="g6-01taisyo" data-grade="6" data-topic="shape" data-search="対称な図形 線対称・点対称 左右を折り重ねる 図形 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">左右を折り重ねる</span><span class="lesson-meta">6年生・01　図形</span><strong>対称な図形</strong><span class="lesson-desc">線対称・点対称</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-06/02moji.html" data-lesson-id="g6-02moji" data-grade="6" data-topic="ratio" data-search="文字と式 xをつかった式 x + 5 変わり方・割合 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">x + 5</span><span class="lesson-meta">6年生・02　変わり方・割合</span><strong>文字と式</strong><span class="lesson-desc">xをつかった式</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-06/03bunsukakezan.html" data-lesson-id="g6-03bunsukakezan" data-grade="6" data-topic="calc" data-search="分数×整数、 分数÷整数、 分数×分数 分数のかけ算 2/3 × 3/4 数・計算 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">2/3 × 3/4</span><span class="lesson-meta">6年生・03　数・計算</span><strong>分数×整数、 分数÷整数、 分数×分数</strong><span class="lesson-desc">分数のかけ算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-calc" href="https://kou-no1.github.io/math-portal-06/04bunsuwarizan.html" data-lesson-id="g6-04bunsuwarizan" data-grade="6" data-topic="calc" data-search="分数÷分数 分数のわり算 2/3 ÷ 1/4 数・計算 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">2/3 ÷ 1/4</span><span class="lesson-meta">6年生・04　数・計算</span><strong>分数÷分数</strong><span class="lesson-desc">分数のわり算</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-06/05hi.html" data-lesson-id="g6-05hi" data-grade="6" data-topic="ratio" data-search="比 比の値・等しい比 2 : 3 = 4 : 6 変わり方・割合 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">2 : 3 = 4 : 6</span><span class="lesson-meta">6年生・05　変わり方・割合</span><strong>比</strong><span class="lesson-desc">比の値・等しい比</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-shape" href="https://kou-no1.github.io/math-portal-06/06kakudaizu.html" data-lesson-id="g6-06kakudaizu" data-grade="6" data-topic="shape" data-search="拡大図と縮図 拡大・縮小の関係 1 : 2 の縮尺 図形 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">1 : 2 の縮尺</span><span class="lesson-meta">6年生・06　図形</span><strong>拡大図と縮図</strong><span class="lesson-desc">拡大・縮小の関係</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-06/07datasirabe.html" data-lesson-id="g6-07datasirabe" data-grade="6" data-topic="data" data-search="データの調べ方 他教科との関連：英語 ▂ ▅ ▃ ▇ グラフ・考える力 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">▂ ▅ ▃ ▇</span><span class="lesson-meta">6年生・07　グラフ・考える力</span><strong>データの調べ方</strong><span class="lesson-desc">他教科との関連：英語</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-06/08kakuchumenseki.html" data-lesson-id="g6-08kakuchumenseki" data-grade="6" data-topic="area" data-search="円の面積 半径×半径×3.14 半径 × 半径 × 3.14 面積・体積 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">半径 × 半径 × 3.14</span><span class="lesson-meta">6年生・08　面積・体積</span><strong>円の面積</strong><span class="lesson-desc">半径×半径×3.14</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-06/09kakuchutaiseki.html" data-lesson-id="g6-09kakuchutaiseki" data-grade="6" data-topic="area" data-search="角柱と円柱の 体積 底面積×高さ 底面積 × 高さ 面積・体積 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">底面積 × 高さ</span><span class="lesson-meta">6年生・09　面積・体積</span><strong>角柱と円柱の 体積</strong><span class="lesson-desc">底面積×高さ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-area" href="https://kou-no1.github.io/math-portal-06/10oyoso.html" data-lesson-id="g6-10oyoso" data-grade="6" data-topic="area" data-search="およその面積と 体積 がい数で求める およその広さ 面積・体積 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">およその広さ</span><span class="lesson-meta">6年生・10　面積・体積</span><strong>およその面積と 体積</strong><span class="lesson-desc">がい数で求める</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-ratio" href="https://kou-no1.github.io/math-portal-06/11hirei.html" data-lesson-id="g6-11hirei" data-grade="6" data-topic="ratio" data-search="比例と反比例 グラフと関係式 y = 2x 変わり方・割合 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">y = 2x</span><span class="lesson-meta">6年生・11　変わり方・割合</span><strong>比例と反比例</strong><span class="lesson-desc">グラフと関係式</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-06/12narabekata.html" data-lesson-id="g6-12narabekata" data-grade="6" data-topic="data" data-search="並べ方と 組み合わせ方 順列・組合せ A・B・C の並べ方 グラフ・考える力 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">A・B・C の並べ方</span><span class="lesson-meta">6年生・12　グラフ・考える力</span><strong>並べ方と 組み合わせ方</strong><span class="lesson-desc">順列・組合せ</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-06/12-2data.html" data-lesson-id="g6-12-2data" data-grade="6" data-topic="data" data-search="データを使って 生活を見なおそう 算数で読みとこう 表から考える グラフ・考える力 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">表から考える</span><span class="lesson-meta">6年生・12-2　グラフ・考える力</span><strong>データを使って 生活を見なおそう</strong><span class="lesson-desc">算数で読みとこう</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a>
+<a class="lesson topic-data" href="https://kou-no1.github.io/math-portal-06/13siage.html" data-lesson-id="g6-13siage" data-grade="6" data-topic="data" data-search="算数のしあげ 総まとめ問題 6年間のまとめ グラフ・考える力 6年生 6ねんせい"><span class="lesson-preview" aria-hidden="true">6年間のまとめ</span><span class="lesson-meta">6年生・13　グラフ・考える力</span><strong>算数のしあげ</strong><span class="lesson-desc">総まとめ問題</span><span class="lesson-action">この単元にチャレンジ <span aria-hidden="true">›</span></span></a></div></section></div></section>
+<noscript><p>JavaScriptを使わなくても、下の学年別単元一覧から教材を開けます。内容別検索と履歴機能はJavaScriptが必要です。</p></noscript>
+<details class="guide"><summary>先生・保護者の方へ／教材について</summary><p>既存の小学1〜6年生「算数アタック」各学年ポータルに掲載された教材への案内です。学年別・内容別の分類は探しやすくするための整理で、全学習指導要領・全単元を網羅するものではありません。学習の完了や正答率はこのポータルで取得しません。</p><p>元のポータルには本庄市教育委員会の表記があります。各教材の出典・利用条件は元ページをご確認ください。教材本体は既存URLで開きます。教材の商用利用や販売はこのポータルで行いません。</p><p>前に開いた単元のみ、この端末に保存します。氏名・解答などはこのポータルから送信しません。</p></details>
 </main>
-
-<footer>本庄市教育委員会 ✦ 算数アタック問題ポータル</footer>
-
+<footer class="shell">算数アタック！　既存教材の案内ポータル</footer>
 </body>
 </html>
