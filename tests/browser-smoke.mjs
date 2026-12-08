@@ -85,6 +85,8 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   await page.locator("#presentation-toggle").click();assert.equal(await page.locator("#presentation-toggle").getAttribute("aria-pressed"),"true");await page.locator("#presentation-toggle").click();
   await page.goto(base+"/lab/#relation");await visible(page,'[data-panel="relation"]');await page.locator('[data-relation-kind="inverse"]').click();assert.ok((await page.locator("#relation-equation").textContent()).includes("÷"));
   await page.goto(base+"/lab/#graphs");await visible(page,'[data-panel="graphs"]');await page.locator('[data-graph-kind="line"]').click();assert.equal(await page.locator("#graphs-svg polyline").count(),1);
+  await page.goto(base+"/#home");await page.locator("#search-input").fill("そろばん");await page.locator("#search-form button").click();await visible(page,'[data-supplement-result="abacus"]');assert.equal(await page.locator("#empty").isVisible(),false);
+  await page.goto(base+"/#topic-measure");await visible(page,'[data-supplement-result="mass"]');
   await page.goto(base+"/#grade-1");await visible(page,'[data-supplement="count"]');assert.equal(await page.locator('[data-grade-guide="1"] [data-supplement]').count(),6);
   await page.goto(base+"/#grade-3");await visible(page,'[data-supplement="mass"]');assert.equal(await page.locator('[data-grade-guide="3"] [data-supplement]').count(),9);
   for(const unit of Foundation.units){

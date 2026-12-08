@@ -2,3 +2,6 @@
 @media(max-width:740px){.foundation-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-card{padding:12px}.diagram{padding:10px}.foundation-options{grid-template-columns:1fr}.dot,.star{font-size:1.55rem}.order-row{gap:4px}.foundation-mode button{font-size:1rem}}
 @media(max-width:380px){.foundation-unit-grid{grid-template-columns:1fr}.foundation-mode button{padding:6px}.work-card h2{font-size:1.15rem}}
 @media(forced-colors:active){.frac-strip .filled{background:Highlight!important;forced-color-adjust:none}.dot.removed{outline:1px solid CanvasText}.foundation-mode button[aria-pressed=true]{outline:3px solid Highlight}}
+
+/* Preserve left/right order at narrow widths; all eight symbols fit on one row. */
+.order-row{display:flex;flex-wrap:nowrap;gap:clamp(2px,1.2vw,7px);max-width:100%}.order-row .dot,.order-row .star{font-size:clamp(1rem,6.2vw,2rem);flex:none}

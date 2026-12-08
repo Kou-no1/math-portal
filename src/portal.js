@@ -96,7 +96,11 @@ function route(focus=false){
  for(const a of cards){const match=type==="grade"?a.dataset.grade===value:type==="topic"?a.dataset.topic===value:tokens.every(t=>norm(a.dataset.search).includes(t));a.hidden=!match;if(match)count++}
  for(const s of sections)s.hidden=![...s.querySelectorAll("[data-lesson-id]")].some(a=>!a.hidden);
  $("results-heading").textContent=type==="grade"?value+"年生の算数":type==="topic"?topicNames.get(value):"「"+value+"」の検索結果";
- $("results-summary").textContent=count+"単元が見つかったよ。";$("empty").hidden=count!==0;
+ let extra=0;const extras=[...document.querySelectorAll("[data-supplement-result]")];
+ for(const a of extras){const match=type==="grade"?a.dataset.supplementGrade===value:type==="topic"?a.dataset.supplementTopic===value:tokens.every(t=>norm(a.dataset.supplementSearch).includes(t));a.hidden=type==="grade"||!match;if(match)extra++}
+ $("supplement-results").hidden=type==="grade"||extra===0;
+ $("results-summary").textContent=extra?"既存 "+count+"単元 ＋ 新しい補助教材 "+extra+"種類が見つかったよ。":count+"単元が見つかったよ。";
+ $("empty").hidden=count+extra!==0;
  if(type==="search")$("search-input").value=value;
  if(focus)moveFocus($("results-heading"));
 }
