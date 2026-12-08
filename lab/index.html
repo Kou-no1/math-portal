@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#234b7a">
+<meta name="description" content="分数・時計・面積を動かして理解する算数の操作教材。">
+<title>さわってわかる算数｜算数アタック！</title>
+<link rel="stylesheet" href="../src/portal.css">
+<link rel="stylesheet" href="./lab.css">
+<script src="./model.js" defer></script>
+<script src="./lab.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="shell topbar"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">＋</span><span>算数アタック！<small>さわってわかる算数</small></span></a><a class="secondary" href="../">ポータルへ</a></div></header>
+<main id="main" class="shell lab-shell" tabindex="-1">
+<div class="lab-intro"><p class="eyebrow">算数の操作教材</p><h1>さわって、ためして、わかる！</h1><p>動かすと、数や形のしくみが見えてくるよ。</p></div>
+<nav class="lab-nav" aria-label="学びたいことを選ぶ">
+<a href="#fractions" data-topic="fractions"><span class="nav-preview" aria-hidden="true"><span class="mini-frac"><i></i><i></i><i></i><i></i></span><span>2/4</span></span><strong>分数をくらべる</strong><small>同じ大きさかな？</small></a>
+<a href="#clock" data-topic="clock"><span class="nav-preview" aria-hidden="true"><span class="mini-clock"></span><span>3:30</span></span><strong>時計を動かす</strong><small>長い針・短い針</small></a>
+<a href="#area" data-topic="area"><span class="nav-preview" aria-hidden="true"><span class="mini-grid"></span><span>3×4</span></span><strong>面積を数える</strong><small>1㎠のマス目</small></a>
+</nav>
+<noscript><p class="lab-notice">操作教材にはJavaScriptが必要です。<a href="../">ポータルの既存教材へもどる</a>こともできます。</p></noscript>
+<section id="lab-app" hidden>
+<div class="mode-switch" role="group" aria-label="学び方"><button id="explore-mode" type="button" aria-pressed="true"><strong>自由にためす</strong><small>数や針を変えよう</small></button><button id="quiz-mode" type="button" aria-pressed="false"><strong>問題に挑戦</strong><small>10問のれんしゅう</small></button></div>
+<section data-panel="fractions" hidden aria-labelledby="fraction-heading" class="lab-panel">
+<h2 id="fraction-heading" tabindex="-1">分数をくらべよう</h2><p class="lab-lead">同じ大きさの1を、同じ広さずつに分けて考えよう。</p>
+<div class="quiz-instruction" data-question="fractions" hidden><p class="question-number" data-number></p><strong>青い部分の大きさをくらべよう。AとBは、どちらが大きい？</strong></div>
+<div class="fraction-cards">
+<article class="diagram-card"><h3>A の分数</h3><div class="fraction-value" id="a-value" aria-hidden="true"><span id="a-n"></span><span id="a-d"></span></div><div class="fraction-bar" id="a-bar" role="img"></div><div class="fraction-control" data-free-control>
+<div class="stepper"><span>分子<br><small>ぬる数</small></span><button type="button" data-frac="a,n,-1" aria-label="Aの分子を1減らす">−</button><output id="a-n-out"></output><button type="button" data-frac="a,n,1" aria-label="Aの分子を1増やす">＋</button></div>
+<div class="stepper"><span>分母<br><small>分ける数</small></span><button type="button" data-frac="a,d,-1" aria-label="Aの分母を1減らす">−</button><output id="a-d-out"></output><button type="button" data-frac="a,d,1" aria-label="Aの分母を1増やす">＋</button></div></div></article>
+<article class="diagram-card"><h3>B の分数</h3><div class="fraction-value" id="b-value" aria-hidden="true"><span id="b-n"></span><span id="b-d"></span></div><div class="fraction-bar" id="b-bar" role="img"></div><div class="fraction-control" data-free-control>
+<div class="stepper"><span>分子<br><small>ぬる数</small></span><button type="button" data-frac="b,n,-1" aria-label="Bの分子を1減らす">−</button><output id="b-n-out"></output><button type="button" data-frac="b,n,1" aria-label="Bの分子を1増やす">＋</button></div>
+<div class="stepper"><span>分母<br><small>分ける数</small></span><button type="button" data-frac="b,d,-1" aria-label="Bの分母を1減らす">−</button><output id="b-d-out"></output><button type="button" data-frac="b,d,1" aria-label="Bの分母を1増やす">＋</button></div></div></article>
+</div>
+<div id="fraction-insight" class="insight" aria-live="polite"></div>
+<div class="quiz-controls" data-quiz-control hidden><div class="answer-options" role="group" aria-label="分数の大きさ"><button type="button" data-compare="1">A が大きい</button><button type="button" data-compare="0">同じ大きさ</button><button type="button" data-compare="-1">B が大きい</button></div></div>
+<div class="lab-bottom"><a class="secondary" href="../#path-fractions">分数の復習コースへ</a></div>
+</section>
+<section data-panel="clock" hidden aria-labelledby="clock-heading" class="lab-panel">
+<h2 id="clock-heading" tabindex="-1">時計を動かしてみよう</h2><p class="lab-lead">長い針が1周すると、短い針は次の数字まで進むよ。</p>
+<div class="quiz-instruction" data-question="clock" hidden><p class="question-number" data-number></p><strong id="clock-target"></strong><p>ボタンを使って、この時こくを時計につくろう。</p></div>
+<div class="clock-layout">
+<div class="diagram-card clock-card"><div class="clock-face" id="clock-face" role="img"><div id="clock-ticks" aria-hidden="true"></div><div class="hand hour-hand" id="hour-hand"></div><div class="hand minute-hand" id="minute-hand"></div><div class="clock-pin"></div></div><div class="clock-key"><span><b class="hour-key"></b>短い針（時）</span><span><b class="minute-key"></b>長い針（分）</span></div><output id="clock-readout" class="clock-readout" aria-live="polite"></output></div>
+<div class="clock-controls"><div class="diagram-card"><h3>針を動かす</h3><div class="clock-buttons"><button type="button" data-clock="-60">−1時間</button><button type="button" data-clock="60">＋1時間</button><button type="button" data-clock="-5">−5分</button><button type="button" data-clock="5">＋5分</button><button type="button" data-clock="-1">−1分</button><button type="button" data-clock="1">＋1分</button></div><p class="micro">この時計は12時間で一周します。午前・午後は区別しません。</p><button id="clock-reset" class="secondary" type="button">12時に戻す</button></div><div class="quiz-controls" data-quiz-control hidden><button type="button" id="check-clock" class="primary wide">この時こくで答える</button></div></div>
+</div>
+<div class="lab-bottom"><a class="secondary" href="../#path-clock">時計と時間の復習コースへ</a></div>
+</section>
+<section data-panel="area" hidden aria-labelledby="area-heading" class="lab-panel">
+<h2 id="area-heading" tabindex="-1">長方形の面積を数えよう</h2><p class="lab-lead">1辺が1cmの正方形が、何こ入るかな？</p>
+<div class="quiz-instruction" data-question="area" hidden><p class="question-number" data-number></p><strong>この長方形の面積を求めよう。</strong></div>
+<div class="area-layout"><div class="diagram-card area-card"><div id="area-board" class="area-board" role="img"><div class="area-dim-top" id="area-w-label"></div><div class="area-dim-side" id="area-h-label"></div><div id="area-grid" class="area-grid" aria-hidden="true"></div></div><div class="area-key"><span class="unit-cell" aria-hidden="true"></span>1マスは1㎠（1cm×1cm）</div><p class="micro">図の表示サイズは実際のcmとは異なります。</p></div>
+<div class="area-controls"><div class="diagram-card" data-free-control><h3>長方形の大きさを変える</h3><div class="stepper"><span>横（cm）</span><button type="button" data-area="w,-1" aria-label="横を1cm短くする">−</button><output id="area-w-out"></output><button type="button" data-area="w,1" aria-label="横を1cm長くする">＋</button></div><div class="stepper"><span>縦（cm）</span><button type="button" data-area="h,-1" aria-label="縦を1cm短くする">−</button><output id="area-h-out"></output><button type="button" data-area="h,1" aria-label="縦を1cm長くする">＋</button></div></div><div id="area-insight" class="insight" aria-live="polite"></div><form id="area-answer-form" class="quiz-controls" data-quiz-control hidden><label for="area-answer">面積は何㎠？</label><div class="answer-row"><input id="area-answer" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="数を入力"><span>㎠</span><button type="submit" class="primary">答える</button></div></form></div></div>
+<div class="lab-bottom"><a class="secondary" href="../#path-area">面積・体積の復習コースへ</a></div>
+</section>
+<section id="quiz-result" class="result-card" hidden aria-labelledby="quiz-result-heading"><h2 id="quiz-result-heading" tabindex="-1">10問に挑戦できたね！</h2><p id="result-score"></p><p>まちがえた問題も、図を見てもう一度考えよう。</p><div class="result-actions"><button type="button" id="quiz-retry" class="primary">もう一度挑戦する</button><button type="button" id="result-explore" class="secondary">自由にためす</button></div></section>
+<div id="quiz-feedback" class="feedback" hidden><p id="feedback-text" role="status" aria-live="polite"></p><button id="next-question" type="button" class="primary" hidden>次の問題へ</button></div>
+</section>
+<details class="guide"><summary>先生・保護者の方へ</summary><p>この3教材は統合ポータル用に新規制作した操作型の補助教材です。分数は同じ大きさの全体、時計は12時間表示、面積は1㎠の単位正方形を扱います。自由操作と10問の確認問題を利用できます。確認問題の結果はその場だけで表示し、保存・送信しません。問題順や学習内容は教員レビュー待ちです。既存の算数アタック教材とは別の補助教材です。</p></details>
+</main>
+<footer class="shell">算数アタック！　オリジナル操作教材（開発候補）</footer>
+</body></html>

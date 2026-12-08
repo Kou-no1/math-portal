@@ -1577,5 +1577,48 @@
       ]
     }
   ],
-  "learningPathStatus": "proposed cross-grade review routes based on existing catalog titles; educator review pending; not complete curriculum or mandatory prerequisites"
+  "learningPathStatus": "proposed cross-grade review routes based on existing catalog titles; educator review pending; not complete curriculum or mandatory prerequisites",
+  "originalModules": [
+    {
+      "id": "lab-fractions",
+      "title": "分数をくらべる",
+      "url": "./lab/#fractions",
+      "grades": [
+        2,
+        5,
+        6
+      ],
+      "pathId": "fractions",
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams",
+      "questionCount": 10
+    },
+    {
+      "id": "lab-clock",
+      "title": "時計を動かす",
+      "url": "./lab/#clock",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "pathId": "clock",
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams",
+      "questionCount": 10
+    },
+    {
+      "id": "lab-area",
+      "title": "面積を数える",
+      "url": "./lab/#area",
+      "grades": [
+        4,
+        5
+      ],
+      "pathId": "area",
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams",
+      "questionCount": 10
+    }
+  ]
 }
