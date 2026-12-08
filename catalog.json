@@ -1708,6 +1708,51 @@
       "questionCount": 10,
       "status": "draft",
       "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-net",
+      "title": "展開図を折って立方体をつくる",
+      "url": "./lab/#net",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "pathId": "shapes",
+      "cta": "展開図を折り上げる",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-relation",
+      "title": "比例・反比例のグラフを動かす",
+      "url": "./lab/#relation",
+      "grades": [
+        5,
+        6
+      ],
+      "pathId": "ratio",
+      "cta": "比例・反比例を試す",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-graphs",
+      "title": "棒グラフ・折れ線グラフをつくる",
+      "url": "./lab/#graphs",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "pathId": "data",
+      "cta": "グラフを動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
     }
   ],
   "curriculumReference": {
@@ -1764,7 +1809,8 @@
       "moduleIds": [
         "lab-column",
         "lab-numberline",
-        "lab-clock"
+        "lab-clock",
+        "lab-graphs"
       ],
       "gap": "既存教材は7ページ。小数・分数、重さ、図形など、この一覧にない単元もあるよ。",
       "alignmentStatus": "recommended",
@@ -1782,7 +1828,9 @@
       "moduleIds": [
         "lab-angle",
         "lab-area",
-        "lab-numberline"
+        "lab-numberline",
+        "lab-net",
+        "lab-graphs"
       ],
       "gap": "14ページの既存教材を収録。分数など、この一覧にない学習内容もあるよ。",
       "alignmentStatus": "recommended",
@@ -1800,7 +1848,9 @@
       "moduleIds": [
         "lab-fractions",
         "lab-ratio",
-        "lab-volume"
+        "lab-volume",
+        "lab-net",
+        "lab-relation"
       ],
       "gap": "20ページの既存教材を収録。学校の学習順に合わせて選ぼう。",
       "alignmentStatus": "recommended",
@@ -1818,7 +1868,9 @@
       "moduleIds": [
         "lab-fractions",
         "lab-ratio",
-        "lab-volume"
+        "lab-volume",
+        "lab-relation",
+        "lab-net"
       ],
       "gap": "14ページの既存教材を収録。操作教材では前の学年の基礎も復習できるよ。",
       "alignmentStatus": "recommended",

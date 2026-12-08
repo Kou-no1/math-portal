@@ -16,7 +16,7 @@ test("all 210 percent states yield exact whole-number comparison quantities",()=
 });
 test("original module question banks and course links",()=>{
  const c=JSON.parse(readFileSync(new URL("../catalog.json",import.meta.url),"utf8")),lab=readFileSync(new URL("../lab/index.html",import.meta.url),"utf8"),home=readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.equal(c.originalModules.length,9);assert.equal(c.originalModules.reduce((n,m)=>n+m.questionCount,0),90);
+ assert.equal(c.originalModules.length,12);assert.equal(c.originalModules.reduce((n,m)=>n+m.questionCount,0),120);
  for(const m of c.originalModules){const topic=m.url.split("#")[1];assert.equal(M.topicFromHash("#"+topic),topic);assert.ok(lab.includes('data-panel="'+topic+'"'));assert.ok(lab.includes('href="#'+topic+'"'));assert.ok(home.includes('href="'+m.url+'"'));assert.ok(c.learningPaths.some(p=>p.id===m.pathId))}
  for(const q of M.placeQuestions)assert.ok(Number.isInteger(M.placeParts(q).ones));
  for(const q of M.angleQuestions)assert.ok(Number.isFinite(M.anglePoint(q).x));

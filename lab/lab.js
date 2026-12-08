@@ -4,7 +4,7 @@ const M=globalThis.MathLabModel;if(!M)return;
 const $=id=>document.getElementById(id);
 const panels=[...document.querySelectorAll("[data-panel]")];
 let topic=M.topicFromHash(location.hash),mode="explore",index=0,firstCorrect=0,attempts=0,answered=false,finished=false;
-const free={a:{n:1,d:2},b:{n:2,d:4},clock:210,w:4,h:3,place:123,angle:60,base:100,pct:25,ca:278,cb:145,cop:"add",cstep:0,ln:1,ld:2,vw:3,vd:2,vh:4,layers:2};
+const free={a:{n:1,d:2},b:{n:2,d:4},clock:210,w:4,h:3,place:123,angle:60,base:100,pct:25,ca:278,cb:145,cop:"add",cstep:0,ln:1,ld:2,vw:3,vd:2,vh:4,layers:2,netCells:M.nets[0],fold:0,rkind:"direct",rk:2,rx:3,gkind:"bar",gvalues:[5,9,12,7,10]};
 let state={...free,a:{...free.a},b:{...free.b}};
 const qCount=10;
 const activePanel=()=>panels.find(p=>p.dataset.panel===topic);
@@ -26,7 +26,10 @@ function loadQuestion(){
  else if(topic==="ratio"){[state.base,state.pct]=M.ratioQuestions[index];$("ratio-answer").value=""}
  else if(topic==="column"){[state.ca,state.cb,state.cop]=M.columnQuestions[index];state.cstep=0;$("column-answer").value=""}
  else if(topic==="numberline"){[state.ln,state.ld]=M.lineQuestions[index];$("numberline-answer").value=""}
- else{[state.vw,state.vd,state.vh]=M.volumeQuestions[index];state.layers=state.vh;$("volume-answer").value=""}
+ else if(topic==="volume"){[state.vw,state.vd,state.vh]=M.volumeQuestions[index];state.layers=state.vh;$("volume-answer").value=""}
+ else if(topic==="net"){state.netCells=M.netQuestions[index].cells;state.fold=0}
+ else if(topic==="relation"){[state.rkind,state.rk,state.rx]=M.relationQuestions[index];$("relation-answer").value=""}
+ else {state.gkind=M.graphQuestions[index].kind;state.gvalues=[...M.graphQuestions[index].values];$("graphs-answer").value=""}
 }
 function changeTopic(next,move=false){
  if(next===topic&&move)return;
@@ -172,7 +175,101 @@ function renderVolume(){
  $("volume-insight").hidden=mode==="quiz"&&!answered;
  $("volume-insight").textContent="1段に "+v.w+"×"+v.d+"＝"+v.bottom+"こ。今は"+v.layers+"段で"+v.visible+"㎤。全部で "+v.bottom+"×"+v.h+"＝"+v.total+"㎤。";
 }
+const netColors=["#dbe9fa","#f5d69d","#bde1cf","#decff3","#f8cdd7","#c8e3ee"];
+function renderNet(){
+ const cells=state.netCells,board=$("net-board"),isQuiz=mode==="quiz";
+ const result=M.checkNet(cells);
+ const selected=new Map(cells.map((p,i)=>[p.join(","),i]));
+ // Keep the 25 DOM buttons stable while exploring (keyboard focus is preserved).
+ for(const b of board.querySelectorAll("button")){
+  const i=selected.get(b.dataset.netCell),[x,y]=b.dataset.netCell.split(",").map(Number);
+  b.setAttribute("aria-pressed",String(i!==undefined));b.setAttribute("aria-label",(y+1)+"行"+(x+1)+"列 "+(i!==undefined?"選択済み":"未選択"));
+  b.textContent=i===undefined?"":String(i+1);b.style.backgroundColor=i===undefined?"":netColors[i];
+  b.disabled=isQuiz||(i===undefined&&cells.length>=6);
+ }
+ $("net-count").textContent=cells.length+" / 6 枚";
+ $("net-status").textContent=result.reason;
+ const showFold=!isQuiz||answered;
+ $("net-fold-card").hidden=!showFold;
+ const root=$("net-svg");root.replaceChildren();
+ if(showFold&&result.valid){
+  const faces=M.foldFaces(cells,answered&&isQuiz?1:state.fold/4),p=faces.flatMap(f=>f.points);
+  const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,scale=Math.min(230/Math.max(w,.01),172/Math.max(h,.01));
+  const project=([x,y])=>[140+(x-x0-w/2)*scale,110+(y-y0-h/2)*scale];
+  for(const face of faces){
+   const points=face.points.map(project),center=points.reduce((s,q)=>[s[0]+q[0]/4,s[1]+q[1]/4],[0,0]);
+   root.append(svgEl("polygon",{points:points.map(p=>p.join(",")).join(" "),fill:netColors[face.i],stroke:"#234b7a","stroke-width":1.5,"stroke-linejoin":"round"}));
+   root.append(svgEl("text",{x:center[0],y:center[1]+4,"text-anchor":"middle","font-size":13,"font-weight":800,fill:"#172b42"},face.i+1));
+  }
+  root.setAttribute("aria-label","正方形6枚を折り上げた図。"+(answered&&isQuiz?"立方体が完成":state.fold*25+"%折った状態"));
+  $("net-fold-caption").textContent="同じ番号が同じ面。開く・折るボタンで面の動きを見よう。";
+ }else{
+  root.append(svgEl("text",{x:140,y:110,"text-anchor":"middle","font-size":14,fill:"#455970"},"立方体になる展開図を選ぼう"));
+  root.setAttribute("aria-label",result.reason);$("net-fold-caption").textContent=result.reason;
+ }
+ $("net-fold-output").textContent=(state.fold*25)+"% 折った状態";
+ for(const btn of document.querySelectorAll("[data-fold]")){const n=state.fold+Number(btn.dataset.fold);btn.disabled=isQuiz||!result.valid||n<0||n>4}
+ for(const btn of document.querySelectorAll("[data-net-answer]"))btn.disabled=answered;
+ for(const btn of document.querySelectorAll("[data-net-preset]"))btn.setAttribute("aria-pressed",String(cells.length===6&&M.canonical(cells)===M.canonical(M.nets[Number(btn.dataset.netPreset)])));
+}
+function createNet(){
+ const board=$("net-board");
+ for(let y=0;y<5;y++)for(let x=0;x<5;x++){const b=document.createElement("button");b.type="button";b.dataset.netCell=x+","+y;board.append(b)}
+ for(const [i,cells] of M.nets.entries()){
+  const b=document.createElement("button");b.type="button";b.dataset.netPreset=i;b.setAttribute("aria-label","展開図 "+(i+1));
+  const mini=document.createElement("span");mini.className="net-mini-grid";mini.setAttribute("aria-hidden","true");
+  for(let y=0;y<5;y++)for(let x=0;x<5;x++){const s=document.createElement("i");if(cells.some(p=>p[0]===x&&p[1]===y))s.className="filled";mini.append(s)}
+  const label=document.createElement("span");label.textContent="形 "+(i+1);b.append(mini,label);$("net-presets").append(b);
+ }
+}
+function textSvg(root,x,y,t,attrs={}){root.append(svgEl("text",{x,y,"text-anchor":"middle","font-size":11,fill:"#172b42",...attrs},t))}
+function addTableRow(tbody,label,values){const row=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=label;row.append(th);for(const val of values){const td=document.createElement("td");td.textContent=val;row.append(td)}tbody.append(row)}
+function renderRelation(){
+ const kind=state.rkind,k=state.rk,x=state.rx,y=M.functionValue(kind,k,x),inverse=kind==="inverse",quiz=mode==="quiz"&&!answered;
+ const eq=inverse?"y = "+k+" ÷ x":"y = "+k+" × x";
+ $("relation-equation").textContent=eq;$("relation-k").textContent=k;$("relation-x").textContent=x;
+ $("relation-prompt").textContent=eq+" のとき、x＝"+x+" に対応する y はいくつ？";
+ const svg=$("relation-svg");svg.replaceChildren();
+ const xP=v=>42+v*43,ymax=inverse?Math.max(12,k):Math.max(6,k*6),yP=v=>200-v/ymax*165;
+ const yStep=ymax/6;
+ for(let i=0;i<=6;i++){const yy=yP(i*yStep);svg.append(svgEl("line",{x1:42,y1:yy,x2:300,y2:yy,stroke:"#c1d0df","stroke-width":1}));textSvg(svg,35,yy+4,Number((i*yStep).toFixed(2)),{"text-anchor":"end"})}
+ for(let i=0;i<=6;i++){const xx=xP(i);svg.append(svgEl("line",{x1:xx,y1:35,x2:xx,y2:200,stroke:"#c1d0df","stroke-width":1}));textSvg(svg,xx,217,i)}
+ svg.append(svgEl("line",{x1:42,y1:200,x2:307,y2:200,stroke:"#172b42","stroke-width":2}),svgEl("line",{x1:42,y1:200,x2:42,y2:28,stroke:"#172b42","stroke-width":2}));
+ textSvg(svg,310,204,"x");textSvg(svg,42,22,"y");
+ const points=[];for(let i=0;i<=100;i++){const px=(inverse?1:0)+(inverse?5:6)*i/100;points.push([xP(px),yP(M.functionValue(kind,k,px))])}
+ svg.append(svgEl("polyline",{points:points.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#234b7a","stroke-width":3,"stroke-linejoin":"round"}));
+ svg.append(svgEl("line",{x1:xP(x),y1:200,x2:xP(x),y2:yP(y),stroke:"#a84620","stroke-width":2,"stroke-dasharray":"4 3"}),svgEl("circle",{cx:xP(x),cy:yP(y),r:5,fill:"#a84620",stroke:"white","stroke-width":1}));
+ svg.setAttribute("aria-label",eq+" のグラフ。x="+x+(quiz?" の点を示します。":"、y="+y+" の点を示します。"));
+ $("relation-domain").textContent=inverse?"この図は1≦x≦6の範囲だけ表示しています。xが0のときは反比例の式で割れません。":"この図は0≦x≦6の範囲を表示しています。";
+ const table=$("relation-table-body");table.replaceChildren();
+ addTableRow(table,"x",[1,2,3,4,5,6]);addTableRow(table,"y",[1,2,3,4,5,6].map(v=>quiz&&v===x?"？":Number(M.functionValue(kind,k,v).toFixed(2))));
+ $("relation-insight").hidden=quiz;
+ $("relation-insight").textContent=inverse?"x×y＝"+k+"。xが2倍になると、yは半分になるよ。今は x＝"+x+"、y＝"+Number(y.toFixed(2))+"。":"y÷x＝"+k+"（x≠0）。xが2倍になるとyも2倍。今は x＝"+x+"、y＝"+y+"。";
+ for(const btn of document.querySelectorAll("[data-relation-kind]"))btn.setAttribute("aria-pressed",String(btn.dataset.relationKind===kind));
+ const constants=inverse?M.inverseConstants:M.directConstants;
+ for(const btn of document.querySelectorAll("[data-rel-delta]")){const [key,d]=btn.dataset.relDelta.split(","),n=Number(d);btn.disabled=mode!=="explore"||(key==="k"?(constants.indexOf(k)+n<0||constants.indexOf(k)+n>=constants.length):(x+n<1||x+n>6))}
+}
+function renderGraphs(){
+ const values=state.gvalues,kind=state.gkind,quiz=mode==="quiz"&&!answered,svg=$("graphs-svg");
+ $("graphs-kind-title").textContent=kind==="bar"?"棒グラフ｜本の数（冊）":"折れ線グラフ｜本の数（冊）";
+ if(mode==="quiz")$("graphs-prompt").textContent=M.graphPrompt(M.graphQuestions[index]);
+ svg.replaceChildren();const xp=i=>66+i*55,yp=v=>193-v*8;
+ for(let v=0;v<=20;v+=5){svg.append(svgEl("line",{x1:38,y1:yp(v),x2:313,y2:yp(v),stroke:"#c1d0df","stroke-width":1}));textSvg(svg,31,yp(v)+4,v,{"text-anchor":"end"})}
+ svg.append(svgEl("line",{x1:38,y1:193,x2:313,y2:193,stroke:"#172b42","stroke-width":2}),svgEl("line",{x1:38,y1:193,x2:38,y2:26,stroke:"#172b42","stroke-width":2}));
+ textSvg(svg,28,19,"冊");
+ for(let i=0;i<5;i++){textSvg(svg,xp(i),212,M.days[i]);if(kind==="bar")svg.append(svgEl("rect",{x:xp(i)-16,y:yp(values[i]),width:32,height:values[i]*8,fill:"#91b5df",stroke:"#234b7a","stroke-width":1.5}))}
+ if(kind==="line"){svg.append(svgEl("polyline",{points:values.map((v,i)=>xp(i)+","+yp(v)).join(" "),fill:"none",stroke:"#234b7a","stroke-width":3}));for(let i=0;i<5;i++)svg.append(svgEl("circle",{cx:xp(i),cy:yp(values[i]),r:4.5,fill:"#a84620",stroke:"#fff","stroke-width":1}))}
+ svg.setAttribute("aria-label",(kind==="bar"?"棒":"折れ線")+"グラフ、月〜金曜日："+values.map((v,i)=>M.days[i]+" "+v+"冊").join("、"));
+ const table=$("graphs-table-body");table.replaceChildren();addTableRow(table,"曜日",M.days);addTableRow(table,"冊数",values);
+ for(let i=0;i<5;i++)$("graphs-count-"+i).textContent=values[i];
+ $("graphs-insight").hidden=quiz;
+ const max=Math.max(...values),min=Math.min(...values);
+ $("graphs-insight").textContent="最も多い日："+M.days.filter((_,i)=>values[i]===max).join("・")+"曜（"+max+"冊）。最も少ない日："+M.days.filter((_,i)=>values[i]===min).join("・")+"曜（"+min+"冊）。差は"+(max-min)+"冊。";
+ for(const btn of document.querySelectorAll("[data-graph-kind]"))btn.setAttribute("aria-pressed",String(btn.dataset.graphKind===kind));
+ for(const btn of document.querySelectorAll("[data-graph-delta]")){const [i,d]=btn.dataset.graphDelta.split(",").map(Number),n=values[i]+d;btn.disabled=mode!=="explore"||n<0||n>20}
+}
 function setDisabled(){
+ for(const b of document.querySelectorAll("#relation-answer-form button,#relation-answer,#graphs-answer-form button,#graphs-answer"))b.disabled=mode==="quiz"&&answered;
  for(const btn of document.querySelectorAll("[data-line-step]"))btn.disabled=mode!=="explore"||M.lineChange(state.ln,state.ld,Number(btn.dataset.lineStep))===state.ln;
  for(const btn of document.querySelectorAll("[data-line-den],[data-column-example],[data-column-op]"))btn.disabled=mode!=="explore";
  for(const btn of document.querySelectorAll("[data-volume]")){const [k,d]=btn.dataset.volume.split(",");btn.disabled=mode!=="explore"||M.volumeChange(state[k],Number(d))===state[k]}
@@ -208,7 +305,7 @@ function render(){
   const h=M.fractionHint(state.a,state.b),a=state.a,b=state.b;
   $("fraction-insight").hidden=mode==="quiz"&&!answered;
   $("fraction-insight").textContent="A "+a.n+"/"+a.d+" "+(h.sign===0?"＝":h.sign>0?"＞":"＜")+" B "+b.n+"/"+b.d+"。どちらも同じ"+h.denominator+"等分にすると、"+h.left+"こ と "+h.right+"こ。";
- }else if(topic==="clock")renderClock();else if(topic==="area")renderArea();else if(topic==="place")renderPlace();else if(topic==="angle")renderAngle();else if(topic==="ratio")renderRatio();else if(topic==="column")renderColumn();else if(topic==="numberline")renderNumberline();else renderVolume();
+ }else if(topic==="clock")renderClock();else if(topic==="area")renderArea();else if(topic==="place")renderPlace();else if(topic==="angle")renderAngle();else if(topic==="ratio")renderRatio();else if(topic==="column")renderColumn();else if(topic==="numberline")renderNumberline();else if(topic==="volume")renderVolume();else if(topic==="net")renderNet();else if(topic==="relation")renderRelation();else renderGraphs();
  setDisabled();
 }
 function accept(isCorrect,hint){
@@ -271,12 +368,26 @@ for(const [id,max,answer,hint] of [["column",999,()=>columnState().result,"一�
  $(id+"-answer-form").addEventListener("submit",e=>{e.preventDefault();if(mode!=="quiz"||topic!==id||answered)return;const v=M.parseAnswer($(id+"-answer").value);if(v===null||v>max){setFeedback("0から"+max+"までの整数を入力してね。");return}accept(v===answer(),hint)});
 }
 $("numberline-answer-form").addEventListener("submit",e=>{e.preventDefault();if(mode!=="quiz"||topic!=="numberline"||answered)return;const v=M.parseHundredths($("numberline-answer").value);if(v===null){setFeedback("0から2までの小数（例：0.25）で答えてね。");return}accept(v===M.lineInfo(state.ln,state.ld).hundredths,"1目盛りの大きさと、0から何目盛り進んだかを考えよう。")});
+function setNet(cells){state.netCells=free.netCells=cells.map(p=>[...p]);state.fold=free.fold=0;render()}
+$("net-board").addEventListener("click",e=>{const b=e.target.closest("[data-net-cell]");if(!b||mode!=="explore")return;const p=b.dataset.netCell.split(",").map(Number),exists=state.netCells.some(c=>c[0]===p[0]&&c[1]===p[1]);if(exists)setNet(state.netCells.filter(c=>c[0]!==p[0]||c[1]!==p[1]));else if(state.netCells.length<6)setNet([...state.netCells,p].sort((a,b)=>a[1]-b[1]||a[0]-b[0]))});
+$("net-presets").addEventListener("click",e=>{const b=e.target.closest("[data-net-preset]");if(b&&mode==="explore")setNet(M.nets[Number(b.dataset.netPreset)])});
+$("net-clear").addEventListener("click",()=>{if(mode==="explore")setNet([])});
+for(const b of document.querySelectorAll("[data-fold]"))b.addEventListener("click",()=>{if(mode!=="explore"||!M.checkNet(state.netCells).valid)return;state.fold=free.fold=Math.max(0,Math.min(4,state.fold+Number(b.dataset.fold)));render()});
+for(const b of document.querySelectorAll("[data-net-answer]"))b.addEventListener("click",()=>{if(topic==="net")accept((b.dataset.netAnswer==="true")===M.netQuestions[index].valid,"6枚の面が重ならずに閉じるか考えよう。")});
+for(const b of document.querySelectorAll("[data-relation-kind]"))b.addEventListener("click",()=>{if(mode!=="explore")return;state.rkind=free.rkind=b.dataset.relationKind;state.rk=free.rk=state.rkind==="direct"?2:12;render()});
+for(const b of document.querySelectorAll("[data-rel-delta]"))b.addEventListener("click",()=>{if(mode!=="explore")return;const [key,d]=b.dataset.relDelta.split(","),n=Number(d),constants=state.rkind==="direct"?M.directConstants:M.inverseConstants;if(key==="k"){const i=constants.indexOf(state.rk)+n;if(i>=0&&i<constants.length)state.rk=free.rk=constants[i]}else state.rx=free.rx=Math.max(1,Math.min(6,state.rx+n));render()});
+for(const b of document.querySelectorAll("[data-graph-kind]"))b.addEventListener("click",()=>{if(mode!=="explore")return;state.gkind=free.gkind=b.dataset.graphKind;render()});
+for(const b of document.querySelectorAll("[data-graph-delta]"))b.addEventListener("click",()=>{if(mode!=="explore")return;const [i,d]=b.dataset.graphDelta.split(",").map(Number),v=[...state.gvalues];v[i]=Math.max(0,Math.min(20,v[i]+d));state.gvalues=free.gvalues=v;render()});
+for(const [id,max,answer,hint] of [["relation",60,()=>M.functionValue(state.rkind,state.rk,state.rx),"比例ならy＝a×x、反比例ならy＝a÷xだよ。"],["graphs",20,()=>M.graphAnswer(M.graphQuestions[index]),"縦の目盛りと、曜日ごとの数を確かめよう。"]]){
+ $(id+"-answer-form").addEventListener("submit",e=>{e.preventDefault();if(mode!=="quiz"||topic!==id||answered)return;const v=M.parseAnswer($(id+"-answer").value);if(v===null||v>max){setFeedback("0から"+max+"までの整数で答えてね。");return}accept(v===answer(),hint)});
+}
+$("presentation-toggle").addEventListener("click",()=>{const active=document.body.classList.toggle("presentation-mode");$("presentation-toggle").setAttribute("aria-pressed",String(active));$("presentation-toggle").textContent=active?"ふつうの表示にもどす":"大きく表示（授業用）";if(active)$("presentation-toggle").scrollIntoView({block:"start"})});
 $("explore-mode").addEventListener("click",()=>setMode("explore"));
 $("quiz-mode").addEventListener("click",()=>setMode("quiz"));
 $("quiz-retry").addEventListener("click",()=>setMode("quiz"));
 $("result-explore").addEventListener("click",()=>setMode("explore"));
 $("next-question").addEventListener("click",nextQuestion);
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"})});
-window.addEventListener("hashchange",()=>{if(["#fractions","#clock","#area","#place","#angle","#ratio","#column","#numberline","#volume",""].includes(location.hash))changeTopic(M.topicFromHash(location.hash),true)});
-createClock();createAngle();$("lab-app").hidden=false;resetSession();
+window.addEventListener("hashchange",()=>{if(["#fractions","#clock","#area","#place","#angle","#ratio","#column","#numberline","#volume","#net","#relation","#graphs",""].includes(location.hash))changeTopic(M.topicFromHash(location.hash),true)});
+createClock();createAngle();createNet();$("lab-app").hidden=false;resetSession();
 })();

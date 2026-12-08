@@ -48,11 +48,12 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
    await page.goto(base+"/print/?grade=3");await visible(page,"#print-topics button");await noOverflow(page,"print "+width);
   }
   await page.setViewportSize({width:1024,height:768});
-  for(const topic of ["fractions","clock","area","place","angle","ratio","column","numberline","volume"]){
+  for(const topic of ["fractions","clock","area","place","angle","ratio","column","numberline","volume","net","relation","graphs"]){
    await page.goto(base+"/lab/#"+topic);await page.reload();await visible(page,'[data-panel="'+topic+'"]');
    const panel=page.locator('[data-panel="'+topic+'"]');await page.locator("#quiz-mode").click();await visible(page,'[data-question="'+topic+'"]');
    for(let i=0;i<10;i++){
     if(topic==="fractions"){const q=Lab.fractionQuestions[i];await panel.locator('[data-compare="'+Lab.fractionCompare(q.a,q.b)+'"]').click()}
+    else if(topic==="net"){await panel.locator('[data-net-answer="'+Lab.netQuestions[i].valid+'"]').click()}
     else if(topic==="clock"){let t=Lab.clockQuestions[i];for(const step of [60,5,1])while(t>=step){await panel.locator('[data-clock="'+step+'"]').click();t-=step}await panel.locator("#check-clock").click()}
     else{
      let answer;
@@ -63,6 +64,8 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
      if(topic==="column")answer=Lab.columnMath(...Lab.columnQuestions[i]).result;
      if(topic==="numberline")answer=Lab.lineInfo(...Lab.lineQuestions[i]).decimal;
      if(topic==="volume")answer=Lab.volumeInfo(...Lab.volumeQuestions[i]).total;
+     if(topic==="relation")answer=Lab.functionValue(...Lab.relationQuestions[i]);
+     if(topic==="graphs")answer=Lab.graphAnswer(Lab.graphQuestions[i]);
      assert.notEqual(answer,undefined);
      const field=panel.locator("#"+topic+"-answer");
      if(i===0&&topic==="area"){await field.fill("0");await panel.locator("#area-answer-form button").click();await visible(page,"#quiz-feedback");assert.ok((await page.locator("#feedback-text").textContent()).includes("もう一度"))}
@@ -74,6 +77,13 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
    await page.locator("#result-explore").click();await visible(page,'[data-panel="'+topic+'"]');
    console.log("10 questions completed:",topic);
   }
+  await page.goto(base+"/lab/#net");await page.reload();await visible(page,'[data-panel="net"]');
+  assert.equal(await page.locator("[data-net-preset]").count(),11);
+  await page.locator('[data-net-preset="10"]').click();await page.locator('[data-fold="1"]').click();assert.ok((await page.locator("#net-fold-output").textContent()).includes("25%"));
+  await page.locator("#net-clear").click();assert.ok((await page.locator("#net-count").textContent()).includes("0 / 6"));
+  await page.locator("#presentation-toggle").click();assert.equal(await page.locator("#presentation-toggle").getAttribute("aria-pressed"),"true");await page.locator("#presentation-toggle").click();
+  await page.goto(base+"/lab/#relation");await visible(page,'[data-panel="relation"]');await page.locator('[data-relation-kind="inverse"]').click();assert.ok((await page.locator("#relation-equation").textContent()).includes("÷"));
+  await page.goto(base+"/lab/#graphs");await visible(page,'[data-panel="graphs"]');await page.locator('[data-graph-kind="line"]').click();assert.equal(await page.locator("#graphs-svg polyline").count(),1);
   await page.goto(base+"/print/?grade=6");await visible(page,"#print-topics button");
   assert.equal(await page.locator('#print-grades [aria-pressed="true"]').textContent(),"6年生");
   await page.locator('[data-count="20"]').click();await page.locator("#generate").click();await visible(page,"#worksheet-preview");
@@ -87,7 +97,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:false});assert.equal(pdfPageCount(pdf),4,"A4 problem and solution pages");
   await page.locator("#include-answers").uncheck();assert.equal(await page.locator(".answer-page:visible").count(),0);const noAnswers=await page.pdf({preferCSSPageSize:true});assert.equal(pdfPageCount(noAnswers),2,"A4 problems only");
   assert.deepEqual(errors,[],"no browser runtime errors");
-  console.log("Browser QA: six viewports, grade and review state, search, 90 quiz questions, reproducible 20-question worksheet and 4/2-page PDFs.");
+  console.log("Browser QA: six viewports, grade and review state, search, 120 quiz questions, reproducible 20-question worksheet and 4/2-page PDFs.");
   await context.close();
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 });
