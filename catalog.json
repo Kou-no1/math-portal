@@ -1709,5 +1709,121 @@
       "status": "draft",
       "rights": "original-code-and-mathematical-diagrams"
     }
+  ],
+  "curriculumReference": {
+    "id": "mext-2017-math",
+    "title": "文部科学省 小学校学習指導要領（平成29年告示）第2章 第3節 算数",
+    "url": "https://www.mext.go.jp/content/1413522_001.pdf#page=66",
+    "checkedAt": "2026-12-09",
+    "scope": "学年別の大枠を参照。各教材の問題・内容・配当・教科書順の完全照合は未実施。",
+    "alignmentStatus": "recommended"
+  },
+  "gradeGuidance": [
+    {
+      "grade": 1,
+      "goal": "10よりおおきいかず、たしざん・ひきざん、かたちやとけいを学ぼう。",
+      "recommended": [
+        "g1-07ookii",
+        "g1-11tashizan",
+        "g1-08nanji"
+      ],
+      "moduleIds": [
+        "lab-clock"
+      ],
+      "gap": "いまある教材は06〜18の13ページ。前半の数え方や基本計算など、未収録の内容があるよ。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 2,
+      "goal": "大きな数、ひっ算、九九、長さや形を学ぼう。",
+      "recommended": [
+        "g2-053keta",
+        "g2-02tasizan",
+        "g2-11kakezan1"
+      ],
+      "moduleIds": [
+        "lab-place",
+        "lab-column",
+        "lab-clock"
+      ],
+      "gap": "17ページの既存教材を収録。教科書や学校の学習順に合わせて選ぼう。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 3,
+      "goal": "わり算、筆算、長さ、時こく、表やグラフを学ぼう。",
+      "recommended": [
+        "g3-01kuku",
+        "g3-03warizan",
+        "g3-04tashizan"
+      ],
+      "moduleIds": [
+        "lab-column",
+        "lab-numberline",
+        "lab-clock"
+      ],
+      "gap": "既存教材は7ページ。小数・分数、重さ、図形など、この一覧にない単元もあるよ。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 4,
+      "goal": "大きな数、小数、わり算の筆算、角や面積を学ぼう。",
+      "recommended": [
+        "g4-03warizan",
+        "g4-04kaku",
+        "g4-11menseki"
+      ],
+      "moduleIds": [
+        "lab-angle",
+        "lab-area",
+        "lab-numberline"
+      ],
+      "gap": "14ページの既存教材を収録。分数など、この一覧にない学習内容もあるよ。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 5,
+      "goal": "小数・分数の計算、体積、図形の面積や割合を学ぼう。",
+      "recommended": [
+        "g5-10bunsu",
+        "g5-13menseki",
+        "g5-14wariai"
+      ],
+      "moduleIds": [
+        "lab-fractions",
+        "lab-ratio",
+        "lab-volume"
+      ],
+      "gap": "20ページの既存教材を収録。学校の学習順に合わせて選ぼう。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 6,
+      "goal": "分数の計算、比や比例、対称な図形、面積・体積を学ぼう。",
+      "recommended": [
+        "g6-03bunsukakezan",
+        "g6-05hi",
+        "g6-11hirei"
+      ],
+      "moduleIds": [
+        "lab-fractions",
+        "lab-ratio",
+        "lab-volume"
+      ],
+      "gap": "14ページの既存教材を収録。操作教材では前の学年の基礎も復習できるよ。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    }
   ]
 }

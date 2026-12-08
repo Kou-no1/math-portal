@@ -32,5 +32,10 @@
   for(const l of lessons)if(!covered.has(l.id))errors.push("uncovered lesson: "+l.id);
   return {errors,covered:covered.size,pathCount:ids.size,stepCount:(c.learningPaths||[]).reduce((n,p)=>n+p.steps.length,0)};
  }
- return {parseRoute,parseMarks,updateMarks,validatePaths};
+ const grades=(function gradeHelpers(){
+ function parseGrade(raw){try{const x=JSON.parse(raw||"null");return x?.schemaVersion===1&&Number.isInteger(x.grade)&&x.grade>=1&&x.grade<=6?x.grade:null}catch{return null}}
+ function recommendation(ids,marks){if(!Array.isArray(ids)||ids.length===0)return null;const checked=new Set(marks);return ids.find(x=>!checked.has(x))||ids[0]}
+ return {parseGrade,recommendation};
+})();
+ return {...grades,parseRoute,parseMarks,updateMarks,validatePaths};
 });
