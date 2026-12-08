@@ -115,12 +115,13 @@ document.querySelectorAll("[data-clock]").forEach(btn=>btn.addEventListener("cli
 $("clock-reset").addEventListener("click",()=>{if(answered)return;state.clock=0;if(mode==="explore")free.clock=0;render()});
 $("check-clock").addEventListener("click",()=>accept(state.clock===M.clockQuestions[index],"長い針の1目盛りは1分。短い針の位置もたしかめよう。"));
 document.querySelectorAll("[data-area]").forEach(btn=>btn.addEventListener("click",()=>{if(mode!=="explore")return;const [key,delta]=btn.dataset.area.split(",");state[key]=M.areaSet(state[key],Number(delta));free[key]=state[key];render()}));
-$("area-answer-form").addEventListener("submit",e=>{e.preventDefault();const val=M.parseAnswer($("area-answer").value);if(val===null){setFeedback("0から100までの整数を入力してね。");$("area-answer").focus();return}accept(val===M.area(state.w,state.h),"1段にいくつあるか、何段あるかをたしかめよう。")});
+$("area-answer-form").addEventListener("submit",e=>{e.preventDefault();const val=M.parseAnswer($("area-answer").value);if(val===null||val<0||val>100){setFeedback("0から100までの整数を入力してね。");$("area-answer").focus();return}accept(val===M.area(state.w,state.h),"1段にいくつあるか、何段あるかをたしかめよう。")});
 $("explore-mode").addEventListener("click",()=>setMode("explore"));
 $("quiz-mode").addEventListener("click",()=>setMode("quiz"));
 $("quiz-retry").addEventListener("click",()=>setMode("quiz"));
 $("result-explore").addEventListener("click",()=>setMode("explore"));
 $("next-question").addEventListener("click",nextQuestion);
-window.addEventListener("hashchange",()=>changeTopic(M.topicFromHash(location.hash),true));
+document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"})});
+window.addEventListener("hashchange",()=>{if(["#fractions","#clock","#area",""].includes(location.hash))changeTopic(M.topicFromHash(location.hash),true)});
 createClock();$("lab-app").hidden=false;resetSession();
 })();
