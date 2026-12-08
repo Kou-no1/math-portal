@@ -58,7 +58,7 @@ function route(focus=false){
  if(isHome){showRecent();if(focus)moveFocus($("home-heading"));return}
  if(type==="map"){if(focus)moveFocus($("map-heading"));return}
  if(type==="path"){
-  const panel=panels.find(p=>p.dataset.pathPanel===value);$("share-url").value=location.href;$("copy-status").textContent="";
+  const panel=panels.find(p=>p.dataset.pathPanel===value);const share=new URL(location.href);share.search="";share.hash="path-"+value;$("share-url").value=share.href;$("copy-status").textContent="";
   if(focus)moveFocus(panel.querySelector("h2"));return;
  }
  let count=0;const tokens=norm(value).split(/\s+/).filter(Boolean);

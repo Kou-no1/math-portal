@@ -16,3 +16,7 @@
 @media(prefers-reduced-motion:reduce){.map-entry:active,.map-card:active,.path-lesson:active{transform:none}}
 @media(forced-colors:active){.map-entry,.map-card,.path-step,.review-check{border:2px solid ButtonText}.map-entry{background:ButtonFace;color:ButtonText}.map-entry .arrow,.map-entry>span:nth-child(2)>span{color:ButtonText}.path-step.is-checked{outline:2px solid Highlight}}
 @media print{.map-entry,.path-nav,.review-check,.share-box,.path-header .primary{display:none!important}.path-step{break-inside:avoid}}
+
+/* Keep the review entry in the first viewport, while grade links remain visible. */
+.map-entry{margin-top:12px;margin-bottom:8px}
+@media(max-width:520px){.map-entry{margin-top:8px;min-height:86px}}
