@@ -98,11 +98,12 @@
   return {valid:true,reason:"6枚が重ならず、立方体の6面になります。"};
  }
  const all=hexominoes(),nets=all.filter(c=>checkNet(c).valid),invalidNets=all.filter(c=>!checkNet(c).valid);
- const netQuestions=Array.from({length:10},(_,i)=>i%2===0?{cells:nets[(i/2)*2],valid:true}:{cells:invalidNets[Math.floor(i/2)*3],valid:false});
+ const fittingInvalidNets=invalidNets.filter(c=>c.every(([x,y])=>x>=0&&y>=0&&x<5&&y<5));
+ const netQuestions=Array.from({length:10},(_,i)=>i%2===0?{cells:nets[(i/2)*2],valid:true}:{cells:fittingInvalidNets[Math.floor(i/2)*3],valid:false});
  function foldFaces(cells,t){
   if(!checkNet(cells).valid)return [];
   const project=([x,y,z])=>[x*0.87-y*0.62,(x*0.38+y*0.54-z*0.95)];
-  return frames(cells,t).map((f,i)=>({i,points:vertices(f).map(project),depth:f.c[0]*0.6+f.c[1]*0.85+f.c[2]*0.45})).sort((a,b)=>a.depth-b.depth);
+  return frames(cells,t).map((f,i)=>({i,points:vertices(f).map(project),depth:f.c[0]*0.589+f.c[1]*0.8265+f.c[2]*0.7054})).sort((a,b)=>a.depth-b.depth);
  }
  const directConstants=[1,2,3,4,5],inverseConstants=[12,24,36,48,60];
  function functionValue(kind,k,x){

@@ -53,7 +53,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
    const panel=page.locator('[data-panel="'+topic+'"]');await page.locator("#quiz-mode").click();await visible(page,'[data-question="'+topic+'"]');
    for(let i=0;i<10;i++){
     if(topic==="fractions"){const q=Lab.fractionQuestions[i];await panel.locator('[data-compare="'+Lab.fractionCompare(q.a,q.b)+'"]').click()}
-    else if(topic==="net"){await panel.locator('[data-net-answer="'+Lab.netQuestions[i].valid+'"]').click()}
+    else if(topic==="net"){assert.equal(await panel.locator('#net-board [aria-pressed="true"]').count(),6);await panel.locator('[data-net-answer="'+Lab.netQuestions[i].valid+'"]').click()}
     else if(topic==="clock"){let t=Lab.clockQuestions[i];for(const step of [60,5,1])while(t>=step){await panel.locator('[data-clock="'+step+'"]').click();t-=step}await panel.locator("#check-clock").click()}
     else{
      let answer;
@@ -86,6 +86,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   await page.goto(base+"/lab/#graphs");await visible(page,'[data-panel="graphs"]');await page.locator('[data-graph-kind="line"]').click();assert.equal(await page.locator("#graphs-svg polyline").count(),1);
   await page.goto(base+"/print/?grade=6");await visible(page,"#print-topics button");
   assert.equal(await page.locator('#print-grades [aria-pressed="true"]').textContent(),"6年生");
+  assert.equal(await page.locator("#print-topics button").count(),4);
   await page.locator('[data-count="20"]').click();await page.locator("#generate").click();await visible(page,"#worksheet-preview");
   assert.equal(await page.locator(".worksheet-page").count(),4);
   const prompts=await page.locator(".worksheet-page:not(.answer-page) .question-prompt").allTextContents();assert.equal(prompts.length,20);assert.equal(new Set(prompts).size,20);

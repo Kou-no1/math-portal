@@ -254,7 +254,7 @@ function renderGraphs(){
  $("graphs-kind-title").textContent=kind==="bar"?"棒グラフ｜本の数（冊）":"折れ線グラフ｜本の数（冊）";
  if(mode==="quiz")$("graphs-prompt").textContent=M.graphPrompt(M.graphQuestions[index]);
  svg.replaceChildren();const xp=i=>66+i*55,yp=v=>193-v*8;
- for(let v=0;v<=20;v+=5){svg.append(svgEl("line",{x1:38,y1:yp(v),x2:313,y2:yp(v),stroke:"#c1d0df","stroke-width":1}));textSvg(svg,31,yp(v)+4,v,{"text-anchor":"end"})}
+ for(let v=0;v<=20;v++){svg.append(svgEl("line",{x1:38,y1:yp(v),x2:313,y2:yp(v),stroke:v%5===0?"#9bb0c4":"#e0e8f1","stroke-width":v%5===0?1:0.6}));if(v%5===0)textSvg(svg,31,yp(v)+4,v,{"text-anchor":"end"})}
  svg.append(svgEl("line",{x1:38,y1:193,x2:313,y2:193,stroke:"#172b42","stroke-width":2}),svgEl("line",{x1:38,y1:193,x2:38,y2:26,stroke:"#172b42","stroke-width":2}));
  textSvg(svg,28,19,"冊");
  for(let i=0;i<5;i++){textSvg(svg,xp(i),212,M.days[i]);if(kind==="bar")svg.append(svgEl("rect",{x:xp(i)-16,y:yp(values[i]),width:32,height:values[i]*8,fill:"#91b5df",stroke:"#234b7a","stroke-width":1.5}))}

@@ -20,6 +20,8 @@ function sheet(rows,isAnswer,page,pages,title){
  box.append(meta,h,details);
  if(!isAnswer)box.append(node("p","なまえ：____________________　　日づけ：____________","name-line"));
  if(topic==="area"&&!isAnswer)box.append(node("p","長方形の面積をcm²で求めましょう。","sheet-instruction"));
+ if(topic==="volume"&&!isAnswer)box.append(node("p","直方体の体積をcm³で求めましょう。","sheet-instruction"));
+ if(["proportion","inverse"].includes(topic)&&!isAnswer)box.append(node("p","xの値を式に当てはめて、yの値を求めましょう。","sheet-instruction"));
  if(topic==="division"&&!isAnswer)box.append(node("p","商とあまりを書きましょう。","sheet-instruction"));
  if(topic.startsWith("fraction")&&!isAnswer)box.append(node("p","約分して答えましょう。仮分数・整数で答えてもよいです。","sheet-instruction"));
  const list=node("ol",undefined,"question-list");list.start=(page-1)*10+1;
