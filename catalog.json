@@ -1766,7 +1766,7 @@
   "gradeGuidance": [
     {
       "grade": 1,
-      "goal": "10よりおおきいかず、たしざん・ひきざん、かたちやとけいを学ぼう。",
+      "goal": "10までの かず、あわせる・へらす けいさん、かたちやとけいを学ぼう。",
       "recommended": [
         "g1-07ookii",
         "g1-11tashizan",
@@ -1775,7 +1775,7 @@
       "moduleIds": [
         "lab-clock"
       ],
-      "gap": "いまある教材は06〜18の13ページ。前半の数え方や基本計算など、未収録の内容があるよ。",
+      "gap": "既存13ページに、前半の数・計算・長さを学ぶ新しい補助教材6種類を追加。まだすべての学習内容を網羅してはいません。",
       "alignmentStatus": "recommended",
       "sourceRef": "mext-2017-math",
       "checkedAt": "2026-12-09"
@@ -1800,7 +1800,7 @@
     },
     {
       "grade": 3,
-      "goal": "わり算、筆算、長さ、時こく、表やグラフを学ぼう。",
+      "goal": "わり算、かけ算、筆算、小数・分数、重さや図形、表やグラフを学ぼう。",
       "recommended": [
         "g3-01kuku",
         "g3-03warizan",
@@ -1812,7 +1812,7 @@
         "lab-clock",
         "lab-graphs"
       ],
-      "gap": "既存教材は7ページ。小数・分数、重さ、図形など、この一覧にない単元もあるよ。",
+      "gap": "既存7ページに、数・計算・重さ・図形などの新しい補助教材9種類を追加。そろばんは数の読み方が中心です。",
       "alignmentStatus": "recommended",
       "sourceRef": "mext-2017-math",
       "checkedAt": "2026-12-09"
@@ -1876,6 +1876,225 @@
       "alignmentStatus": "recommended",
       "sourceRef": "mext-2017-math",
       "checkedAt": "2026-12-09"
+    }
+  ],
+  "supplementReference": {
+    "title": "小学校学習指導要領（平成29年告示）解説 算数編",
+    "url": "https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=18",
+    "pages": "12–13（図1）",
+    "checkedAt": "2026-12-09",
+    "scope": "1年・3年の領域構成を参照し、部分的な補助教材を新規制作。個別問題・指導順の教員レビュー未実施。"
+  },
+  "supplementalUnits": [
+    {
+      "id": "count",
+      "grade": 1,
+      "title": "10までの かずを かぞえよう",
+      "preview": "● ● ● ●",
+      "goal": "ものを一つずつ数え、数と個数をつなげる。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#count",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "order",
+      "grade": 1,
+      "title": "なんばんめ？",
+      "preview": "● ● ★ ● ●",
+      "goal": "左・右から数えた順番を考える。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#order",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "make-ten",
+      "grade": 1,
+      "title": "10の まとまりを つくろう",
+      "preview": "7 ＋ □ ＝ 10",
+      "goal": "10になる数の組み合わせを見つける。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#make-ten",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "first-add",
+      "grade": 1,
+      "title": "あわせて いくつ？",
+      "preview": "3 ＋ 2",
+      "goal": "合わせる場面と足し算をつなげる。",
+      "domain": "A(2)",
+      "path": "addition",
+      "url": "./foundation/#first-add",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "first-sub",
+      "grade": 1,
+      "title": "のこりは いくつ？",
+      "preview": "8 − 3",
+      "goal": "取り去る場面と引き算をつなげる。",
+      "domain": "A(2)",
+      "path": "addition",
+      "url": "./foundation/#first-sub",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "compare-length",
+      "grade": 1,
+      "title": "どちらが ながい？",
+      "preview": "▰▰▰　▰▰",
+      "goal": "端をそろえ、同じ単位で長さを比べる。",
+      "domain": "C(1)",
+      "path": "measure",
+      "url": "./foundation/#compare-length",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "large-number",
+      "grade": 3,
+      "title": "万の位を読み取ろう",
+      "preview": "2万 3000",
+      "goal": "万・千・百・十・一のまとまりを読む。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#large-number",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "multiply",
+      "grade": 3,
+      "title": "大きな数のかけ算",
+      "preview": "23 × 4",
+      "goal": "十の位と一の位などに分けて積を求める。",
+      "domain": "A(3)",
+      "path": "multiplication",
+      "url": "./foundation/#multiply",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "decimal",
+      "grade": 3,
+      "title": "小数のしくみと計算",
+      "preview": "1.2 ＋ 0.4",
+      "goal": "0.1を単位に小数の足し算・引き算を考える。",
+      "domain": "A(5)",
+      "path": "decimals",
+      "url": "./foundation/#decimal",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "fraction",
+      "grade": 3,
+      "title": "分数のしくみと計算",
+      "preview": "2/5 ＋ 1/5",
+      "goal": "同じ分母の分数を単位分数の個数で考える。",
+      "domain": "A(6)",
+      "path": "fractions",
+      "url": "./foundation/#fraction",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "unknown",
+      "grade": 3,
+      "title": "□を使った式",
+      "preview": "□ ＋ 18 ＝ 43",
+      "goal": "式の関係を使って未知の数を求める。",
+      "domain": "A(7)",
+      "path": "thinking",
+      "url": "./foundation/#unknown",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "abacus",
+      "grade": 3,
+      "title": "そろばんで数を表そう",
+      "preview": "五珠 ＋ 一珠",
+      "goal": "五珠と一珠の組み合わせから数を読む。",
+      "domain": "A(8)",
+      "path": "numbers",
+      "url": "./foundation/#abacus",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "triangle",
+      "grade": 3,
+      "title": "三角形のなかま",
+      "preview": "△　△",
+      "goal": "辺の長さの関係から正三角形・二等辺三角形を考える。",
+      "domain": "B(1)",
+      "path": "shapes",
+      "url": "./foundation/#triangle",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "circle",
+      "grade": 3,
+      "title": "円の半径と直径",
+      "preview": "○ ──",
+      "goal": "中心から円周までの長さと直径の関係を考える。",
+      "domain": "B(1)",
+      "path": "shapes",
+      "url": "./foundation/#circle",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "mass",
+      "grade": 3,
+      "title": "重さの単位を考えよう",
+      "preview": "1kg ＝ 1000g",
+      "goal": "gとkgの関係を使って換算・比較する。",
+      "domain": "C(1)",
+      "path": "measure",
+      "url": "./foundation/#mass",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
     }
   ]
 }
