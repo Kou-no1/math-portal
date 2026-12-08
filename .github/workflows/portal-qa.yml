@@ -1,0 +1,27 @@
+name: Portal quality checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: portal-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run dependency-free Node tests
+        run: |
+          node --version
+          node --test tests/*.test.mjs
+      - name: Check generated portal reproducibility
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code -- index.html
