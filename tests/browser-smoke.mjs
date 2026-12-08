@@ -1,0 +1,93 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFile,stat} from "node:fs/promises";
+import {resolve,join,extname,sep} from "node:path";
+import {fileURLToPath} from "node:url";
+import {chromium} from "playwright";
+import Lab from "../lab/model.js";
+const root=resolve(fileURLToPath(new URL("../",import.meta.url)));
+const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8"};
+const server=createServer(async(req,res)=>{try{
+ const u=new URL(req.url,"http://localhost"),p=resolve(root,"."+decodeURIComponent(u.pathname));if(p!==root&&!p.startsWith(root+sep)){res.writeHead(403);res.end();return}
+ const info=await stat(p);const file=info.isDirectory()?join(p,"index.html"):p;
+ const data=await readFile(file);res.writeHead(200,{"Content-Type":types[extname(file)]||"application/octet-stream"});res.end(data);
+ }catch{res.writeHead(404);res.end("Not found")}});
+async function visible(page,selector){await page.locator(selector).first().waitFor({state:"visible",timeout:5000})}
+async function noOverflow(page,label){const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(d.scroll<=d.w+2,label+" overflow: "+JSON.stringify(d))}
+test("browser journeys: grade navigation, saved state, all lab quizzes, print output and responsive widths", {timeout:210000},async()=>{
+ await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve)});
+ const base="http://127.0.0.1:"+server.address().port;let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:1024,height:768}}),page=await context.newPage();
+  page.setDefaultTimeout(5000);
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.goto(base+"/");await visible(page,".grade-choice");
+  await page.locator('.grade-choice[href="#grade-2"]').click();await visible(page,'[data-grade-guide="2"]');
+  assert.equal(await page.locator('[data-grade-guide="2"] [data-guide-primary]').getAttribute("data-open-lesson"),"g2-053keta");
+  const keys=await page.evaluate(()=>JSON.parse(localStorage.getItem("math-portal:v1:selected-grade")));
+  assert.deepEqual(keys,{schemaVersion:1,grade:2});
+  await page.goto(base+"/#path-numbers");await visible(page,'[data-path-panel="numbers"]');
+  await page.locator('[data-path-panel="numbers"] input[data-review-id="g2-053keta"]').check();
+  await page.goto(base+"/#grade-2");await visible(page,'[data-grade-guide="2"]');
+  assert.equal(await page.locator('[data-grade-guide="2"] [data-guide-primary]').getAttribute("data-open-lesson"),"g2-02tasizan");
+  await page.goto(base+"/#home");await visible(page,"#saved-grade-link");
+  await page.locator("#forget-grade").click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem("math-portal:v1:selected-grade")),null);
+  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem("math-portal:v1:review-marks")).ids.includes("g2-053keta")));
+  await page.goto(base+"/#path-fractions");await visible(page,'[data-path-panel="fractions"]');
+  assert.equal(await page.locator('[data-path-panel="fractions"] .path-lab-link').getAttribute("href"),"./lab/#fractions");
+  await page.goto(base+"/#home");await page.locator("#search-input").fill("分数");await page.locator("#search-form button").click();await visible(page,"#results-heading");
+  assert.ok((await page.locator("[data-lesson-id]:visible").count())>0);assert.ok((await page.locator("[data-lesson-id]:visible").count())<85);
+  for(const width of [320,375,390,768,1024,1440]){
+   await page.setViewportSize({width,height:800});await page.goto(base+"/");await visible(page,".grade-choice");await noOverflow(page,"home "+width);
+   const rect=await page.locator(".grade-choice").first().boundingBox();assert.ok(rect.width>=48&&rect.height>=48);
+   await page.goto(base+"/#grade-3");await visible(page,'[data-grade-guide="3"]');await noOverflow(page,"grade "+width);
+   await page.goto(base+"/lab/#volume");await visible(page,'[data-panel="volume"]');await noOverflow(page,"volume "+width);
+   await page.goto(base+"/print/?grade=3");await visible(page,"#print-topics button");await noOverflow(page,"print "+width);
+  }
+  await page.setViewportSize({width:1024,height:768});
+  for(const topic of ["fractions","clock","area","place","angle","ratio","column","numberline","volume"]){
+   await page.goto(base+"/lab/#"+topic);await page.reload();await visible(page,'[data-panel="'+topic+'"]');
+   const panel=page.locator('[data-panel="'+topic+'"]');await page.locator("#quiz-mode").click();await visible(page,'[data-question="'+topic+'"]');
+   for(let i=0;i<10;i++){
+    if(topic==="fractions"){const q=Lab.fractionQuestions[i];await panel.locator('[data-compare="'+Lab.fractionCompare(q.a,q.b)+'"]').click()}
+    else if(topic==="clock"){let t=Lab.clockQuestions[i];for(const step of [60,5,1])while(t>=step){await panel.locator('[data-clock="'+step+'"]').click();t-=step}await panel.locator("#check-clock").click()}
+    else{
+     let answer;
+     if(topic==="area")answer=Lab.area(...Lab.areaQuestions[i]);
+     if(topic==="place")answer=Lab.placeQuestions[i];
+     if(topic==="angle")answer=Lab.angleQuestions[i];
+     if(topic==="ratio")answer=Lab.ratioQuestions[i][1];
+     if(topic==="column")answer=Lab.columnMath(...Lab.columnQuestions[i]).result;
+     if(topic==="numberline")answer=Lab.lineInfo(...Lab.lineQuestions[i]).decimal;
+     if(topic==="volume")answer=Lab.volumeInfo(...Lab.volumeQuestions[i]).total;
+     assert.notEqual(answer,undefined);
+     const field=panel.locator("#"+topic+"-answer");
+     if(i===0&&topic==="area"){await field.fill("0");await panel.locator("#area-answer-form button").click();await visible(page,"#quiz-feedback");assert.ok((await page.locator("#feedback-text").textContent()).includes("もう一度"))}
+     await field.fill(String(answer));await panel.locator("#"+topic+"-answer-form button").click();
+    }
+    await visible(page,"#next-question");assert.ok((await page.locator("#feedback-text").textContent()).includes("正解"));await page.locator("#next-question").click();
+   }
+   await visible(page,"#quiz-result");assert.ok((await page.locator("#result-score").textContent()).includes(topic==="area"?"9 / 10":"10 / 10"),topic);
+   await page.locator("#result-explore").click();await visible(page,'[data-panel="'+topic+'"]');
+   console.log("10 questions completed:",topic);
+  }
+  await page.goto(base+"/print/?grade=6");await visible(page,"#print-topics button");
+  assert.equal(await page.locator('#print-grades [aria-pressed="true"]').textContent(),"6年生");
+  await page.locator('[data-count="20"]').click();await page.locator("#generate").click();await visible(page,"#worksheet-preview");
+  assert.equal(await page.locator(".worksheet-page").count(),4);
+  const prompts=await page.locator(".worksheet-page:not(.answer-page) .question-prompt").allTextContents();assert.equal(prompts.length,20);assert.equal(new Set(prompts).size,20);
+  const answerPages=await page.locator(".answer-page .question-prompt").allTextContents();assert.deepEqual(answerPages,prompts);
+  const seed=await page.locator("#worksheet-seed").inputValue();
+  await page.locator(".print-settings details summary").click();await page.locator("#restore").click();await visible(page,"#worksheet-preview");
+  assert.equal(await page.locator("#worksheet-seed").inputValue(),seed);assert.deepEqual(await page.locator(".worksheet-page:not(.answer-page) .question-prompt").allTextContents(),prompts);
+  const pdfPageCount=bytes=>(Buffer.from(bytes).toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
+  const pdf=await page.pdf({preferCSSPageSize:true,printBackground:false});assert.equal(pdfPageCount(pdf),4,"A4 problem and solution pages");
+  await page.locator("#include-answers").uncheck();assert.equal(await page.locator(".answer-page:visible").count(),0);const noAnswers=await page.pdf({preferCSSPageSize:true});assert.equal(pdfPageCount(noAnswers),2,"A4 problems only");
+  assert.deepEqual(errors,[],"no browser runtime errors");
+  console.log("Browser QA: six viewports, grade and review state, search, 90 quiz questions, reproducible 20-question worksheet and 4/2-page PDFs.");
+  await context.close();
+ }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
+});
