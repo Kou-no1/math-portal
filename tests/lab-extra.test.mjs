@@ -14,9 +14,9 @@ test("all 210 percent states yield exact whole-number comparison quantities",()=
  for(let b=20;b<=200;b+=20)for(let p=0;p<=100;p+=5){const r=M.percentInfo(b,p);assert.ok(Number.isInteger(r.amount));assert.equal(r.amount*100,b*p);assert.equal(r.decimal,p/100);for(const [k,d] of [["base",-20],["base",20],["pct",-5],["pct",5]]){const z=M.ratioChange(b,p,k,d);assert.ok(Number.isInteger(M.percentInfo(z.base,z.pct).amount))}}
  assert.equal(M.percentInfo(200,25).amount,50);assert.throws(()=>M.percentInfo(0,25),RangeError);
 });
-test("six original modules, question banks and course links",()=>{
+test("original module question banks and course links",()=>{
  const c=JSON.parse(readFileSync(new URL("../catalog.json",import.meta.url),"utf8")),lab=readFileSync(new URL("../lab/index.html",import.meta.url),"utf8"),home=readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.equal(c.originalModules.length,6);assert.equal(c.originalModules.reduce((n,m)=>n+m.questionCount,0),60);
+ assert.equal(c.originalModules.length,9);assert.equal(c.originalModules.reduce((n,m)=>n+m.questionCount,0),90);
  for(const m of c.originalModules){const topic=m.url.split("#")[1];assert.equal(M.topicFromHash("#"+topic),topic);assert.ok(lab.includes('data-panel="'+topic+'"'));assert.ok(lab.includes('href="#'+topic+'"'));assert.ok(home.includes('href="'+m.url+'"'));assert.ok(c.learningPaths.some(p=>p.id===m.pathId))}
  for(const q of M.placeQuestions)assert.ok(Number.isInteger(M.placeParts(q).ones));
  for(const q of M.angleQuestions)assert.ok(Number.isFinite(M.anglePoint(q).x));

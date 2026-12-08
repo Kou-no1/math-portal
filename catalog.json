@@ -1665,6 +1665,49 @@
       "questionCount": 10,
       "status": "draft",
       "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-column",
+      "title": "筆算を一桁ずつ考える",
+      "url": "./lab/#column",
+      "grades": [
+        2,
+        3
+      ],
+      "pathId": "addition",
+      "cta": "筆算の途中を確かめる",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-numberline",
+      "title": "数直線で小数と分数をつなぐ",
+      "url": "./lab/#numberline",
+      "grades": [
+        3,
+        4,
+        5
+      ],
+      "pathId": "decimals",
+      "cta": "数直線を動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-volume",
+      "title": "立方体を積んで体積を求める",
+      "url": "./lab/#volume",
+      "grades": [
+        5,
+        6
+      ],
+      "pathId": "area",
+      "cta": "立方体を積み上げる",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
     }
   ]
 }
