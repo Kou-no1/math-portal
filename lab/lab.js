@@ -4,7 +4,7 @@ const M=globalThis.MathLabModel;if(!M)return;
 const $=id=>document.getElementById(id);
 const panels=[...document.querySelectorAll("[data-panel]")];
 let topic=M.topicFromHash(location.hash),mode="explore",index=0,firstCorrect=0,attempts=0,answered=false,finished=false;
-const free={a:{n:1,d:2},b:{n:2,d:4},clock:210,w:4,h:3};
+const free={a:{n:1,d:2},b:{n:2,d:4},clock:210,w:4,h:3,place:123,angle:60,base:100,pct:25};
 let state={...free,a:{...free.a},b:{...free.b}};
 const qCount=10;
 const activePanel=()=>panels.find(p=>p.dataset.panel===topic);
@@ -20,7 +20,10 @@ function loadQuestion(){
  attempts=0;answered=false;clearFeedback();
  if(topic==="fractions"){const q=M.fractionQuestions[index];state.a={...q.a};state.b={...q.b}}
  else if(topic==="clock"){state.clock=0;$("clock-target").textContent=M.clockParts(M.clockQuestions[index]).label+" をつくろう"}
- else{const [w,h]=M.areaQuestions[index];state.w=w;state.h=h;$("area-answer").value=""}
+ else if(topic==="area"){const [w,h]=M.areaQuestions[index];state.w=w;state.h=h;$("area-answer").value=""}
+ else if(topic==="place"){state.place=M.placeQuestions[index];$("place-answer").value=""}
+ else if(topic==="angle"){state.angle=M.angleQuestions[index];$("angle-answer").value=""}
+ else{[state.base,state.pct]=M.ratioQuestions[index];$("ratio-answer").value=""}
 }
 function changeTopic(next,move=false){
  if(next===topic&&move)return;
@@ -53,7 +56,56 @@ function renderArea(){
  $("area-insight").hidden=mode==="quiz"&&!answered;
  $("area-insight").textContent=h+" × "+w+" = "+M.area(w,h)+"㎠。1段に"+w+"マス、それが"+h+"段あるね。";
 }
+function renderPlace(){
+ const parts=M.placeParts(state.place);
+ $("place-total").textContent=String(state.place);$("place-total").hidden=mode==="quiz"&&!answered;
+ for(const k of ["hundreds","tens","ones"]){
+  const count=parts[k],label={hundreds:"百",tens:"十",ones:"一"}[k];
+  $("place-count-"+k).textContent=count+"こ";
+  const root=$("place-blocks-"+k);root.setAttribute("aria-label",label+"のまとまりが"+count+"こ");
+  root.replaceChildren(...Array.from({length:count},()=>{const cell=document.createElement("span");cell.className="place-block "+k;cell.setAttribute("aria-hidden","true");return cell}));
+  if(count===0){const none=document.createElement("span");none.className="micro";none.textContent="0こ";root.append(none)}
+ }
+ $("place-insight").hidden=mode==="quiz"&&!answered;
+ $("place-insight").textContent=parts.hundreds+"×100 ＋ "+parts.tens+"×10 ＋ "+parts.ones+"×1 ＝ "+state.place+"。10こで次の位の1つ分だよ。";
+}
+const svgNS="http://www.w3.org/2000/svg";
+function svgEl(tag,attrs,text){
+ const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=String(text);return el;
+}
+function createAngle(){
+ const root=$("angle-ticks");
+ for(let a=0;a<=180;a+=5){
+  const out=M.anglePoint(a,120),inside=M.anglePoint(a,a%30===0?105:a%10===0?110:115);
+  root.append(svgEl("line",{x1:out.x,y1:out.y,x2:inside.x,y2:inside.y,stroke:"#455970","stroke-width":a%30===0?2:1}));
+  if(a%30===0){const label=M.anglePoint(a,94);root.append(svgEl("text",{x:label.x,y:label.y-4,"text-anchor":"middle","dominant-baseline":"central","font-size":12,"font-weight":700,fill:"#172b42"},a))}
+ }
+}
+function renderAngle(){
+ const a=state.angle,p=M.anglePoint(a,119),arc=M.anglePoint(a,37);
+ $("angle-ray").setAttribute("x2",p.x);$("angle-ray").setAttribute("y2",p.y);
+ $("angle-arc").setAttribute("d",a===0?"":"M 197 162 A 37 37 0 0 0 "+arc.x+" "+arc.y);
+ $("angle-diagram").setAttribute("aria-label","右を0度とする分度器。動く辺は"+a+"度の位置。");
+ $("angle-total").textContent=a+"°";$("angle-total").hidden=mode==="quiz"&&!answered;
+ $("angle-insight").hidden=mode==="quiz"&&!answered;
+ $("angle-insight").textContent=a===0?"辺が重なると0°。":a<90?"90°より小さい角だね。":a===90?"90°は直角だよ。":a<180?"直角より大きく、180°より小さい角だね。":"180°まで開くと一直線になるよ。";
+ for(const btn of document.querySelectorAll("[data-angle-preset]"))btn.setAttribute("aria-pressed",String(Number(btn.dataset.anglePreset)===a));
+}
+function renderRatio(){
+ const {base,pct,amount,decimal}=M.percentInfo(state.base,state.pct);
+ $("ratio-base").textContent=base;$("ratio-amount").textContent=amount;
+ const grid=$("ratio-grid");grid.setAttribute("aria-label","100マスのうち"+pct+"マスに色がついています");
+ grid.replaceChildren(...Array.from({length:100},(_,i)=>{const cell=document.createElement("span");if(i<pct)cell.className="filled";cell.setAttribute("aria-hidden","true");return cell}));
+ $("ratio-total").textContent=pct+"%";$("ratio-total").hidden=mode==="quiz"&&!answered;
+ $("ratio-insight").hidden=mode==="quiz"&&!answered;
+ $("ratio-insight").textContent=amount+" ÷ "+base+" ＝ "+decimal+"。小数の割合を100倍すると"+pct+"%。";
+}
 function setDisabled(){
+ for(const btn of document.querySelectorAll("[data-place-delta]"))btn.disabled=mode!=="explore"||M.placeChange(state.place,Number(btn.dataset.placeDelta))===state.place;
+ for(const btn of document.querySelectorAll("[data-angle-delta]"))btn.disabled=mode!=="explore"||M.angleSet(state.angle,Number(btn.dataset.angleDelta))===state.angle;
+ for(const btn of document.querySelectorAll("[data-ratio]")){const [k,d]=btn.dataset.ratio.split(","),z=M.ratioChange(state.base,state.pct,k,Number(d));btn.disabled=mode!=="explore"||(z.base===state.base&&z.pct===state.pct)}
+ for(const btn of document.querySelectorAll("[data-angle-preset]"))btn.disabled=mode!=="explore";
+ for(const btn of document.querySelectorAll("#place-answer-form button,#place-answer,#angle-answer-form button,#angle-answer,#ratio-answer-form button,#ratio-answer"))btn.disabled=mode==="quiz"&&answered;
  for(const btn of document.querySelectorAll("[data-frac]")){
   const [side,key,raw]=btn.dataset.frac.split(","),v=Number(raw),f=state[side];
   btn.disabled=mode==="quiz"||JSON.stringify(M.fractionSet(f,key,v))===JSON.stringify(f);
@@ -78,7 +130,7 @@ function render(){
   const h=M.fractionHint(state.a,state.b),a=state.a,b=state.b;
   $("fraction-insight").hidden=mode==="quiz"&&!answered;
   $("fraction-insight").textContent="A "+a.n+"/"+a.d+" "+(h.sign===0?"＝":h.sign>0?"＞":"＜")+" B "+b.n+"/"+b.d+"。どちらも同じ"+h.denominator+"等分にすると、"+h.left+"こ と "+h.right+"こ。";
- }else if(topic==="clock")renderClock();else renderArea();
+ }else if(topic==="clock")renderClock();else if(topic==="area")renderArea();else if(topic==="place")renderPlace();else if(topic==="angle")renderAngle();else renderRatio();
  setDisabled();
 }
 function accept(isCorrect,hint){
@@ -116,12 +168,23 @@ $("clock-reset").addEventListener("click",()=>{if(answered)return;state.clock=0;
 $("check-clock").addEventListener("click",()=>accept(state.clock===M.clockQuestions[index],"長い針の1目盛りは1分。短い針の位置もたしかめよう。"));
 document.querySelectorAll("[data-area]").forEach(btn=>btn.addEventListener("click",()=>{if(mode!=="explore")return;const [key,delta]=btn.dataset.area.split(",");state[key]=M.areaSet(state[key],Number(delta));free[key]=state[key];render()}));
 $("area-answer-form").addEventListener("submit",e=>{e.preventDefault();const val=M.parseAnswer($("area-answer").value);if(val===null||val<0||val>100){setFeedback("0から100までの整数を入力してね。");$("area-answer").focus();return}accept(val===M.area(state.w,state.h),"1段にいくつあるか、何段あるかをたしかめよう。")});
+document.querySelectorAll("[data-place-delta]").forEach(btn=>btn.addEventListener("click",()=>{if(mode!=="explore")return;state.place=M.placeChange(state.place,Number(btn.dataset.placeDelta));free.place=state.place;render()}));
+document.querySelectorAll("[data-angle-delta]").forEach(btn=>btn.addEventListener("click",()=>{if(mode!=="explore")return;state.angle=M.angleSet(state.angle,Number(btn.dataset.angleDelta));free.angle=state.angle;render()}));
+document.querySelectorAll("[data-angle-preset]").forEach(btn=>btn.addEventListener("click",()=>{if(mode!=="explore")return;state.angle=Number(btn.dataset.anglePreset);free.angle=state.angle;render()}));
+document.querySelectorAll("[data-ratio]").forEach(btn=>btn.addEventListener("click",()=>{if(mode!=="explore")return;const [k,d]=btn.dataset.ratio.split(","),z=M.ratioChange(state.base,state.pct,k,Number(d));state.base=free.base=z.base;state.pct=free.pct=z.pct;render()}));
+for(const [id,max,answer,hint] of [
+ ["place",999,()=>state.place,"百・十・一のまとまりを、それぞれ数えて足そう。"],
+ ["angle",180,()=>state.angle,"右側の0度から、5度ずつ目盛りを読もう。"],
+ ["ratio",100,()=>state.pct,"くらべる量÷もとにする量×100で求めよう。"]
+]){
+ $(id+"-answer-form").addEventListener("submit",e=>{e.preventDefault();if(mode!=="quiz"||topic!==id||answered)return;const input=$(id+"-answer"),v=M.parseAnswer(input.value);if(v===null||v>max){setFeedback("0から"+max+"までの整数を入力してね。");input.focus();return}accept(v===answer(),hint)});
+}
 $("explore-mode").addEventListener("click",()=>setMode("explore"));
 $("quiz-mode").addEventListener("click",()=>setMode("quiz"));
 $("quiz-retry").addEventListener("click",()=>setMode("quiz"));
 $("result-explore").addEventListener("click",()=>setMode("explore"));
 $("next-question").addEventListener("click",nextQuestion);
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"})});
-window.addEventListener("hashchange",()=>{if(["#fractions","#clock","#area",""].includes(location.hash))changeTopic(M.topicFromHash(location.hash),true)});
-createClock();$("lab-app").hidden=false;resetSession();
+window.addEventListener("hashchange",()=>{if(["#fractions","#clock","#area","#place","#angle","#ratio",""].includes(location.hash))changeTopic(M.topicFromHash(location.hash),true)});
+createClock();createAngle();$("lab-app").hidden=false;resetSession();
 })();

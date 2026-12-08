@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#234b7a">
-<meta name="description" content="分数・時計・面積を動かして理解する算数の操作教材。">
+<meta name="description" content="分数・時計・面積・位取り・角度・割合を動かして理解する算数の操作教材。">
 <title>さわってわかる算数｜算数アタック！</title>
 <link rel="stylesheet" href="../src/portal.css">
 <link rel="stylesheet" href="./lab.css">
@@ -20,10 +20,13 @@
 <a href="#fractions" data-topic="fractions"><span class="nav-preview" aria-hidden="true"><span class="mini-frac"><i></i><i></i><i></i><i></i></span><span>2/4</span></span><strong>分数をくらべる</strong><small>同じ大きさかな？</small></a>
 <a href="#clock" data-topic="clock"><span class="nav-preview" aria-hidden="true"><span class="mini-clock"></span><span>3:30</span></span><strong>時計を動かす</strong><small>長い針・短い針</small></a>
 <a href="#area" data-topic="area"><span class="nav-preview" aria-hidden="true"><span class="mini-grid"></span><span>3×4</span></span><strong>面積を数える</strong><small>1㎠のマス目</small></a>
+<a href="#place" data-topic="place"><span class="nav-preview" aria-hidden="true"><span class="mini-place">▦ ▏ ▪</span><span>123</span></span><strong>数のまとまりをつくる</strong><small>一・十・百の位</small></a>
+<a href="#angle" data-topic="angle"><span class="nav-preview" aria-hidden="true"><span class="mini-angle"></span><span>60°</span></span><strong>角度を測る</strong><small>分度器の目盛り</small></a>
+<a href="#ratio" data-topic="ratio"><span class="nav-preview" aria-hidden="true"><span class="mini-ratio"></span><span>25%</span></span><strong>割合を見える化する</strong><small>100マスと百分率</small></a>
 </nav>
 <noscript><p class="lab-notice">操作教材にはJavaScriptが必要です。<a href="../">ポータルの既存教材へもどる</a>こともできます。</p></noscript>
 <section id="lab-app" hidden>
-<div class="mode-switch" role="group" aria-label="学び方"><button id="explore-mode" type="button" aria-pressed="true"><strong>自由にためす</strong><small>数や針を変えよう</small></button><button id="quiz-mode" type="button" aria-pressed="false"><strong>問題に挑戦</strong><small>10問のれんしゅう</small></button></div>
+<div class="mode-switch" role="group" aria-label="学び方"><button id="explore-mode" type="button" aria-pressed="true"><strong>自由にためす</strong><small>数や図を変えよう</small></button><button id="quiz-mode" type="button" aria-pressed="false"><strong>問題に挑戦</strong><small>10問のれんしゅう</small></button></div>
 <section data-panel="fractions" hidden aria-labelledby="fraction-heading" class="lab-panel">
 <h2 id="fraction-heading" tabindex="-1">分数をくらべよう</h2><p class="lab-lead">同じ大きさの1を、同じ広さずつに分けて考えよう。</p>
 <div class="quiz-instruction" data-question="fractions" hidden><p class="question-number" data-number></p><strong>青い部分の大きさをくらべよう。AとBは、どちらが大きい？</strong></div>
@@ -55,10 +58,37 @@
 <div class="area-controls"><div class="diagram-card" data-free-control><h3>長方形の大きさを変える</h3><div class="stepper"><span>横（cm）</span><button type="button" data-area="w,-1" aria-label="横を1cm短くする">−</button><output id="area-w-out"></output><button type="button" data-area="w,1" aria-label="横を1cm長くする">＋</button></div><div class="stepper"><span>縦（cm）</span><button type="button" data-area="h,-1" aria-label="縦を1cm短くする">−</button><output id="area-h-out"></output><button type="button" data-area="h,1" aria-label="縦を1cm長くする">＋</button></div></div><div id="area-insight" class="insight" aria-live="polite"></div><form id="area-answer-form" class="quiz-controls" data-quiz-control hidden><label for="area-answer">面積は何㎠？</label><div class="answer-row"><input id="area-answer" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="数を入力"><span>㎠</span><button type="submit" class="primary">答える</button></div></form></div></div>
 <div class="lab-bottom"><a class="secondary" href="../#path-area">面積・体積の復習コースへ</a></div>
 </section>
+<section data-panel="place" hidden aria-labelledby="place-heading" class="lab-panel">
+<h2 id="place-heading" tabindex="-1">位取りブロックを動かそう</h2><p class="lab-lead">10こ集まると、1つ上の位のまとまりになるよ。</p>
+<div class="quiz-instruction" data-question="place" hidden><p class="question-number" data-number></p><strong>百・十・一のブロックを見て、数を答えよう。</strong></div>
+<div class="diagram-card"><output id="place-total" class="big-number" aria-live="polite"></output><div class="place-columns">
+<section class="place-column" aria-labelledby="place-label-hundreds"><h3 id="place-label-hundreds">百のくらい</h3><span class="place-count" id="place-count-hundreds"></span><span class="micro">100のまとまり</span><div class="place-blocks" id="place-blocks-hundreds" role="img"></div></section><section class="place-column" aria-labelledby="place-label-tens"><h3 id="place-label-tens">十のくらい</h3><span class="place-count" id="place-count-tens"></span><span class="micro">10のまとまり</span><div class="place-blocks" id="place-blocks-tens" role="img"></div></section><section class="place-column" aria-labelledby="place-label-ones"><h3 id="place-label-ones">一のくらい</h3><span class="place-count" id="place-count-ones"></span><span class="micro">1ずつ</span><div class="place-blocks" id="place-blocks-ones" role="img"></div></section>
+</div><div class="place-legend"><span><i class="place-block hundreds"></i>100</span><span><i class="place-block tens"></i>10</span><span><i class="place-block ones"></i>1</span></div></div>
+<div class="diagram-card extra-controls" data-free-control><h3>数を増やしたり減らしたりしよう</h3><div class="increment-grid"><button type="button" data-place-delta="-100">−100</button><button type="button" data-place-delta="100">＋100</button><button type="button" data-place-delta="-10">−10</button><button type="button" data-place-delta="10">＋10</button><button type="button" data-place-delta="-1">−1</button><button type="button" data-place-delta="1">＋1</button></div><p class="micro">0〜999の範囲で操作できます。10や100のまとまりに注目しよう。</p></div>
+<div id="place-insight" class="insight" aria-live="polite"></div>
+<form id="place-answer-form" class="quiz-controls" data-quiz-control hidden><label for="place-answer">全部でいくつ？</label><div class="answer-row"><input id="place-answer" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="数を入力"><button type="submit" class="primary">答える</button></div></form>
+<div class="lab-bottom"><a class="secondary" href="../#path-numbers">数のしくみの復習コースへ</a></div>
+</section>
+<section data-panel="angle" hidden aria-labelledby="angle-heading" class="lab-panel">
+<h2 id="angle-heading" tabindex="-1">分度器で角度を測ろう</h2><p class="lab-lead">右の0°から、反時計回りに開いた大きさを読もう。</p>
+<div class="quiz-instruction" data-question="angle" hidden><p class="question-number" data-number></p><strong>青い辺からオレンジの辺まで、何度開いているかな？</strong></div>
+<div class="angle-layout"><div class="diagram-card angle-card">
+<svg id="angle-diagram" viewBox="0 0 320 190" role="img" xmlns="http://www.w3.org/2000/svg"><path d="M 40 162 A 120 120 0 0 1 280 162 L 40 162 Z" fill="#edf5ff" stroke="#7892ad" stroke-width="1.5"/><g id="angle-ticks" aria-hidden="true"></g><line x1="160" y1="162" x2="285" y2="162" stroke="#234b7a" stroke-width="4" stroke-linecap="round"/><path id="angle-arc" fill="none" stroke="#a84620" stroke-width="3"/><line id="angle-ray" x1="160" y1="162" x2="220" y2="58" stroke="#a84620" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="162" r="4" fill="#172b42"/><text x="160" y="184" text-anchor="middle" fill="#455970" font-size="11">頂点を中心に合わせる</text></svg>
+<output id="angle-total" class="big-number" aria-live="polite"></output><p class="micro">5°ごとに短い目盛り、30°ごとに数字があります。右側を0°として読みます。</p></div>
+<div><div class="diagram-card extra-controls" data-free-control><h3>角を開いたり閉じたりしよう</h3><div class="increment-grid"><button type="button" data-angle-delta="-10">−10°</button><button type="button" data-angle-delta="10">＋10°</button><button type="button" data-angle-delta="-5">−5°</button><button type="button" data-angle-delta="5">＋5°</button><button type="button" data-angle-delta="-1">−1°</button><button type="button" data-angle-delta="1">＋1°</button></div><div class="angle-presets" role="group" aria-label="角度の見本"><button type="button" data-angle-preset="0">0°</button><button type="button" data-angle-preset="45">45°</button><button type="button" data-angle-preset="90">90°</button><button type="button" data-angle-preset="135">135°</button><button type="button" data-angle-preset="180">180°</button></div></div><div id="angle-insight" class="insight" aria-live="polite"></div><form id="angle-answer-form" class="quiz-controls" data-quiz-control hidden><label for="angle-answer">何度の角かな？</label><div class="answer-row"><input id="angle-answer" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="数を入力"><span>°</span><button type="submit" class="primary">答える</button></div></form></div></div>
+<div class="lab-bottom"><a class="secondary" href="../#path-shapes">図形の復習コースへ</a></div>
+</section>
+<section data-panel="ratio" hidden aria-labelledby="ratio-heading" class="lab-panel">
+<h2 id="ratio-heading" tabindex="-1">100マスで割合を考えよう</h2><p class="lab-lead">もとにする量を100%として、くらべる量がどれだけかを考えよう。</p>
+<div class="quiz-instruction" data-question="ratio" hidden><p class="question-number" data-number></p><strong>くらべる量は、もとにする量の何％かな？</strong></div>
+<div class="ratio-layout"><div class="diagram-card"><div class="ratio-labels"><div><span>もとにする量</span><strong id="ratio-base"></strong></div><div><span>くらべる量</span><strong id="ratio-amount"></strong></div></div><div id="ratio-grid" class="ratio-grid" role="img"></div><p class="micro">100マス全体が100%。1マスは1%を表します。1マスが1個とは限りません。</p><output id="ratio-total" class="big-number" aria-live="polite"></output></div>
+<div><div class="diagram-card extra-controls" data-free-control><h3>量と割合を変えよう</h3><div class="ratio-stepper"><span>もとにする量</span><button type="button" data-ratio="base,-20" aria-label="もとにする量を20減らす">−20</button><button type="button" data-ratio="base,20" aria-label="もとにする量を20増やす">＋20</button></div><div class="ratio-stepper"><span>割合</span><button type="button" data-ratio="pct,-5" aria-label="割合を5パーセントポイント減らす">−5%</button><button type="button" data-ratio="pct,5" aria-label="割合を5パーセントポイント増やす">＋5%</button></div><p class="micro">この教材は0〜100%の範囲を学びます。</p></div><div id="ratio-insight" class="insight" aria-live="polite"></div><form id="ratio-answer-form" class="quiz-controls" data-quiz-control hidden><label for="ratio-answer">何％かな？</label><div class="answer-row"><input id="ratio-answer" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="数を入力"><span>%</span><button type="submit" class="primary">答える</button></div></form></div></div>
+<div class="lab-bottom"><a class="secondary" href="../#path-ratio">割合・比例・比の復習コースへ</a></div>
+</section>
 <section id="quiz-result" class="result-card" hidden aria-labelledby="quiz-result-heading"><h2 id="quiz-result-heading" tabindex="-1">10問に挑戦できたね！</h2><p id="result-score"></p><p>まちがえた問題も、図を見てもう一度考えよう。</p><div class="result-actions"><button type="button" id="quiz-retry" class="primary">もう一度挑戦する</button><button type="button" id="result-explore" class="secondary">自由にためす</button></div></section>
 <div id="quiz-feedback" class="feedback" hidden><p id="feedback-text" role="status" aria-live="polite"></p><button id="next-question" type="button" class="primary" hidden>次の問題へ</button></div>
 </section>
-<details class="guide"><summary>先生・保護者の方へ</summary><p>この3教材は統合ポータル用に新規制作した操作型の補助教材です。分数は同じ大きさの全体、時計は12時間表示、面積は1㎠の単位正方形を扱います。自由操作と10問の確認問題を利用できます。確認問題の結果はその場だけで表示し、保存・送信しません。問題順や学習内容は教員レビュー待ちです。既存の算数アタック教材とは別の補助教材です。</p></details>
+<details class="guide"><summary>先生・保護者の方へ</summary><p>この6教材は統合ポータル用に新規制作した操作型の補助教材です。分数は同じ大きさの全体、時計は12時間表示、面積は1㎠の単位正方形、位取りは0〜999、角度は0〜180°、割合は0〜100%を扱います。自由操作と10問の確認問題を利用できます。確認問題の結果はその場だけで表示し、保存・送信しません。問題順や学習内容は教員レビュー待ちです。既存の算数アタック教材とは別の補助教材です。</p></details>
 </main>
 <footer class="shell">算数アタック！　オリジナル操作教材（開発候補）</footer>
 </body></html>

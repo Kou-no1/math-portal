@@ -26,8 +26,43 @@
  ];
  const clockQuestions=[180,210,425,715,65,535,275,1,359,505];
  const areaQuestions=[[3,4],[2,7],[6,5],[1,8],[9,3],[4,4],[7,6],[10,2],[8,9],[10,10]];
- const topics=["fractions","clock","area"];
+ const topics=["fractions","clock","area","place","angle","ratio"];
+ const extra=(function extraFactory(){
+ const int=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
+ function placeParts(value){
+  if(!int(value,0,999))throw RangeError("place value outside 0–999");
+  return {hundreds:Math.floor(value/100),tens:Math.floor(value/10)%10,ones:value%10};
+ }
+ function placeChange(value,delta){
+  placeParts(value);
+  if(![-100,-10,-1,1,10,100].includes(delta))throw RangeError("invalid increment");
+  return int(value+delta,0,999)?value+delta:value;
+ }
+ function angleSet(value,delta){
+  if(!int(value,0,180)||![-10,-5,-1,1,5,10].includes(delta))throw RangeError("invalid angle");
+  return int(value+delta,0,180)?value+delta:value;
+ }
+ function anglePoint(angle,r=120){
+  if(!int(angle,0,180)||!Number.isFinite(r)||r<=0)throw RangeError("invalid angle");
+  const a=angle*Math.PI/180;
+  return {x:160+r*Math.cos(a),y:162-r*Math.sin(a)};
+ }
+ function percentInfo(base,pct){
+  if(!int(base,20,200)||base%20!==0||!int(pct,0,100)||pct%5!==0)throw RangeError("invalid percentage");
+  return {base,pct,amount:base*pct/100,decimal:pct/100};
+ }
+ function ratioChange(base,pct,key,delta){
+  percentInfo(base,pct);
+  if(key==="base"&&[-20,20].includes(delta)){const next=base+delta;return int(next,20,200)?{base:next,pct}:{base,pct}}
+  if(key==="pct"&&[-5,5].includes(delta)){const next=pct+delta;return int(next,0,100)?{base,pct:next}:{base,pct}}
+  throw RangeError("invalid percent change");
+ }
+ const placeQuestions=[12,35,107,240,506,370,999,90,803,0];
+ const angleQuestions=[30,90,45,120,60,135,15,180,75,150];
+ const ratioQuestions=[[100,25],[40,50],[80,75],[60,10],[120,20],[200,35],[20,95],[160,0],[140,100],[180,65]];
+ return {placeParts,placeChange,angleSet,anglePoint,percentInfo,ratioChange,placeQuestions,angleQuestions,ratioQuestions};
+})();
  function topicFromHash(hash){const k=String(hash||"").replace(/^#/,"");return topics.includes(k)?k:"fractions"}
  function parseAnswer(value){const s=String(value).normalize("NFKC").trim();return /^\d{1,3}$/.test(s)?Number(s):null}
- return {validFraction,fractionCompare,fractionSet,fractionHint,wrapMinutes,clockParts,area,areaSet,fractionQuestions,clockQuestions,areaQuestions,topicFromHash,parseAnswer};
+ return {...extra,validFraction,fractionCompare,fractionSet,fractionHint,wrapMinutes,clockParts,area,areaSet,fractionQuestions,clockQuestions,areaQuestions,topicFromHash,parseAnswer};
 });

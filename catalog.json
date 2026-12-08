@@ -1591,7 +1591,8 @@
       "pathId": "fractions",
       "status": "draft",
       "rights": "original-code-and-mathematical-diagrams",
-      "questionCount": 10
+      "questionCount": 10,
+      "cta": "分数を動かす"
     },
     {
       "id": "lab-clock",
@@ -1605,7 +1606,8 @@
       "pathId": "clock",
       "status": "draft",
       "rights": "original-code-and-mathematical-diagrams",
-      "questionCount": 10
+      "questionCount": 10,
+      "cta": "時計を動かす"
     },
     {
       "id": "lab-area",
@@ -1618,7 +1620,51 @@
       "pathId": "area",
       "status": "draft",
       "rights": "original-code-and-mathematical-diagrams",
-      "questionCount": 10
+      "questionCount": 10,
+      "cta": "面積を動かす"
+    },
+    {
+      "id": "lab-place",
+      "title": "位取りブロックを動かす",
+      "url": "./lab/#place",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "pathId": "numbers",
+      "cta": "位取りを動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-angle",
+      "title": "分度器で角度を測る",
+      "url": "./lab/#angle",
+      "grades": [
+        4,
+        5
+      ],
+      "pathId": "shapes",
+      "cta": "角度を測る",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-ratio",
+      "title": "100マスで割合を考える",
+      "url": "./lab/#ratio",
+      "grades": [
+        5,
+        6
+      ],
+      "pathId": "ratio",
+      "cta": "割合を動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
     }
   ]
 }
