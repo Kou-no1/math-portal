@@ -8,16 +8,17 @@
 <title>算数アタック！｜1〜6年生の算数ポータル</title>
 <link rel="stylesheet" href="./src/portal.css">
 <script src="./src/portal.js" defer></script>
+<noscript><style>#topics-view,#search-form{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
-<header class="site-header"><div class="shell topbar"><a class="brand" href="#home" aria-label="算数アタック、トップへ"><span class="brand-mark" aria-hidden="true">＋</span><span>算数アタック！<small>1〜6年生の算数ポータル</small></span></a><a class="secondary" href="#home">トップへ</a></div></header>
-<main id="main" class="shell">
+<header class="site-header" id="home"><div class="shell topbar"><a class="brand" href="#home" aria-label="算数アタック、トップへ"><span class="brand-mark" aria-hidden="true">＋</span><span>算数アタック！<small>1〜6年生の算数ポータル</small></span></a><a class="secondary" href="#home">トップへ</a></div></header>
+<main id="main" class="shell" tabindex="-1">
 <section id="home-view" aria-labelledby="home-heading">
 <div class="intro"><div><p class="eyebrow">1年生から6年生まで・{{TOTAL}}単元</p><h1 id="home-heading">きょうは、なにを学ぶ？</h1><p class="intro-copy">学年や学びたい内容から、算数の問題にチャレンジしよう。</p></div><div class="hero-math" aria-hidden="true"><span>7 × 8</span><span>△　□</span><span>1/2</span></div></div>
-<section id="recent-view" hidden aria-labelledby="recent-heading" class="recent"><div><h2 id="recent-heading">前に開いた単元</h2><p>この端末で最後に開いたページだよ。</p></div><a id="recent-link" class="primary" href="#home"></a><button id="forget-recent" class="secondary" type="button">履歴を消す</button></section>
+<section id="recent-view" hidden aria-labelledby="recent-heading" class="recent"><div><h2 id="recent-heading">前にえらんだ単元</h2><p>この端末で最後にえらんだ単元だよ。</p></div><a id="recent-link" class="primary" href="#home"></a><button id="forget-recent" class="secondary" type="button">履歴を消す</button></section>
 <section class="home-section" aria-labelledby="grades-heading"><div class="section-heading"><h2 id="grades-heading">学年からえらぶ</h2><span class="subtle">じぶんの学年・前の学年</span></div><div class="grade-grid">{{GRADE_CARDS}}</div></section>
-<section class="home-section" aria-labelledby="topics-heading"><div class="section-heading"><h2 id="topics-heading">学びたいことからえらぶ</h2><span class="subtle">学年をこえてさがせる</span></div><div class="topic-grid">{{TOPIC_CARDS}}</div></section>
+<section class="home-section" id="topics-view" aria-labelledby="topics-heading"><div class="section-heading"><h2 id="topics-heading">学びたいことからえらぶ</h2><span class="subtle">学年をこえてさがせる</span></div><div class="topic-grid">{{TOPIC_CARDS}}</div></section>
 <form id="search-form" class="search" role="search"><label for="search-input">単元名からさがす</label><div class="search-row"><input id="search-input" type="search" maxlength="80" placeholder="例：分数、九九、面積"><button class="primary" type="submit">さがす</button></div></form>
 <p class="micro">カードの式や記号は、学ぶ内容を表す見本です。実際の問題は各教材ページで確認できます。</p>
 </section>
@@ -25,7 +26,7 @@
 <div id="empty" hidden><p>見つからなかったよ。べつのことばでさがしてみよう。</p><a class="primary" href="#home">トップへもどる</a></div>
 <div id="lesson-sections">{{LESSON_SECTIONS}}</div></section>
 <noscript><p>JavaScriptを使わなくても、下の学年別単元一覧から教材を開けます。内容別検索と履歴機能はJavaScriptが必要です。</p></noscript>
-<details class="guide"><summary>先生・保護者の方へ／教材について</summary><p>既存の小学1〜6年生「算数アタック」各学年ポータルに掲載された教材への案内です。学年別・内容別の分類は探しやすくするための整理で、全学習指導要領・全単元を網羅するものではありません。学習の完了や正答率はこのポータルで取得しません。</p><p>元のポータルには本庄市教育委員会の表記があります。各教材の出典・利用条件は元ページをご確認ください。教材本体は既存URLで開きます。教材の商用利用や販売はこのポータルで行いません。</p><p>前に開いた単元のみ、この端末に保存します。氏名・解答などはこのポータルから送信しません。</p></details>
+<details class="guide"><summary>先生・保護者の方へ／教材について</summary><p>既存の小学1〜6年生「算数アタック」各学年ポータルに掲載された教材への案内です。学年別・内容別の分類は探しやすくするための整理で、全学習指導要領・全単元を網羅するものではありません。学習の完了や正答率はこのポータルで取得しません。</p><p>元のポータルには本庄市教育委員会の表記があります。各教材の出典・利用条件は元ページをご確認ください。教材本体は既存URLで開きます。教材の商用利用や販売はこのポータルで行いません。</p><p>前にえらんだ単元のみ、この端末に保存します。氏名・解答などはこのポータルから送信しません。</p></details>
 </main>
 <footer class="shell">算数アタック！　既存教材の案内ポータル</footer>
 </body>

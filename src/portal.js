@@ -31,6 +31,7 @@ function route(focus=false){
  if(focus){$("results-heading").focus({preventScroll:true});window.scrollTo(0,0)}
 }
 $("search-form").addEventListener("submit",e=>{e.preventDefault();const q=$("search-input").value.trim();const next=q?"#search="+encodeURIComponent(q):"#home";if(location.hash===next)route(true);else location.hash=next});
+document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"})});
 window.addEventListener("hashchange",()=>route(true));
 window.addEventListener("pageshow",()=>route());
 route();
