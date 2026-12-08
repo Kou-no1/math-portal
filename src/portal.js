@@ -1,38 +1,83 @@
 (() => {
 "use strict";
-const $ = id => document.getElementById(id);
-const cards = [...document.querySelectorAll("[data-lesson-id]")];
-const sections = [...document.querySelectorAll("[data-grade-section]")];
-const byId = new Map(cards.map(a => [a.dataset.lessonId,a]));
-const topicNames = new Map([["calc","数・計算"],["shape","図形"],["measure","長さ・時間・かさ"],["area","面積・体積"],["ratio","変わり方・割合"],["data","グラフ・考える力"]]);
-const key = "math-portal:v1:recent";
-const norm = s => String(s).normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).trim();
-function readRecent(){try{const r=JSON.parse(localStorage.getItem(key)||"null");return r?.schemaVersion===1&&typeof r.id==="string"?byId.get(r.id):undefined}catch{return undefined}}
-function remember(id){if(!byId.has(id))return;try{localStorage.setItem(key,JSON.stringify({schemaVersion:1,id}))}catch{}}
+const M=globalThis.MathPortalModel;
+if(!M)return;
+const $=id=>document.getElementById(id);
+const cards=[...document.querySelectorAll("[data-lesson-id]")];
+const sections=[...document.querySelectorAll("[data-grade-section]")];
+const byId=new Map(cards.map(a=>[a.dataset.lessonId,a]));
+const validIds=[...byId.keys()];
+const topicNames=new Map([["calc","数・計算"],["shape","図形"],["measure","長さ・時間・かさ"],["area","面積・体積"],["ratio","変わり方・割合"],["data","グラフ・考える力"]]);
+const panels=[...document.querySelectorAll("[data-path-panel]")],pathIds=panels.map(p=>p.dataset.pathPanel);
+const pathSteps=new Map(panels.map(p=>[p.dataset.pathPanel,[...p.querySelectorAll("[data-review-id]")].map(x=>x.dataset.reviewId)]));
+const recentKey="math-portal:v1:recent",marksKey="math-portal:v1:review-marks";
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).trim();
+function readRecent(){try{const r=JSON.parse(localStorage.getItem(recentKey)||"null");return r?.schemaVersion===1&&typeof r.id==="string"?byId.get(r.id):undefined}catch{return undefined}}
+function remember(id){if(!byId.has(id))return;try{localStorage.setItem(recentKey,JSON.stringify({schemaVersion:1,id}))}catch{}}
 function showRecent(){const a=readRecent();$("recent-view").hidden=!a;if(a){$("recent-link").href=a.href;$("recent-link").textContent=a.dataset.grade+"年生："+a.querySelector("strong").textContent;$("recent-link").dataset.id=a.dataset.lessonId}}
-cards.forEach(a=>a.addEventListener("click",()=>remember(a.dataset.lessonId)));
+let marks=[],storageWarning=false;
+try{marks=M.parseMarks(localStorage.getItem(marksKey),validIds)}catch{storageWarning=true}
+function persist(){
+ try{localStorage.setItem(marksKey,JSON.stringify({schemaVersion:1,ids:marks}));storageWarning=false}
+ catch{storageWarning=true}
+}
+function refreshMarks(){
+ const checked=new Set(marks);
+ for(const input of document.querySelectorAll("[data-review-id]")){
+  input.checked=checked.has(input.dataset.reviewId);
+  input.closest(".path-step").classList.toggle("is-checked",input.checked);
+ }
+ for(const panel of panels){
+  const id=panel.dataset.pathPanel,steps=pathSteps.get(id),count=steps.filter(x=>checked.has(x)).length;
+  panel.querySelector("[data-path-progress]").textContent="自分で確認した単元："+count+" / "+steps.length;
+  panel.querySelector("[data-path-meter]").value=count;
+  const next=panel.querySelector("[data-next-step]"),nextId=steps.find(x=>!checked.has(x));
+  const target=byId.get(nextId||steps[0]);
+  next.href=target.href;next.dataset.openLesson=target.dataset.lessonId;
+  next.textContent=nextId?(count?"次に確認する単元を開く":"はじめの単元を開く"):"もう一度はじめの単元を開く";
+ }
+ for(const countEl of document.querySelectorAll("[data-path-count]")){
+  const steps=pathSteps.get(countEl.dataset.pathCount),n=steps.filter(x=>checked.has(x)).length;
+  countEl.textContent=steps.length+"単元"+(n?"・確認 "+n+"/"+steps.length:"");
+ }
+ $("review-storage-status").hidden=!storageWarning;
+ $("review-storage-status").textContent=storageWarning?"この端末では記録を保存できないため、画面を閉じると確認マークが消えることがあります。":"";
+}
+document.addEventListener("click",e=>{const link=e.target.closest?.("a[data-lesson-id],a[data-open-lesson]");if(link)remember(link.dataset.lessonId||link.dataset.openLesson)});
+document.addEventListener("change",e=>{const input=e.target;if(!input.matches?.("input[data-review-id]"))return;marks=M.updateMarks(marks,input.dataset.reviewId,input.checked,validIds);persist();refreshMarks()});
 $("recent-link").addEventListener("click",()=>remember($("recent-link").dataset.id));
-$("forget-recent").addEventListener("click",()=>{try{localStorage.removeItem(key)}catch{}showRecent();$("home-heading").setAttribute("tabindex","-1");$("home-heading").focus()});
+$("forget-recent").addEventListener("click",()=>{try{localStorage.removeItem(recentKey)}catch{}showRecent();$("home-heading").setAttribute("tabindex","-1");$("home-heading").focus()});
+$("clear-reviews").addEventListener("click",()=>{if(!window.confirm("このブラウザーのすべての確認マークを消しますか？"))return;marks=[];persist();refreshMarks();$("clear-status").textContent=storageWarning?"画面上のマークは消しましたが、保存できませんでした。":"すべての確認マークを消しました。"});
+function moveFocus(el){el.setAttribute("tabindex","-1");el.focus({preventScroll:true});window.scrollTo(0,0)}
 function route(focus=false){
- let h=location.hash.slice(1),type="home",value="";
- if(/^grade-[1-6]$/.test(h)){type="grade";value=h.slice(6)}
- else if(h.startsWith("topic-")&&topicNames.has(h.slice(6))){type="topic";value=h.slice(6)}
- else if(h.startsWith("search=")){try{value=decodeURIComponent(h.slice(7)).slice(0,80).trim();if(value)type="search"}catch{}}
- const isHome=type==="home";
- $("home-view").hidden=!isHome;$("results-view").hidden=isHome;
- if(isHome){showRecent();if(focus){$("home-heading").setAttribute("tabindex","-1");$("home-heading").focus({preventScroll:true});window.scrollTo(0,0)}return}
+ const {type,value}=M.parseRoute(location.hash,pathIds,[...topicNames.keys()]);
+ const isHome=type==="home",isResults=["grade","topic","search"].includes(type);
+ $("home-view").hidden=!isHome;$("results-view").hidden=!isResults;$("map-view").hidden=type!=="map";$("path-view").hidden=type!=="path";
+ for(const panel of panels)panel.hidden=!(type==="path"&&panel.dataset.pathPanel===value);
+ refreshMarks();
+ if(isHome){showRecent();if(focus)moveFocus($("home-heading"));return}
+ if(type==="map"){if(focus)moveFocus($("map-heading"));return}
+ if(type==="path"){
+  const panel=panels.find(p=>p.dataset.pathPanel===value);$("share-url").value=location.href;$("copy-status").textContent="";
+  if(focus)moveFocus(panel.querySelector("h2"));return;
+ }
  let count=0;const tokens=norm(value).split(/\s+/).filter(Boolean);
  for(const a of cards){const match=type==="grade"?a.dataset.grade===value:type==="topic"?a.dataset.topic===value:tokens.every(t=>norm(a.dataset.search).includes(t));a.hidden=!match;if(match)count++}
  for(const s of sections)s.hidden=![...s.querySelectorAll("[data-lesson-id]")].some(a=>!a.hidden);
  $("results-heading").textContent=type==="grade"?value+"年生の算数":type==="topic"?topicNames.get(value):"「"+value+"」の検索結果";
- $("results-summary").textContent=count+"単元が見つかったよ。";
- $("empty").hidden=count!==0;
+ $("results-summary").textContent=count+"単元が見つかったよ。";$("empty").hidden=count!==0;
  if(type==="search")$("search-input").value=value;
- if(focus){$("results-heading").focus({preventScroll:true});window.scrollTo(0,0)}
+ if(focus)moveFocus($("results-heading"));
 }
+$("copy-url").addEventListener("click",async()=>{
+ const input=$("share-url"),status=$("copy-status");
+ try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(input.value);status.textContent="コースのURLをコピーしました。"}
+ catch{input.focus();input.select();status.textContent="URLを選択しました。コピー操作で共有できます。"}
+});
 $("search-form").addEventListener("submit",e=>{e.preventDefault();const q=$("search-input").value.trim();const next=q?"#search="+encodeURIComponent(q):"#home";if(location.hash===next)route(true);else location.hash=next});
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"})});
 window.addEventListener("hashchange",()=>route(true));
-window.addEventListener("pageshow",()=>route());
+window.addEventListener("pageshow",()=>{if(!storageWarning){try{marks=M.parseMarks(localStorage.getItem(marksKey),validIds)}catch{storageWarning=true}}route()});
+window.addEventListener("storage",e=>{if(e.key===marksKey||e.key===null){try{marks=M.parseMarks(localStorage.getItem(marksKey),validIds);storageWarning=false}catch{storageWarning=true}refreshMarks()}});
 route();
 })();

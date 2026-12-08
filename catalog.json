@@ -1383,5 +1383,199 @@
         }
       ]
     }
-  ]
+  ],
+  "learningPaths": [
+    {
+      "id": "numbers",
+      "title": "数のしくみを見なおす",
+      "preview": "10 → 100 → 1,000",
+      "description": "数をまとまりで考え、位取りやおよその数へ進む。",
+      "steps": [
+        "g1-07ookii",
+        "g1-14ookii",
+        "g2-053keta",
+        "g2-134keta",
+        "g4-01ookiiiazu",
+        "g4-07gaisu",
+        "g4-05.shousuhtml",
+        "g5-01seisu"
+      ]
+    },
+    {
+      "id": "addition",
+      "title": "たし算・ひき算を見なおす",
+      "preview": "8 + 5　→　346 + 287",
+      "description": "くり上がり・くり下がりから、筆算や暗算へつなげる。",
+      "steps": [
+        "g1-09mittsu",
+        "g1-11tashizan",
+        "g1-13hikizan",
+        "g1-17tashihiki",
+        "g2-02tasizan",
+        "g2-03hikizan",
+        "g2-08keisan",
+        "g2-09hissan",
+        "g2-15tashizan",
+        "g3-04tashizan",
+        "g3-07anzan",
+        "g4-08keisan"
+      ]
+    },
+    {
+      "id": "multiplication",
+      "title": "九九・わり算を見なおす",
+      "preview": "3 × 4　→　24 ÷ 6",
+      "description": "九九を土台に、わり算の意味や筆算を練習する。",
+      "steps": [
+        "g2-11kakezan1",
+        "g2-12kakezan2",
+        "g3-01kuku",
+        "g3-03warizan",
+        "g4-03warizan",
+        "g4-06warihissan",
+        "g4-13shosu",
+        "g5-04kakezan",
+        "g5-05-1warizan"
+      ]
+    },
+    {
+      "id": "fractions",
+      "title": "分数を見なおす",
+      "preview": "1/2　→　1/2 + 1/3",
+      "description": "分数の意味から、約分・通分、分数のかけ算とわり算へ。",
+      "steps": [
+        "g2-16bunsu",
+        "g5-08baisu",
+        "g5-09-1bunsushousu",
+        "g5-10bunsu",
+        "g6-03bunsukakezan",
+        "g6-04bunsuwarizan"
+      ]
+    },
+    {
+      "id": "decimals",
+      "title": "小数を見なおす",
+      "preview": "0.1　→　2.4 × 1.5",
+      "description": "小数のしくみを確認し、整数・小数の計算と小数倍へ進む。",
+      "steps": [
+        "g4-05.shousuhtml",
+        "g4-13shosu",
+        "g5-01seisu",
+        "g5-04kakezan",
+        "g5-05-1warizan",
+        "g5-05-2shousu",
+        "g5-09-1bunsushousu"
+      ]
+    },
+    {
+      "id": "shapes",
+      "title": "図形を見なおす",
+      "preview": "△　□　→　90°",
+      "description": "身近な形から、角・四角形・立体・合同・対称へ。",
+      "steps": [
+        "g1-12katachi",
+        "g1-18katachi",
+        "g2-10chouhoukei",
+        "g2-17hako",
+        "g4-04kaku",
+        "g4-09suichoku",
+        "g4-12suichoku",
+        "g4-14chokuhoutai",
+        "g5-06godo",
+        "g5-07zukeinokaku",
+        "g6-01taisyo",
+        "g6-06kakudaizu"
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "時計と時間を見なおす",
+      "preview": "3:30　→　4:15",
+      "description": "時計の読み方から、時こくと時間の計算へ。",
+      "steps": [
+        "g1-08nanji",
+        "g1-16jikan",
+        "g2-07tokei",
+        "g3-02jikoku"
+      ]
+    },
+    {
+      "id": "measure",
+      "title": "長さ・かさを見なおす",
+      "preview": "1 cm = 10 mm",
+      "description": "くらべる体験から、長さや水のかさの単位へ。",
+      "steps": [
+        "g1-10ooi",
+        "g2-04nagasa",
+        "g2-06mizu",
+        "g2-14nagasa",
+        "g3-05nagasa"
+      ]
+    },
+    {
+      "id": "area",
+      "title": "面積・体積を見なおす",
+      "preview": "4 × 5　→　4 × 5 × 3",
+      "description": "広さをくらべるところから、面積・体積・円の学習へ。",
+      "steps": [
+        "g1-15hirosa",
+        "g4-11menseki",
+        "g4-14chokuhoutai",
+        "g5-02rittai",
+        "g5-13menseki",
+        "g5-17enshu",
+        "g6-08kakuchumenseki",
+        "g6-09kakuchutaiseki",
+        "g6-10oyoso"
+      ]
+    },
+    {
+      "id": "ratio",
+      "title": "割合・比例・比を見なおす",
+      "preview": "25%　→　2 : 3",
+      "description": "表と式、小数倍、単位量あたり、割合から比例や比へ。",
+      "steps": [
+        "g4-10kawarikata",
+        "g5-03kawarikata",
+        "g5-05-2shousu",
+        "g5-12taniryo",
+        "g5-14wariai",
+        "g5-16kawarikata",
+        "g6-02moji",
+        "g6-05hi",
+        "g6-11hirei"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "表とグラフを見なおす",
+      "preview": "▂ ▅ ▃ ▇　→　↗",
+      "description": "整理・表・グラフから、平均やデータの活用へ。",
+      "steps": [
+        "g1-06seiri",
+        "g2-01gurafu",
+        "g3-06bougurahu",
+        "g4-02oresen",
+        "g5-09-3yomitoko",
+        "g5-11ave",
+        "g5-15gurahu",
+        "g6-07datasirabe",
+        "g6-12-2data"
+      ]
+    },
+    {
+      "id": "thinking",
+      "title": "考える力をのばす",
+      "preview": "A・B・C　→　？",
+      "description": "条件を整理し、式や並べ方、学習のまとめに取り組む。",
+      "steps": [
+        "g4-08keisan",
+        "g5-09-2kangaerutikara",
+        "g6-02moji",
+        "g6-12narabekata",
+        "g6-13siage"
+      ]
+    }
+  ],
+  "learningPathStatus": "proposed cross-grade review routes based on existing catalog titles; educator review pending; not complete curriculum or mandatory prerequisites"
 }
