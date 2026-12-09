@@ -148,6 +148,17 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   for(const [id,n] of Object.entries({onlyA:5,both:2,onlyB:3,neither:2})){const input=page.locator('[data-tool-field="'+id+'"]');await input.fill(String(n));await input.press("Tab")}await page.locator("#tool-check").click();await visible(page,"#math-answer");await page.locator("#answer-input").fill("10");await page.locator("#answer-form button").click();await visible(page,"#math-solution");await visible(page,"#solution-details svg");await page.setViewportSize({width:320,height:740});await noOverflow(page,"Venn drawing 320");await page.setViewportSize({width:1024,height:768});
   await page.goto(base+"/admissions/answers.html?topic=painted-cube&level=advanced");await visible(page,".book-item");assert.equal(await page.locator(".book-item").count(),10);assert.equal(await page.locator(".book-solution .answer-figure svg").count(),10);
   await page.goto(base+"/admissions/answers.html?topic=ordering");await visible(page,".book-item");assert.equal(await page.locator(".book-solution .answer-figure svg").count(),10);console.log("Venn construction, cube and ordering worked solutions verified.");
+  await page.goto(base+"/admissions/#technique");await page.reload();await page.locator('[data-math-topic="reverse-line"]').click();await page.locator("#math-start").click();await visible(page,"#technique-tool");
+  await page.locator("#tool-check").click();assert.equal(await page.locator("#math-answer").isVisible(),false);
+  for(const [id,n] of Object.entries({wholeTicks:4,knownTicks:1,perTick:8})){const input=page.locator('[data-tool-field="'+id+'"]');await input.fill(String(n));await input.press("Tab")}
+  await page.locator("#tool-check").click();await visible(page,"#math-answer");await page.locator("#answer-input").fill("32");await page.locator("#answer-form button").click();await visible(page,"#math-solution");await visible(page,"#solution-details svg");
+  await page.setViewportSize({width:320,height:740});await noOverflow(page,"double number line 320");await page.setViewportSize({width:1024,height:768});
+  for(const [topic,answer] of [["sliding-area","24"],["rotation-path","4.71"],["prism-cut","160"],["water-level","10"]]){
+    await page.goto(base+"/admissions/#exam");await page.reload();await page.locator('[data-math-topic="'+topic+'"]').click();await page.locator("#math-start").click();await page.locator("#answer-input").fill(answer);await page.locator("#answer-form button").click();await visible(page,"#math-solution");await visible(page,"#solution-details svg");
+    assert.ok((await page.locator("#solution-answer").textContent()).includes(answer));
+  }
+  await page.goto(base+"/admissions/answers.html?topic=prism-cut&level=advanced");await visible(page,".book-item");assert.equal(await page.locator(".book-item").count(),10);assert.equal(await page.locator(".book-solution .answer-figure svg").count(),10);
+  console.log("Double number line construction, four spatial topics and answer figures verified.");
   console.log("Educational journeys completed; offline scope and control tested separately.");
   assert.deepEqual(errors,[],"no browser runtime errors");
   console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation + 70 mixed + 10 focused review questions, reproducible 20-question worksheet and 4/2-page PDFs.");
