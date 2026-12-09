@@ -3075,6 +3075,29 @@
       "normReferenced": false,
       "reviewStatus": "teacher-review-pending",
       "record": "opt-in existing admissions outcome categories only"
+    },
+    "focusReview": {
+      "url": "./admissions/challenge.html?mode=focus",
+      "strategies": [
+        "retry",
+        "variant",
+        "manual"
+      ],
+      "counts": [
+        5,
+        10
+      ],
+      "variants": "same-topic-level, exclude enabled recorded prompts and previous result or timed form prompts",
+      "recording": "existing opt-in key only",
+      "status": "draft"
+    },
+    "parentReport": {
+      "url": "./admissions/report.html",
+      "source": "current opted-in latest outcome records only",
+      "print": true,
+      "history": false,
+      "normReferenced": false,
+      "status": "draft"
     }
   }
 }

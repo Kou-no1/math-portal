@@ -21,14 +21,14 @@
   for(const {topic,level} of pairs.values())for(let i=0;i<10;i++){const q=M.question(topic,i,level);if(!seen.has(q.prompt))pool.push(q)}
   return spread(pool,count,r);
  }
- function generate(s,{strategy,topic=null,level="basic",count=5,seed}){
+ function generate(s,{strategy,topic=null,level="basic",count=5,seed,exclude=[]}){
   if(!["retry","variant","manual"].includes(strategy)||!counts.includes(count)||!levels.includes(level)||topic!==null&&!topicSet.has(topic))throw RangeError("focus settings");
   const r=random(seed),targets=pending(s,topic);
   if(strategy==="retry")return spread(targets,count,r);
-  if(strategy==="variant")return variants(s,targets,count,seed);
+  if(strategy==="variant")return variants(s,targets,count,seed,exclude);
   // Explicitly chosen topic, not described as a diagnosed weakness.
   if(!topic)return [];
-  return variants(s,[{topic,level}],count,seed);
+  return variants(s,[{topic,level}],count,seed,exclude);
  }
  function fromResult(s,rows,details,count,seed){
   const missed=new Set(details.filter(d=>!d.correct||d.hinted).map(d=>d.id)),targets=rows.filter(q=>missed.has(q.id)&&!q.compound&&question(q.id));
