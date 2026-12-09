@@ -20,6 +20,8 @@
  examTopics.push(...[{"id":"similarity","title":"相似と長さ・面積","preview":"△ → △","tool":"相似・平行線"},{"id":"area-ratio","title":"三角形の面積比","preview":"△ 2：3","tool":"共通の高さ"},{"id":"auxiliary","title":"補助線で求める面積","preview":"L字形を分ける","tool":"長方形への分割"}]);
  techniques.push({"id":"venn","title":"ベン図をつくる","preview":"A ○∩○ B","grades":[4,5,6],"tool":"ベン図","desc":"重なる部分と重ならない部分に人数を入れる"});
  examTopics.push(...[{"id":"divisors","title":"約数の個数・公約数","preview":"2×2×3×5","tool":"素因数分解"},{"id":"remainders","title":"余りと周期","preview":"□÷4 余り2","tool":"周期・最小公倍数"},{"id":"painted-cube","title":"色を塗った立方体","preview":"立体→小立方体","tool":"面・辺・頂点"},{"id":"ordering","title":"論理的推理・順序","preview":"A→□→C","tool":"条件整理"},{"id":"venn","title":"集合と重なり","preview":"○∩○","tool":"ベン図"}]);
+ techniques.push({"id":"reverse-line","title":"二重数直線をつくる","preview":"量と割合をそろえる","grades":[5,6],"tool":"数直線","desc":"1の位置と分かっている量の位置を設定して全体を逆算"});
+ examTopics.push(...[{"id":"reverse-line","title":"数直線で割合を逆算","preview":"0 ━●━ 1","tool":"二重数直線"},{"id":"sliding-area","title":"図形の移動と重なり","preview":"▭ → ▭","tool":"共通部分・面積"},{"id":"rotation-path","title":"回転する点の道のり","preview":"● ↻","tool":"円・中心角"},{"id":"prism-cut","title":"立体の切断と体積","preview":"直方体 → 三角柱","tool":"断面・底面積"},{"id":"water-level","title":"水そうの水位変化","preview":"水位 ↑","tool":"体積保存・底面積"}]);
  const levels=["basic","standard","advanced"];
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
  function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
@@ -112,8 +114,47 @@
  }else throw RangeError("topic");
  return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
 }
+ function spatialQuestion(id,i,level){
+ const l=["basic","standard","advanced"].indexOf(level);let prompt,answer,unit,hints,steps,values;
+ if(id==="reverse-line"){
+  const d=4+i%5,p=1+(i*2+Math.floor(i/5))%(d-1),k=8+i*2+l*5,m=l===0?p:l===1?d-p:d+p,known=m*k,whole=d*k;
+  if(l===0){unit="m";prompt="ある道の全体の"+p+"/"+d+"の長さが"+known+"mです。道全体の長さは何m？"}
+  else if(l===1){unit="円";prompt="定価から定価の"+p+"/"+d+"の金額を値引きしたら"+known+"円になりました。定価は何円？"}
+  else{unit="個";prompt="最初の数から最初の数の"+p+"/"+d+"だけ増えた結果、"+known+"個になりました。最初は何個？"}
+  answer=whole;hints=["基準にする全体を1としよう。",l===0?"分かっている量は"+p+"/"+d+"に対応する。":l===1?"値引き後は1−"+p+"/"+d+"＝"+m+"/"+d+"に対応する。":"増えた後は1＋"+p+"/"+d+"＝"+m+"/"+d+"に対応する。"];
+  steps=["分かっている量に対応する割合は"+m+"/"+d+"。","1/"+d+"に対応する量は"+known+"÷"+m+"＝"+k+unit+"。","全体は"+k+"×"+d+"＝"+whole+unit+"。"];values={mode:l,d,p,m,k,known,whole,unit};
+ }else if(id==="sliding-area"){
+  const W=8+i+l*2,H=4+i%5,x=2+i%5,single=W*H,overlap=(W-x)*H,union=(W+x)*H;
+  const base="横"+W+"cm、縦"+H+"cmの同じ長方形2枚を、縦の位置をそろえて重ねました。";
+  if(l===0){prompt=base+" 上の1枚を右へ"+x+"cmずらしました。重なる部分の面積は何cm²？";answer=overlap;hints=["重なる部分の横の長さを求めよう。","横の長さは"+W+"−"+x+"cm。"];steps=["重なりの横："+W+"−"+x+"＝"+(W-x)+"cm。","面積："+(W-x)+"×"+H+"＝"+overlap+"cm²。"]}
+  else if(l===1){prompt=base+" 上の1枚を右へ"+x+"cmずらしました。2枚でおおわれる部分全体の面積は何cm²？";answer=union;hints=["全体の横の長さを考えよう。","重なりを2回数えない。"];steps=["全体の横："+W+"＋"+x+"＝"+(W+x)+"cm。","全体の面積："+(W+x)+"×"+H+"＝"+union+"cm²。"]}
+  else{prompt=base+" 上の1枚を右へずらしました。ずらした距離は"+W+"cmより短く、2枚でおおわれる全体の面積が"+union+"cm²になりました。何cmずらしましたか？";answer=x;hints=["全体は1つの長方形になっている。","面積を高さで割ると、全体の横の長さ。"];steps=["全体の横："+union+"÷"+H+"＝"+(W+x)+"cm。","ずらした距離："+(W+x)+"−"+W+"＝"+x+"cm。"]}
+  unit=l===2?"cm":"cm²";values={mode:l,W,H,x,single,overlap,union};
+ }else if(id==="rotation-path"){
+  const r=3+i,delta=2+i%4,R=r+delta,angle=l===1?180:90;const arc100=n=>n*314*2*angle/360;const n=l===2?delta:r;answer=arc100(n)/100;unit="cm";
+  if(l===0||l===1){prompt="点Oから"+r+"cm離れた点Pを、Oを中心に反時計回りに"+angle+"°回転させます。Pが通る円弧の長さは何cm？（円周率3.14）";hints=["回転の中心から点までの距離が半径。","円周に中心角/360をかけよう。"];steps=["円周："+r+"×2×3.14＝"+(r*628/100)+"cm。","回転角の割合："+angle+"/360＝1/"+(360/angle)+"。","円弧の長さ："+(r*628/100)+"÷"+(360/angle)+"＝"+answer+"cm。"]}
+  else{prompt="同じ半直線上に、Oから"+r+"cm離れた点Pと"+R+"cm離れた点Qがあります。2点をOのまわりに反時計回りに90°回転させます。Qの円弧の長さはPより何cm長い？（円周率3.14）";hints=["2点の中心角は同じ。半径だけが違う。","それぞれの円弧の長さを求め、差を考える。"];steps=["Pの円弧："+r+"×2×3.14÷4＝"+arc100(r)/100+"cm。","Qの円弧："+R+"×2×3.14÷4＝"+arc100(R)/100+"cm。","差："+arc100(R)/100+"−"+arc100(r)/100+"＝"+answer+"cm。"]}
+  values={mode:l,r,R,delta,angle};
+ }else if(id==="prism-cut"){
+  const W=10+i*2,D=8+i%5,H=4+l+i%4,a=l===0?W:4+2*(i%3),b=l===0?D:3+i%3,full=W*D*H,removed=a*b*H/2,left=full-removed;
+  const common="横"+W+"cm、奥行き"+D+"cm、高さ"+H+"cmの直方体があります。上面の1つの角から隣り合う2辺に沿って取った2点を結び、その線を通る上面に垂直な平面で切ります。";
+  if(l===0){prompt=common+" 2点は角からそれぞれ"+a+"cm、"+b+"cm離れた隣の頂点です。切ってできた三角柱1つの体積は何cm³？";answer=removed;hints=["切断面で分かれた立体は三角柱。","三角形の底面積×高さ。"];steps=["底面の三角形："+a+"×"+b+"÷2＝"+a*b/2+"cm²。","三角柱："+a*b/2+"×"+H+"＝"+removed+"cm³。"]}
+  else if(l===1){prompt=common+" 2点までの距離は横方向に"+a+"cm、奥行き方向に"+b+"cmです。その角を含む三角柱を取り除くと、残りの体積は何cm³？";answer=left;hints=["全体の直方体と取り除く三角柱を分ける。","取り除く三角柱の底面は直角三角形。"];steps=["全体："+W+"×"+D+"×"+H+"＝"+full+"cm³。","取り除く体積："+a+"×"+b+"÷2×"+H+"＝"+removed+"cm³。","残り："+full+"−"+removed+"＝"+left+"cm³。"]}
+  else{prompt=common+" 横方向の点は角から"+a+"cm離れています。角を含む三角柱を取り除いた残りが"+left+"cm³でした。奥行き方向の点は角から何cm離れていますか？";answer=b;hints=["まず取り除いた体積を逆算。","三角柱の体積を高さで割ると三角形の面積。"];steps=["取り除いた体積："+full+"−"+left+"＝"+removed+"cm³。","三角形の面積："+removed+"÷"+H+"＝"+a*b/2+"cm²。","奥行き方向："+a*b/2+"×2÷"+a+"＝"+b+"cm。"]}
+  unit=l===2?"cm":"cm³";values={mode:l,W,D,H,a,b,full,removed,left};
+ }else if(id==="water-level"){
+  const W=20+2*i,D=15+i%5,base=W*D,h0=8+i%4,rise=2+i%3,addRise=l===2?3+i%3:0,stone=base*rise,waterAdded=base*addRise,final=h0+rise+addRise,H=final+5;
+  const common="内側の底面が"+W+"cm×"+D+"cm、高さ"+H+"cmの直方体の水そうに、水が底から"+h0+"cmの高さまで入っています。水を吸わない石を完全に水中に沈め、水はこぼれないものとします。";
+  if(l===0){prompt=common+" 石の体積が"+stone+"cm³なら、水面は底から何cmになる？";answer=final;hints=["石の体積だけ水面より下の容積が増える。","石の体積÷底面積が水位の上昇。"];steps=["底面積："+W+"×"+D+"＝"+base+"cm²。","上昇："+stone+"÷"+base+"＝"+rise+"cm。","水位："+h0+"＋"+rise+"＝"+final+"cm。"]}
+  else if(l===1){prompt=common+" 水面が底から"+final+"cmになりました。石の体積は何cm³？";answer=stone;hints=["増えた高さを求める。","底面積×増えた高さは石が押しのけた体積。"];steps=["水位の差："+final+"−"+h0+"＝"+rise+"cm。","底面積："+W+"×"+D+"＝"+base+"cm²。","石の体積："+base+"×"+rise+"＝"+stone+"cm³。"]}
+  else{prompt=common+" 石の体積は"+stone+"cm³です。さらに水を"+waterAdded+"mL加えたとき、水面は底から何cm？（1mL＝1cm³）";answer=final;hints=["水と石の体積を合わせる。","追加した水のmLをcm³に直し、底面積で割る。"];steps=["底面積："+W+"×"+D+"＝"+base+"cm²。","はじめの水："+base+"×"+h0+"＝"+base*h0+"cm³。","水面より下の容積："+base*h0+"＋"+stone+"＋"+waterAdded+"＝"+base*final+"cm³。","水位："+base*final+"÷"+base+"＝"+final+"cm。"]}
+  unit=l===1?"cm³":"cm";values={mode:l,W,D,H,base,h0,rise,stone,waterAdded,final};
+ }else throw RangeError("topic");
+ return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
+}
  function question(id,i,level="basic"){
   if(!examTopics.some(t=>t.id===id)||!integer(i,0,9)||!levels.includes(level))throw RangeError("question");
+  if(["reverse-line","sliding-area","rotation-path","prism-cut","water-level"].includes(id))return spatialQuestion(id,i,level);
   if(["divisors","remainders","painted-cube","ordering","venn"].includes(id))return newQuestion(id,i,level);
   if(["similarity","area-ratio","auxiliary"].includes(id))return geometryQuestion(id,i,level);
   if(["passage","age","equivalent"].includes(id))return additionalQuestion(id,i,level);

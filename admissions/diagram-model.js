@@ -5,6 +5,7 @@
   cases:{title:"樹形図を作ろう",intro:"1つの枝から何本の枝が出るか、3段階の選択肢を組み立てよう。",fields:[{id:"a",label:"上着の枝の数",max:10},{id:"b",label:"ズボンの枝の数",max:10},{id:"c",label:"ぼうしの枝の数",max:10}]}
  };
  config.venn={title:"ベン図をつくろう",intro:"重なる部分を含め、4つの領域に人数を入れよう。",fields:[{id:"onlyA",label:"サッカーだけ",max:"people"},{id:"both",label:"両方",max:"people"},{id:"onlyB",label:"水泳だけ",max:"people"},{id:"neither",label:"どちらでもない",max:"people"}]};
+ config["reverse-line"]={title:"二重数直線をつくろう",intro:"割合の1の位置と、分かっている量の位置を同じ目盛りでそろえよう。1目盛りあたりの量も入力する。",fields:[{id:"wholeTicks",label:"割合1までの目盛り数",max:24},{id:"knownTicks",label:"分かっている量までの目盛り数",max:24},{id:"perTick",label:"1目盛りあたりの量",max:100}]};
  function kind(q){return q&&Object.hasOwn(config,q.topic)?q.topic:null}
  function fields(q){const k=kind(q);if(!k)return [];return config[k].fields.map(f=>({...f,max:f.max==="animals"?q.values.n:f.max==="people"?q.values.N:f.max,step:f.step||1}))}
  function initial(q){return Object.fromEntries(fields(q).map(f=>[f.id,0]))}
@@ -29,6 +30,7 @@
    return {ok:true,hint:"すべての枝が同じ選択数なら、3段階の数をかけ合わせて全部の通り数を数えられる。"};
   }
   if(k==="venn"){if(fields(q).some(f=>!Number.isInteger(s[f.id])||s[f.id]<0||s[f.id]>f.max))return {ok:false,hint:"各領域の人数を入力しよう。"};if(s.onlyA+s.both!==v.A||s.onlyB+s.both!==v.B)return {ok:false,hint:"サッカー、水泳それぞれの円の人数を確かめよう。"};if(s.onlyA+s.both+s.onlyB+s.neither!==v.N)return {ok:false,hint:"4領域の合計を確かめよう。"};if(v.mode===0&&s.both!==v.both||v.mode===1&&s.neither!==v.neither||v.mode===2&&s.onlyA+s.onlyB!==v.one)return {ok:false,hint:"もう1つの条件を確かめよう。"};return {ok:true,hint:"4つの領域で全ての条件を表せたね。"}}
+  if(k==="reverse-line"){if(fields(q).some(f=>!Number.isInteger(s[f.id])||s[f.id]<=0||s[f.id]>f.max))return {ok:false,hint:"3つの値を正の整数で入れよう。"};if(s.knownTicks*v.d!==s.wholeTicks*v.m)return {ok:false,hint:"分かっている量の割合が問題文と同じになるように目盛りの位置をそろえよう。"};if(s.knownTicks*s.perTick!==v.known)return {ok:false,hint:"分かっている量＝目盛り数×1目盛りの量。問題の数量と合わせよう。"};return {ok:true,hint:"量と割合が対応する数直線を作れたね。1に対応する量を読もう。"}}
   return {ok:false,hint:"対象の図がありません。"};
  }
  function scene(q,s){
@@ -37,6 +39,7 @@
   if(k==="travel")return {kind:k,domain:{time:24,distance:v.d},a:{from:0,speed:s.speedA,atMeeting:s.speedA*s.meeting},b:{from:v.d,speed:s.speedB,atMeeting:v.d-s.speedB*s.meeting},meeting:s.meeting};
   if(k==="cases")return {kind:k,counts:[s.a,s.b,s.c],paths:[s.a,s.a*s.b,s.a*s.b*s.c]};
   if(k==="venn")return {kind:k,onlyA:s.onlyA,both:s.both,onlyB:s.onlyB,neither:s.neither,total:s.onlyA+s.both+s.onlyB+s.neither,A:s.onlyA+s.both,B:s.onlyB+s.both};
+  if(k==="reverse-line")return {kind:k,wholeTicks:s.wholeTicks,knownTicks:s.knownTicks,perTick:s.perTick,whole:s.wholeTicks*s.perTick,known:s.knownTicks*s.perTick,unit:v.unit};
   throw RangeError("tool");
  }
  return {config,kind,fields,initial,change,check,scene};

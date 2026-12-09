@@ -47,7 +47,20 @@ function mount(root,q,options){
   summary.textContent="サッカー合計 "+z.A+"人／水泳合計 "+z.B+"人。4領域の合計 "+z.total+"人（問題："+q.values.N+"人）。円の広さは人数に比例しません。";
   figure.setAttribute("aria-label","ベン図、サッカーだけ"+z.onlyA+"人、両方"+z.both+"人、水泳だけ"+z.onlyB+"人、どちらでもない"+z.neither+"人");
  }
- function render(){for(const f of fields){const input=inputs.get(f.id);input.value=state[f.id];input.disabled=!options.canEdit()}for(const {f,minus,plus} of fieldButtons){minus.disabled=!options.canEdit()||state[f.id]===0;plus.disabled=!options.canEdit()||state[f.id]===f.max}clear.disabled=verify.disabled=!options.canEdit();figure.replaceChildren();const z=M.scene(q,state);if(k==="crane")area(z);else if(k==="travel")travel(z);else if(k==="venn")venn(z);else tree(z)}
+
+ function numberLine(z){
+  const n=Math.max(1,z.wholeTicks,z.knownTicks),x0=28,w=344,px=i=>x0+w*i/n;
+  text(20,24,"割合",12,"start");text(20,135,"量 ("+z.unit+")",12,"start");
+  for(const y of [62,169]){line(x0,y,x0+w,y,"#234b7a",2);for(let i=0;i<=n;i++)line(px(i),y-5,px(i),y+5,"#7892ad",1)}
+  text(x0,82,"0",11);text(x0,189,"0",11);
+  for(const [key,k,col] of [["whole",z.wholeTicks,"#21664c"],["known",z.knownTicks,"#a84620"]])if(k>0){const x=px(k);line(x,62,x,169,col,1.6,"4 3");figure.append(S("circle",{cx:x,cy:62,r:5,fill:col}),S("circle",{cx:x,cy:169,r:5,fill:col}));}
+  if(z.wholeTicks>0){text(px(z.wholeTicks),48,"1",13);text(px(z.wholeTicks),197,z.perTick?z.whole+" "+z.unit:"？",12)}
+  if(z.knownTicks>0){text(px(z.knownTicks),100,z.wholeTicks?z.knownTicks+"/"+z.wholeTicks:"？",12);text(px(z.knownTicks),154,z.perTick?z.known+" "+z.unit:"？",12)}
+  text(200,229,"同じ1目盛りは "+(z.perTick||"？")+" "+z.unit,13);
+  summary.textContent="分かっている量は"+q.values.known+z.unit+"。現在の図では"+z.known+z.unit+"、割合1の量は"+z.whole+z.unit+"。緑は1の位置、橙は分かっている量の位置。";
+  figure.setAttribute("aria-label","二重数直線。割合1まで"+z.wholeTicks+"目盛り、既知量まで"+z.knownTicks+"目盛り、1目盛り"+z.perTick+z.unit);
+ }
+ function render(){for(const f of fields){const input=inputs.get(f.id);input.value=state[f.id];input.disabled=!options.canEdit()}for(const {f,minus,plus} of fieldButtons){minus.disabled=!options.canEdit()||state[f.id]===0;plus.disabled=!options.canEdit()||state[f.id]===f.max}clear.disabled=verify.disabled=!options.canEdit();figure.replaceChildren();const z=M.scene(q,state);if(k==="crane")area(z);else if(k==="travel")travel(z);else if(k==="venn")venn(z);else if(k==="reverse-line")numberLine(z);else tree(z)}
  if(k==="travel")figure.addEventListener("click",e=>{const r=figure.getBoundingClientRect();if(!r.width)return;const x=(e.clientX-r.left)/r.width*400,t=Math.round((x-44)/326*24);set("meeting",Math.max(0,Math.min(24,t)))});
  render();return {freeze:render};
 }

@@ -2565,9 +2565,20 @@
           ],
           "tool": "ベン図",
           "desc": "重なる部分と重ならない部分に人数を入れる"
+        },
+        {
+          "id": "reverse-line",
+          "title": "二重数直線をつくる",
+          "preview": "量と割合をそろえる",
+          "grades": [
+            5,
+            6
+          ],
+          "tool": "数直線",
+          "desc": "1の位置と分かっている量の位置を設定して全体を逆算"
         }
       ],
-      "conditions": 210
+      "conditions": 240
     },
     "exam": {
       "url": "./admissions/#exam",
@@ -2691,9 +2702,39 @@
           "title": "集合と重なり",
           "preview": "○∩○",
           "tool": "ベン図"
+        },
+        {
+          "id": "reverse-line",
+          "title": "数直線で割合を逆算",
+          "preview": "0 ━●━ 1",
+          "tool": "二重数直線"
+        },
+        {
+          "id": "sliding-area",
+          "title": "図形の移動と重なり",
+          "preview": "▭ → ▭",
+          "tool": "共通部分・面積"
+        },
+        {
+          "id": "rotation-path",
+          "title": "回転する点の道のり",
+          "preview": "● ↻",
+          "tool": "円・中心角"
+        },
+        {
+          "id": "prism-cut",
+          "title": "立体の切断と体積",
+          "preview": "直方体 → 三角柱",
+          "tool": "断面・底面積"
+        },
+        {
+          "id": "water-level",
+          "title": "水そうの水位変化",
+          "preview": "水位 ↑",
+          "tool": "体積保存・底面積"
         }
       ],
-      "conditions": 600,
+      "conditions": 750,
       "levels": [
         "basic",
         "standard",
@@ -2701,11 +2742,11 @@
       ],
       "solutionBook": "./admissions/answers.html",
       "explanationCoverage": {
-        "answer": 600,
-        "steps": 600,
-        "alternativeOrViewpoint": 600,
-        "verification": 600,
-        "diagramTopics": 12,
+        "answer": 750,
+        "steps": 750,
+        "alternativeOrViewpoint": 750,
+        "verification": 750,
+        "diagramTopics": 17,
         "reviewStatus": "teacher-review-pending"
       }
     },
@@ -2868,8 +2909,8 @@
     "normReferenced": false,
     "challenge": {
       "url": "./admissions/challenge.html",
-      "mixedTopics": 20,
-      "mixedConditions": 600,
+      "mixedTopics": 25,
+      "mixedConditions": 750,
       "originalCompoundQuestions": 12,
       "counts": {
         "mixed": [

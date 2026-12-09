@@ -55,6 +55,24 @@ function diagram(root,q,reveal){
   text(300,41,"1辺 "+n+"cm",13);text(300,82,"3面：8個",12);text(300,103,"2面："+v.edge+"個",12);text(300,124,"1面："+v.face+"個",12);text(300,145,"0面："+v.inside+"個",12);text(210,230,"頂点・辺・面の内側・内部に分ける",13);label="立方体。色の付く面数3面8個、2面"+v.edge+"個、1面"+v.face+"個、0面"+v.inside+"個。";
  }else if(t==="ordering"){
   const n=v.order.length,gap=360/n;text(210,29,"条件を全部満たす並び",15);for(const [i,name] of v.order.entries()){const x=30+i*gap;rect(x,82,gap-6,60,name===v.target?"#f5d69d":"#dbe9fa");text(x+(gap-6)/2,106,(i+1)+"番",12);text(x+(gap-6)/2,130,name,19)}text(210,186,v.target+"は先頭から"+(v.order.indexOf(v.target)+1)+"番目",15);label="先頭から"+v.order.join("、")+"。";
+
+ }else if(t==="reverse-line"){
+  const n=Math.max(v.d,v.m),x0=30,w=355,X=i=>x0+w*i/n;for(const y of [65,168]){line(x0,y,x0+w,y,ink,2);for(let i=0;i<=n;i++)line(X(i),y-5,X(i),y+5,ink,1)}text(x0,25,"割合",12,"start");text(x0,130,"量 ("+v.unit+")",12,"start");text(x0,83,"0",11);text(x0,188,"0",11);line(X(v.d),65,X(v.d),168,green,1.6,"4 3");line(X(v.m),65,X(v.m),168,accent,1.6,"4 3");text(X(v.d),48,"1",13);text(X(v.m),99,v.m+"/"+v.d,12);text(X(v.d),198,v.whole+" "+v.unit,13);text(X(v.m),153,v.known+" "+v.unit,12);text(210,231,"1目盛り＝"+v.k+" "+v.unit,14);label="数直線で割合1に対応する量は"+v.whole+v.unit+"。分かっている量"+v.known+v.unit+"は"+v.m+"/"+v.d+"に対応する。";
+ }else if(t==="sliding-area"){
+  const k=Math.min(350/(v.W+v.x),120/v.H),x=35,y=55,w=v.W*k,h=v.H*k,dx=v.x*k;
+  rect(x,y,w,h,"#dbe9fa");rect(x+dx,y,w,h,"#f5d69d");rect(x+dx,y,w-dx,h,"#b8dcd0");
+  line(x+dx,y,x+dx,y+h,ink,1.5,"3 3");line(x+w,y,x+w,y+h,ink,1.5,"3 3");text(x+dx/2,y+h/2,"A",13);text(x+(dx+w)/2,y+h/2,"重なり",12);text(x+w+dx/2,y+h/2,"B",13);
+  text(x+w/2,y-12,"1枚 "+v.W+"cm");text(x+(w+dx)/2,y+h+23,"全体 "+(v.W+v.x)+"cm");text(210,226,"移動 "+v.x+"cm ／ 重なり "+v.overlap+"cm²",13);label="横"+v.W+"cm縦"+v.H+"cmの長方形2枚。移動"+v.x+"cm、重なり"+v.overlap+"平方cm、全体"+v.union+"平方cm。";
+ }else if(t==="rotation-path"){
+  const max=v.mode===2?v.R:v.r,sc=115/max,cx=210,cy=160;line(cx-128,cy,cx+128,cy,"#7892ad",1,"3 3");line(cx,cy,cx,cy-128,"#7892ad",1,"3 3");s.append(svg("circle",{cx,cy,r:4,fill:ink}));text(cx,cy+20,"O",13);
+  const arc=(radius,col,name)=>{const r=radius*sc,theta=v.angle*Math.PI/180,ex=cx+r*Math.cos(theta),ey=cy-r*Math.sin(theta);line(cx,cy,cx+r,cy,col,1.4);line(cx,cy,ex,ey,col,1.4,"3 3");s.append(svg("path",{d:"M"+(cx+r)+" "+cy+" A"+r+" "+r+" 0 0 0 "+ex+" "+ey,fill:"none",stroke:col,"stroke-width":4}));text(cx+r+10,cy+16,name,12);text(ex-10,ey-8,name+"′",12);};arc(v.r,ink,"P");if(v.mode===2)arc(v.R,accent,"Q");text(210,25,v.angle+"°の回転",15);text(210,228,"答え："+q.answer+"cm",14);label="半径"+v.r+"cm"+(v.mode===2?"と"+v.R+"cm":"")+"の円弧。中心角"+v.angle+"度。";
+ }else if(t==="prism-cut"){
+  const k=Math.min(230/v.W,145/v.D),x=40,y=43,w=v.W*k,d=v.D*k,a=v.a*k,b=v.b*k;
+  rect(x,y,w,d,"#dbe9fa");poly([[x,y],[x+a,y],[x,y+b]],"#f5d69d");line(x+a,y,x,y+b,accent,2.5);text(x+w/2,y-11,"横 "+v.W+"cm",12);text(x+w+8,y+d/2,"奥行 "+v.D+"cm",11,"start");text(x+a/2,y+18,v.a+"cm",11);text(x+8,y+b/2,v.b+"cm",11,"start");text(210,218,"上から見た図 × 高さ"+v.H+"cm",13);text(210,237,"切り取る三角柱 "+v.removed+"cm³",12);label="上面図。直角三角形の2辺"+v.a+"cmと"+v.b+"cm、高さ"+v.H+"cmの三角柱を切り取る。";
+ }else if(t==="water-level"){
+  const h=156/v.H,top=30,y=186,W=115;
+  for(const [x,level,name] of [[54,v.h0,"はじめ"],[236,v.final,"変化後"]]){rect(x,top,W,156,"#fff");rect(x,y-level*h,W,level*h,"#bcd8f3");line(x,y-level*h,x+W,y-level*h,ink,2);text(x+W/2,y-level*h-8,level+"cm",12);text(x+W/2,207,name,13)}
+  const blockH=Math.min(v.final*h*.50,37),blockW=55;rect(266,y-blockH,blockW,blockH,"#f5d69d");text(293,y-blockH/2+4,"石",12);text(210,226,"底面積 "+v.base+"cm² ／ 石 "+v.stone+"cm³",12);text(210,242,v.waterAdded?"追加の水 "+v.waterAdded+"mL":"水の量は変わらない",11);label="水そうの模式図。水位は"+v.h0+"cmから"+v.final+"cm。石の体積"+v.stone+"立方cm。";
  }else return false;
  s.setAttribute("aria-label",label);root.append(s);root.append(E("p",reveal?"解法の図。辺や面積の寸法は模式図として示す場合があります。":"問題の図。分かっていない量は表示しません。","micro"));return true;
 }
