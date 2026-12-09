@@ -3050,6 +3050,31 @@
       ],
       "normReferenced": false,
       "status": "draft"
+    },
+    "mock": {
+      "url": "./admissions/mock.html",
+      "book": "./admissions/mock-book.html",
+      "version": "A1",
+      "forms": 30,
+      "questionsPerForm": 15,
+      "reusedDistinctConditions": 450,
+      "groups": 5,
+      "perGroup": 3,
+      "levelsPerForm": {
+        "basic": 5,
+        "standard": 5,
+        "advanced": 5
+      },
+      "minutes": [
+        20,
+        30,
+        45
+      ],
+      "automaticSubmission": true,
+      "hints": false,
+      "normReferenced": false,
+      "reviewStatus": "teacher-review-pending",
+      "record": "opt-in existing admissions outcome categories only"
     }
   }
 }
