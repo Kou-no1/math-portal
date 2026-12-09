@@ -1,5 +1,6 @@
 (()=>{
 "use strict";const M=globalThis.MathFoundation;if(!M)return;
+const P=globalThis.MathProgress,unitIds=M.units.map(u=>u.id);
 const $=id=>document.getElementById(id);let unit=null,mode="example",index=0,attempts=0,first=0,answered=false,done=false,queue=Array.from({length:10},(_,i)=>i),missed=[],reviewing=false;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
 const svg=(tag,attrs,text)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=String(text);return n};
@@ -45,7 +46,10 @@ function draw(q){
  case "mass":{const box=el("div",undefined,"mass-blocks");for(let i=0;i<d.kg;i++)box.append(el("span","1kg","weight-block"));if(d.g)box.append(el("span",d.g+"g","weight-block partial"));root.append(box,caption("1kgのおもりとgのおもり"));break}
  }
 }
-function reset(next,indices=null){mode=next;queue=indices?[...indices]:Array.from({length:10},(_,i)=>i);reviewing=!!indices;index=0;first=0;attempts=0;answered=false;done=false;missed=[];render()}
+let resultSaved=false;
+function savedProgress(){try{return P?P.read(localStorage,unitIds):null}catch{return null}}
+function refreshResume(){const p=savedProgress(),pending=p?.enabled&&unit?p.records[unit.id]?.pending:[];$("resume-review").hidden=!pending?.length; if(pending?.length)$("resume-review").textContent="記録した"+pending.length+"問を復習する"}
+function reset(next,indices=null){resultSaved=false;refreshResume();mode=next;queue=indices?[...indices]:Array.from({length:10},(_,i)=>i);reviewing=!!indices;index=0;first=0;attempts=0;answered=false;done=false;missed=[];render()}
 function current(){return M.makeQuestion(unit.id,queue[index])}
 function render(){
  if(!unit)return;
@@ -60,6 +64,7 @@ function render(){
  for(const idx of plan.indices){const q=M.makeQuestion(unit.id,idx),item=el("article",undefined,"review-item");item.append(el("strong",(idx+1)+"問目："+q.prompt),el("p",q.explanation,"micro"));root.append(item)}
  const related=M.units.find(u=>u.id===plan.relatedUnit);$("related-unit").hidden=!related;if(related){$("related-unit").href="#"+related.id;$("related-unit").textContent="関連する学習："+related.title}
  $("related-path").href="../#path-"+plan.path;
+ const saved=savedProgress();$("save-result").hidden=!(saved?.enabled)||resultSaved;$("save-result").disabled=resultSaved;$("record-message").textContent=resultSaved?"この結果を記録しました。":saved?.enabled?"結果を記録すると、学習マップから復習できます。":"記録したいときは学習マップで記録を有効にしてください。";
  return
  }
  const q=current();$("question-counter").textContent=mode==="example"?"見てわかる　例 "+(index+1):(reviewing?"まちがい直し ":"第 ")+(index+1)+" / "+queue.length+" 問";$("progress").hidden=mode==="example";$("progress").max=queue.length;$("progress").value=index+(answered?1:0);
@@ -76,6 +81,9 @@ $("practice-mode").addEventListener("click",()=>{if(mode!=="practice"||done)rese
 $("show-example").addEventListener("click",()=>{const q=current();feedback(q.explanation)});
 $("another-example").addEventListener("click",()=>{index=(index+1)%10;render()});
 $("next-question").addEventListener("click",()=>{if(!answered)return;if(index===queue.length-1){done=true;render();goFocus($("result-title"));return}index++;attempts=0;answered=false;render();goFocus($("question-prompt"))});
+$("save-result").addEventListener("click",()=>{if(!done||resultSaved||!P)return;const s=savedProgress();if(!s?.enabled)return;const next=P.record(s,unit.id,unitIds,reviewing?{kind:"review",queue,missed}:{kind:"full",first,missed});if(next===s){$("record-message").textContent="この復習結果は元の記録と一致しません。全10問の結果から記録してください。";return}if(P.write(localStorage,next)){resultSaved=true;refreshResume();render()}else $("record-message").textContent="記録できませんでした。ブラウザーの保存設定を確認してください。"});
+$("resume-review").addEventListener("click",()=>{const s=savedProgress(),q=s?.enabled&&unit?s.records[unit.id]?.pending:[];if(q?.length){reset("practice",q);goFocus($("question-prompt"))}});
+window.addEventListener("storage",e=>{if(e.key===P?.KEY||e.key===null){refreshResume();if(done)render()}});
 $("retry").addEventListener("click",()=>reset("practice"));
 $("retry-missed").addEventListener("click",()=>{if(!done||missed.length===0)return;reset("practice",M.reviewPlan(unit.id,missed).indices);goFocus($("question-prompt"))});document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("main").focus()});window.addEventListener("hashchange",route);unitList();route();
 })();

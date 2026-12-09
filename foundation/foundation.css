@@ -12,3 +12,5 @@
 
 /* Every whole in a multi-whole fraction has the same displayed width. */
 .fraction-multiple .frac-strip{flex:0 0 min(100%,145px);width:min(100%,145px);max-width:none}
+
+.record-box{border:1px solid #a6bed8;padding:12px;border-radius:10px;margin:12px 0}.record-box p{margin:6px 0}.record-box button{min-height:48px}
