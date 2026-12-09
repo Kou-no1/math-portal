@@ -2863,6 +2863,67 @@
           "materialCount": 2,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "buoyancy",
+          "title": "水に浮く物体と沈む物体",
+          "domain": "物理・浮力・密度",
+          "category": "physics",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "dew-point",
+          "title": "空気中の水と結露",
+          "domain": "地学・気象・条件比較",
+          "category": "earth",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "crystal-recovery",
+          "title": "溶けた物質を取り出す計画",
+          "domain": "化学・溶解・質量保存",
+          "category": "chemistry",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "line"
+        },
+        {
+          "id": "transpiration",
+          "title": "葉のどの面から水が失われるか",
+          "domain": "生物・蒸散・反復測定",
+          "category": "biology",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "strata",
+          "title": "地層の位置を2地点で比べる",
+          "domain": "地学・地層・標高",
+          "category": "earth",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "spring-scale",
+          "title": "ばねの測定から未知の重さを調べる",
+          "domain": "物理・比例・測定の限界",
+          "category": "physics",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
         }
       ],
       "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
@@ -2903,8 +2964,8 @@
         }
       ],
       "solutionBook": "./admissions/answers.html?mode=science",
-      "writtenAnswerNotes": 13,
-      "multiSourceSets": 3
+      "writtenAnswerNotes": 19,
+      "multiSourceSets": 9
     },
     "normReferenced": false,
     "challenge": {
