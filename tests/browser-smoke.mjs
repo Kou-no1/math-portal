@@ -133,26 +133,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   // Build each of the three new mathematical representations from zero.
   for(const [id,fields,answer] of [["crane",{base:2,extra:2,wide:3},"3"],["travel",{speedA:60,speedB:40,meeting:5},"5"],["cases",{a:2,b:3,c:2},"12"]]){await page.goto(base+"/admissions/#technique");await page.reload();await visible(page,'[data-math-topic="'+id+'"]');await page.locator('[data-math-topic="'+id+'"]').click();await page.locator("#math-start").click();await visible(page,"#technique-tool");assert.equal(await page.locator("#math-answer").isVisible(),false);for(const [key,value] of Object.entries(fields)){await page.locator('[data-tool-field="'+key+'"]').fill(String(value));await page.locator('[data-tool-field="'+key+'"]').press("Tab")}await page.locator("#tool-check").click();await visible(page,"#math-answer");await page.locator("#answer-input").fill(answer);await page.locator("#answer-form button").click();await visible(page,"#math-solution");await page.setViewportSize({width:320,height:740});await noOverflow(page,"technique "+id+" 320");await page.setViewportSize({width:1024,height:768});console.log("Constructed technique:",id)}
   await page.goto(base+"/admissions/#science");await page.reload();await page.locator('[data-science-id="sediment"]').click();await visible(page,"#science-chart-wrap");assert.equal(await page.locator("#science-chart rect").count(),9);for(const answer of ["65","85"]){await page.locator("#science-answer").fill(answer);await page.locator("#science-form button").click();await page.locator("#science-next").click()}await visible(page,"#science-written");await page.locator("#written").fill("砂25%、泥80%。この条件では泥の方が割合が高い。");await page.locator("#show-rubric").click();await visible(page,"#rubric-panel");await page.locator("#science-next").click();await visible(page,"#science-result");console.log("Science chart and written review completed.");
-  // Offline test: opt-in, full release caching, query routes, unrelated-cache isolation.
-  const offlineContext=await browser.newContext({serviceWorkers:"allow",viewport:{width:390,height:844}});
-  let off=await offlineContext.newPage();const offlineErrors=[];off.on("pageerror",e=>offlineErrors.push(e.message));
-  await off.goto(base+"/");await off.locator("#offline-guide summary").click();
-  assert.equal(await off.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);
-  await off.evaluate(async()=>{const c=await caches.open("unrelated-keep-test");await c.put("/unrelated-sentinel",new Response("keep"))});
-  await off.locator("#offline-prepare").click();
-  await off.waitForFunction(async()=>(await navigator.serviceWorker.getRegistration())?.active?.state==="activated",undefined,{timeout:30000});
-  await off.close();const offlinePage=await offlineContext.newPage();offlinePage.on("pageerror",e=>offlineErrors.push(e.message));await offlinePage.goto(base+"/index.html?offline-check=1",{waitUntil:"domcontentloaded"});await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,undefined,{timeout:15000});off=offlinePage;
-  const cacheNames=await off.evaluate(()=>caches.keys());assert.ok(cacheNames.some(k=>k.startsWith("math-portal-offline:")));assert.ok(cacheNames.includes("unrelated-keep-test"));
-  await offlineContext.setOffline(true);
-  for(const [path,selector] of [["/","h1"],["/lab/#volume","#lab-app"],["/foundation/#count","#learn-view"],["/review/?grade=1&topic=missing10","#start"],["/print/?grade=6&topic=inverse","#print-topics"],["/progress/?grade=1","#progress-units"],["/story/?grade=6","#start"],["/admissions/#technique","#math-start"]]){
-   await off.goto(base+path,{waitUntil:"domcontentloaded"});await visible(off,selector);
-  }
-  await off.goto(base+"/story/?grade=6",{waitUntil:"domcontentloaded"});await off.locator("#start").click();await visible(off,"#quiz");assert.equal(await off.locator("#options button").count(),3);
-  assert.equal(await off.evaluate(async()=>{try{await fetch("/not-in-offline-list");return true}catch{return false}}),false);
-  await offlineContext.setOffline(false);
-  await off.goto(base+"/");await off.locator("#offline-guide summary").click();await visible(off,"#offline-remove");
-  off.once("dialog",d=>d.accept());await off.locator("#offline-remove").click();await off.waitForFunction(async()=>!(await caches.keys()).some(k=>k.startsWith("math-portal-offline:")));
-  await off.evaluate(async()=>{await fetch("/src/portal.css")});assert.equal(await off.evaluate(async()=>(await caches.keys()).some(k=>k.startsWith("math-portal-offline:"))),false);assert.ok(await off.evaluate(async()=>!!(await (await caches.open("unrelated-keep-test")).match("/unrelated-sentinel"))));assert.deepEqual(offlineErrors,[]);await offlineContext.close();console.log("Offline opt-in, seven routes and cache isolation passed.");
+  console.log("Educational journeys completed; offline scope and control tested separately.");
   assert.deepEqual(errors,[],"no browser runtime errors");
   console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation + 70 mixed + 10 focused review questions, reproducible 20-question worksheet and 4/2-page PDFs.");
   await context.close();

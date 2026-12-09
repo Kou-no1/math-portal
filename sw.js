@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="2q-20261209-1";
+const VERSION="2q-20261209-2";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "admissions/index.html",
@@ -42,6 +42,9 @@ const ASSETS=[
   "src/offline.js"
 ];
 const URLS=new Set(ASSETS.map(path=>new URL(path,ROOT).href));
+const META=new URL(".offline-release-meta",ROOT).href;
+function safeScope(url){return url.pathname!=="/"||["localhost","127.0.0.1","[::1]"].includes(url.hostname)}
+function shouldClaim(meta){return safeScope(ROOT)&&meta?.initialInstall===true}
 function canonical(request){
  if(request.method!=="GET")return null;const u=new URL(request.url);if(u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return null;
  const relative=u.pathname.slice(ROOT.pathname.length);
@@ -53,14 +56,22 @@ function canonical(request){
 }
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  // Cache the complete release atomically before install succeeds.
- const cache=await caches.open(CACHE);
- try{await Promise.all(ASSETS.map(async path=>{const url=new URL(path,ROOT).href,res=await fetch(new Request(url,{cache:"reload",credentials:"same-origin",redirect:"error"}));if(!res.ok||res.type==="opaque")throw Error("offline asset unavailable: "+path);await cache.put(url,res)}))}
+ if(!safeScope(ROOT))throw Error("refuse origin-wide installation");
+ const initialInstall=self.registration.active===null,cache=await caches.open(CACHE);
+ try{
+  const results=await Promise.allSettled(ASSETS.map(async path=>{const url=new URL(path,ROOT).href,res=await fetch(new Request(url,{cache:"reload",credentials:"same-origin",redirect:"error"}));if(!res.ok||res.type==="opaque")throw Error("offline asset unavailable: "+path);await cache.put(url,res)}));
+  if(results.some(r=>r.status==="rejected"))throw Error("incomplete offline release");
+  await cache.put(META,new Response(JSON.stringify({initialInstall}),{headers:{"Content-Type":"application/json"}}));
+ }
  catch(error){await caches.delete(CACHE);throw error}
  // No skipWaiting: keep the old release active until its open tabs close.
 })()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
  const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));
- // Do not claim unrelated existing tabs. Reload once to use offline mode.
+ // Only the first explicitly opted-in registration claims pages in this app scope.
+ // Updates still wait for the old controlled tabs to close; never use skipWaiting.
+ const meta=await caches.match(META,{cacheName:CACHE});
+ if(meta&&shouldClaim(await meta.json()))await self.clients.claim();
 })()));
 self.addEventListener("fetch",event=>{
  const key=canonical(event.request);if(!key)return;

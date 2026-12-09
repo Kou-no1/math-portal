@@ -31,12 +31,12 @@
   unit="秒";
  }else if(id==="age"){
   const child=7+i%5,k=l===0?3:2;
-  if(l!==1){const t=3+i%6,parent=k*(child+t)-t;prompt="今、子は"+child+"歳、親は"+parent+"歳です。何年後に親の年齢が子の"+k+"倍になりますか？";answer=t;hints=["何年たっても2人の年齢差は同じ。","差を"+(k-1)+"でわると、そのときの子の年齢。"];steps=["年齢差："+parent+"−"+child+"＝"+(parent-child)+"歳。","そのときの子："+(parent-child)+"÷"+(k-1)+"＝"+(child+t)+"歳。",(child+t)+"−"+child+"＝"+t+"年後。"];values={mode:"future",child,parent,k}}
+  if(l!==1){const t=(l===2?18:3)+i%6,parent=k*(child+t)-t;prompt="今、子は"+child+"歳、親は"+parent+"歳です。何年後に親の年齢が子の"+k+"倍になりますか？";answer=t;hints=["何年たっても2人の年齢差は同じ。","差を"+(k-1)+"でわると、そのときの子の年齢。"];steps=["年齢差："+parent+"−"+child+"＝"+(parent-child)+"歳。","そのときの子："+(parent-child)+"÷"+(k-1)+"＝"+(child+t)+"歳。",(child+t)+"−"+child+"＝"+t+"年後。"];values={mode:"future",child,parent,k}}
   else{const t=2+i%4,childNow=12+i%4,ratio=4,parent=ratio*(childNow-t)+t;prompt="今、子は"+childNow+"歳、親は"+parent+"歳です。何年前に親の年齢が子の"+ratio+"倍でしたか？";answer=t;hints=["年齢差は昔も今も同じ。","差を"+(ratio-1)+"でわると、そのときの子の年齢。"];steps=["年齢差："+parent+"−"+childNow+"＝"+(parent-child)+"歳。","当時の子："+(parent-child)+"÷"+(ratio-1)+"＝"+(childNow-t)+"歳。",childNow+"−"+(childNow-t)+"＝"+t+"年前。"];values={mode:"past",child:childNow,parent,k:ratio}}
   unit="年";
  }else if(id==="equivalent"){
   const d=3+i%5,a=1+i%(d-1),k=6+i+l*4;
-  if(l===0){const total=d*k,remaining=(d-a)*k;prompt="本の全体の"+a+"/"+d+"を読み、残りが"+remaining+"ページです。本は全部で何ページ？";answer=total;hints=["残りは全体の"+(d-a)+"/"+d+"。","残りを残りの割合でわろう。"];steps=["残りの割合：1−"+a+"/"+d+"＝"+(d-a)+"/"+d+"。",remaining+"÷"+(d-a)+"/"+d+"（分数でわる）＝"+total+"ページ。"];values={mode:"one",d,a,remaining}}
+  if(l===0){const total=d*k,remaining=(d-a)*k;prompt="本の全体の"+a+"/"+d+"を読み、残りが"+remaining+"ページです。本は全部で何ページ？";answer=total;hints=["残りは全体の"+(d-a)+"/"+d+"。","残りを残りの割合でわろう。"];steps=["残りの割合：1−"+a+"/"+d+"＝"+(d-a)+"/"+d+"。",remaining+"÷（"+(d-a)+"/"+d+"）＝"+total+"ページ。"];values={mode:"one",d,a,remaining}}
   else{const e=2+i%3,b=1,total=d*e*k,remaining=(d-a)*(e-b)*k;prompt="本の全体の"+a+"/"+d+"を読み、次に残りの"+b+"/"+e+"を読みました。まだ"+remaining+"ページ残っています。全部で何ページ？";answer=total;hints=["2回目は全体ではなく、1回目の残りを基準にする。","残りの割合は "+(d-a)+"/"+d+" × "+(e-b)+"/"+e+"。"];steps=["1回目の残り："+(d-a)+"/"+d+"。","最後の残り："+(d-a)+"/"+d+" × "+(e-b)+"/"+e+"。",remaining+"÷（"+(d-a)+"/"+d+" × "+(e-b)+"/"+e+"）＝"+total+"ページ。"];values={mode:"two",d,a,e,b,remaining}}
   unit="ページ";
  }else throw RangeError("topic");

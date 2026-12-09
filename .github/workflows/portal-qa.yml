@@ -39,3 +39,17 @@ jobs:
         run: ./node_modules/.bin/playwright install --with-deps chromium
       - name: Run browser journeys
         run: node --test tests/browser-smoke.mjs
+  offline-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
+      - name: Install Chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Run separate offline scope and control checks
+        run: node --test tests/offline-browser.mjs
