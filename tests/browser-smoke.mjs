@@ -16,7 +16,7 @@ const server=createServer(async(req,res)=>{try{
  }catch{res.writeHead(404);res.end("Not found")}});
 async function visible(page,selector){await page.locator(selector).first().waitFor({state:"visible",timeout:5000})}
 async function noOverflow(page,label){const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(d.scroll<=d.w+2,label+" overflow: "+JSON.stringify(d))}
-test("browser journeys: grade navigation, saved state, all lab quizzes, print output and responsive widths", {timeout:390000},async()=>{
+test("browser journeys: grade navigation, saved state, all lab quizzes, print output and responsive widths", {timeout:480000},async()=>{
  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve)});
  const base="http://127.0.0.1:"+server.address().port;let browser;
  try{
@@ -102,6 +102,16 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   await page.goto(base+"/progress/?grade=1");await visible(page,'[data-progress-unit="count"]');assert.ok((await page.locator('[data-progress-unit="count"]').textContent()).includes("取り組んだ"));assert.ok((await page.locator("#progress-next").textContent()).includes("なんばんめ"));await page.locator("#disable-recording").click();assert.ok((await page.locator("#progress-count").textContent()).includes("0 / 6"));await page.locator("#enable-recording").click();assert.ok((await page.locator("#progress-count").textContent()).includes("1 / 6"));page.once("dialog",d=>d.accept());await page.locator("#clear-progress").click();assert.ok((await page.locator("#progress-count").textContent()).includes("0 / 6"));assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem("math-portal:v1:review-marks")).ids.includes("g2-053keta")));
   for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:800});await page.goto(base+"/foundation/#abacus");await page.reload();await visible(page,"#diagram");await noOverflow(page,"foundation "+width)}
   await page.setViewportSize({width:1024,height:768});
+  for(const g of [1,2,3,4,5,6]){
+   await page.goto(base+"/review/?grade="+g);await visible(page,"#start");assert.equal(await page.locator(".review-topic").count(),4);assert.equal(await page.locator('[data-review-grade="'+g+'"]').getAttribute("aria-pressed"),"true");
+   if(g===1)await page.locator('[data-level="intro"]').click();else if(g===6){await page.locator('[data-level="challenge"]').click();await page.locator('[data-count="20"]').click()}
+   await page.locator("#start").click();await visible(page,"#quiz");if(g===1)assert.equal(await page.locator("#hint-box").isVisible(),true);
+   const total=g===6?20:10;
+   for(let i=0;i<total;i++){const opts=page.locator("#options button");assert.equal(await opts.count(),3);let done=false;for(let j=0;j<3;j++){await opts.nth(j).click();if(await page.locator("#next").isVisible()){done=true;break}}assert.ok(done);await page.locator("#next").click()}
+   await visible(page,"#result");assert.equal(await page.locator("#topic-report .report-card").count(),4);
+   if(g===1&&await page.locator("#retry-missed").isVisible()){await page.locator("#retry-missed").click();await visible(page,"#quiz");assert.ok((await page.locator("#quiz-mode").textContent()).includes("まちがい直し"))}
+  }
+  await page.goto(base+"/print/?grade=6&topic=inverse");await visible(page,"#print-topics button");assert.equal(await page.locator('[data-print-topic="inverse"]').getAttribute("aria-pressed"),"true");
   await page.goto(base+"/print/?grade=6");await visible(page,"#print-topics button");
   assert.equal(await page.locator('#print-grades [aria-pressed="true"]').textContent(),"6年生");
   assert.equal(await page.locator("#print-topics button").count(),4);
@@ -116,7 +126,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:false});assert.equal(pdfPageCount(pdf),4,"A4 problem and solution pages");
   await page.locator("#include-answers").uncheck();assert.equal(await page.locator(".answer-page:visible").count(),0);const noAnswers=await page.pdf({preferCSSPageSize:true});assert.equal(pdfPageCount(noAnswers),2,"A4 problems only");
   assert.deepEqual(errors,[],"no browser runtime errors");
-  console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation questions, reproducible 20-question worksheet and 4/2-page PDFs.");
+  console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation + 70 mixed review questions, reproducible 20-question worksheet and 4/2-page PDFs.");
   await context.close();
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 });

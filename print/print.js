@@ -2,13 +2,13 @@
 "use strict";
 const M=globalThis.MathWorksheet;if(!M)return;
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
-const g=Number(q.get("grade"));let grade=Number.isInteger(g)&&g>=1&&g<=6?g:1,topic=M.topics.find(t=>t.grade===grade).id,count=10,seed=1,rendered=null;
+const g=Number(q.get("grade"));let grade=Number.isInteger(g)&&g>=1&&g<=6?g:1,topic=(M.topics.find(t=>t.grade===grade&&t.id===q.get("topic"))||M.topics.find(t=>t.grade===grade)).id,count=10,seed=1,rendered=null;
 function node(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function button(text,pressed,fn,cls=""){const b=node("button",text,cls);b.type="button";b.setAttribute("aria-pressed",String(pressed));b.addEventListener("click",fn);return b}
 function invalidate(){rendered=null;$("worksheet-preview").hidden=true;$("worksheet-pages").replaceChildren();$("print-status").textContent="内容をえらんで、プリントをつくろう。"}
 function choices(){
  $("print-grades").replaceChildren(...Array.from({length:6},(_,i)=>button((i+1)+"年生",grade===i+1,()=>{if(grade!==i+1){grade=i+1;topic=M.topics.find(t=>t.grade===grade).id;invalidate();choices();$("print-grades").children[i].focus()}})));
- $("print-topics").replaceChildren(...M.topics.filter(t=>t.grade===grade).map(t=>{const b=button("",topic===t.id,()=>{if(topic!==t.id){topic=t.id;invalidate();choices();$("print-topics").querySelector('[aria-pressed="true"]').focus()}},"print-topic");b.append(node("span",t.preview,"topic-preview"),node("strong",t.title),node("span",t.description,"micro"));return b}));
+ $("print-topics").replaceChildren(...M.topics.filter(t=>t.grade===grade).map(t=>{const b=button("",topic===t.id,()=>{if(topic!==t.id){topic=t.id;invalidate();choices();$("print-topics").querySelector('[aria-pressed="true"]').focus()}},"print-topic");b.dataset.printTopic=t.id;b.append(node("span",t.preview,"topic-preview"),node("strong",t.title),node("span",t.description,"micro"));return b}));
  for(const b of document.querySelectorAll("[data-count]"))b.setAttribute("aria-pressed",String(Number(b.dataset.count)===count));
 }
 function randomSeed(){const v=new Uint32Array(1);if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(v);else v[0]=(Date.now()>>>0);return v[0]||1}
