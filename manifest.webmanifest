@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "算数アタック！｜1〜6年生の算数ポータル",
+  "short_name": "算数アタック！",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fc",
+  "theme_color": "#234b7a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

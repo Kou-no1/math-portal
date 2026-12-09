@@ -1,0 +1,62 @@
+"use strict";
+// Scoped, explicitly enabled offline cache for this app only.
+const VERSION="2n-20261209-1";
+const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
+const ASSETS=[
+  "foundation/foundation.css",
+  "foundation/foundation.js",
+  "foundation/index.html",
+  "foundation/model.js",
+  "index.html",
+  "lab/index.html",
+  "lab/lab.css",
+  "lab/lab.js",
+  "lab/model.js",
+  "print/index.html",
+  "print/model.js",
+  "print/print.css",
+  "print/print.js",
+  "progress/index.html",
+  "progress/progress.css",
+  "progress/progress.js",
+  "review/index.html",
+  "review/model.js",
+  "review/review.css",
+  "review/review.js",
+  "src/learning-model.js",
+  "src/portal.css",
+  "src/portal.js",
+  "src/progress-model.js",
+  "story/index.html",
+  "story/model.js",
+  "story/story.css",
+  "story/story.js",
+  "manifest.webmanifest",
+  "icon.svg",
+  "src/offline.js"
+];
+const URLS=new Set(ASSETS.map(path=>new URL(path,ROOT).href));
+function canonical(request){
+ if(request.method!=="GET")return null;const u=new URL(request.url);if(u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return null;
+ const relative=u.pathname.slice(ROOT.pathname.length);
+ if(relative===""||relative.endsWith("/")){
+  const target=new URL(relative+"index.html",ROOT);return URLS.has(target.href)?target.href:null;
+ }
+ if(relative.endsWith(".html")){u.search="";u.hash=""}
+ return URLS.has(u.href)?u.href:null;
+}
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+ // Cache the complete release atomically before install succeeds.
+ const cache=await caches.open(CACHE);
+ try{await Promise.all(ASSETS.map(async path=>{const url=new URL(path,ROOT).href,res=await fetch(new Request(url,{cache:"reload",credentials:"same-origin",redirect:"error"}));if(!res.ok||res.type==="opaque")throw Error("offline asset unavailable: "+path);await cache.put(url,res)}))}
+ catch(error){await caches.delete(CACHE);throw error}
+ // No skipWaiting: keep the old release active until its open tabs close.
+})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+ const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));
+ // Do not claim unrelated existing tabs. Reload once to use offline mode.
+})()));
+self.addEventListener("fetch",event=>{
+ const key=canonical(event.request);if(!key)return;
+ event.respondWith((async()=>{const cache=await caches.open(CACHE),hit=await cache.match(key);return hit||fetch(event.request)})());
+});

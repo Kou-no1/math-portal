@@ -16,7 +16,7 @@ const server=createServer(async(req,res)=>{try{
  }catch{res.writeHead(404);res.end("Not found")}});
 async function visible(page,selector){await page.locator(selector).first().waitFor({state:"visible",timeout:5000})}
 async function noOverflow(page,label){const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(d.scroll<=d.w+2,label+" overflow: "+JSON.stringify(d))}
-test("browser journeys: grade navigation, saved state, all lab quizzes, print output and responsive widths", {timeout:480000},async()=>{
+test("browser journeys: grade navigation, saved state, all lab quizzes, print output and responsive widths", {timeout:540000},async()=>{
  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve)});
  const base="http://127.0.0.1:"+server.address().port;let browser;
  try{
@@ -126,6 +126,26 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   const pdfPageCount=bytes=>(Buffer.from(bytes).toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:false});assert.equal(pdfPageCount(pdf),4,"A4 problem and solution pages");
   await page.locator("#include-answers").uncheck();assert.equal(await page.locator(".answer-page:visible").count(),0);const noAnswers=await page.pdf({preferCSSPageSize:true});assert.equal(pdfPageCount(noAnswers),2,"A4 problems only");
+  // Offline test: opt-in, full release caching, query routes, unrelated-cache isolation.
+  const offlineContext=await browser.newContext({serviceWorkers:"allow",viewport:{width:390,height:844}});
+  const off=await offlineContext.newPage(),offlineErrors=[];off.on("pageerror",e=>offlineErrors.push(e.message));
+  await off.goto(base+"/");await off.locator("#offline-guide summary").click();
+  assert.equal(await off.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);
+  await off.evaluate(async()=>{const c=await caches.open("unrelated-keep-test");await c.put("/unrelated-sentinel",new Response("keep"))});
+  await off.locator("#offline-prepare").click();
+  await off.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active,{timeout:30000});
+  await off.reload();await off.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const cacheNames=await off.evaluate(()=>caches.keys());assert.ok(cacheNames.some(k=>k.startsWith("math-portal-offline:")));assert.ok(cacheNames.includes("unrelated-keep-test"));
+  await offlineContext.setOffline(true);
+  for(const [path,selector] of [["/","h1"],["/lab/#volume","#lab-app"],["/foundation/#count","#learn-view"],["/review/?grade=1&topic=missing10","#start"],["/print/?grade=6&topic=inverse","#print-topics"],["/progress/?grade=1","#progress-units"],["/story/?grade=6","#start"]]){
+   await off.goto(base+path,{waitUntil:"domcontentloaded"});await visible(off,selector);
+  }
+  await off.locator("#start").click();await visible(off,"#quiz");assert.equal(await off.locator("#options button").count(),3);
+  assert.equal(await off.evaluate(async()=>{try{await fetch("/not-in-offline-list");return true}catch{return false}}),false);
+  await offlineContext.setOffline(false);
+  await off.goto(base+"/");await off.locator("#offline-guide summary").click();await visible(off,"#offline-remove");
+  off.once("dialog",d=>d.accept());await off.locator("#offline-remove").click();await off.waitForFunction(async()=>!(await caches.keys()).some(k=>k.startsWith("math-portal-offline:")));
+  assert.ok(await off.evaluate(async()=>!!(await (await caches.open("unrelated-keep-test")).match("/unrelated-sentinel"))));assert.deepEqual(offlineErrors,[]);await offlineContext.close();console.log("Offline opt-in, seven routes and cache isolation passed.");
   assert.deepEqual(errors,[],"no browser runtime errors");
   console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation + 70 mixed + 10 focused review questions, reproducible 20-question worksheet and 4/2-page PDFs.");
   await context.close();
