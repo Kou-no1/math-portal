@@ -16,7 +16,7 @@ const server=createServer(async(req,res)=>{try{
  }catch{res.writeHead(404);res.end("Not found")}});
 async function visible(page,selector){await page.locator(selector).first().waitFor({state:"visible",timeout:5000})}
 async function noOverflow(page,label){const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(d.scroll<=d.w+2,label+" overflow: "+JSON.stringify(d))}
-test("browser journeys: grade navigation, saved state, all lab quizzes, print output and responsive widths", {timeout:300000},async()=>{
+test("browser journeys: grade navigation, saved state, all lab quizzes, print output and responsive widths", {timeout:390000},async()=>{
  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve)});
  const base="http://127.0.0.1:"+server.address().port;let browser;
  try{
@@ -89,10 +89,13 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   await page.goto(base+"/#topic-measure");await visible(page,'[data-supplement-result="mass"]');
   await page.goto(base+"/#grade-1");await visible(page,'[data-supplement="count"]');assert.equal(await page.locator('[data-grade-guide="1"] [data-supplement]').count(),6);
   await page.goto(base+"/#grade-3");await visible(page,'[data-supplement="mass"]');assert.equal(await page.locator('[data-grade-guide="3"] [data-supplement]').count(),9);
+  for(const grade of [2,4,5,6]){await page.goto(base+"/#grade-"+grade);await visible(page,'[data-grade-guide="'+grade+'"] [data-supplement]');assert.equal(await page.locator('[data-grade-guide="'+grade+'"] [data-supplement]').count(),3)}
+  await page.goto(base+"/#topic-area");await visible(page,'[data-supplement-result="circle-area"]');
   for(const unit of Foundation.units){
    await page.goto(base+"/foundation/#"+unit.id);await page.reload();await visible(page,"#learn-view");await page.locator("#show-example").click();await visible(page,"#feedback");await page.locator("#practice-mode").click();
    for(let i=0;i<10;i++){const q=Foundation.makeQuestion(unit.id,i);const choices=page.locator("#answer-options button");assert.equal(await choices.count(),3);if(i===0&&unit.id==="count"){await choices.nth(q.choices.findIndex(a=>a!==q.answer)).click();assert.ok((await page.locator("#feedback").textContent()).includes("もう一度"))}await choices.nth(q.choices.indexOf(q.answer)).click();await visible(page,"#next-question");await page.locator("#next-question").click()}
-   await visible(page,"#foundation-result");assert.ok((await page.locator("#score").textContent()).includes(unit.id==="count"?"9 / 10":"10 / 10"));console.log("10 foundation questions completed:",unit.id);
+   await visible(page,"#foundation-result");assert.ok((await page.locator("#score").textContent()).includes(unit.id==="count"?"9 / 10":"10 / 10"));if(unit.id==="count"){await visible(page,"#review-summary");assert.equal(await page.locator(".review-item").count(),1);await page.locator("#retry-missed").click();const q=Foundation.makeQuestion("count",0);assert.ok((await page.locator("#question-counter").textContent()).includes("1 / 1"));await page.locator("#answer-options button").nth(q.choices.indexOf(q.answer)).click();await page.locator("#next-question").click();await visible(page,"#foundation-result");assert.ok((await page.locator("#score").textContent()).includes("1 / 1"));assert.equal(await page.locator("#review-summary").isVisible(),false)}
+   console.log("10 foundation questions completed:",unit.id);
   }
   for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:800});await page.goto(base+"/foundation/#abacus");await page.reload();await visible(page,"#diagram");await noOverflow(page,"foundation "+width)}
   await page.setViewportSize({width:1024,height:768});
@@ -110,7 +113,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:false});assert.equal(pdfPageCount(pdf),4,"A4 problem and solution pages");
   await page.locator("#include-answers").uncheck();assert.equal(await page.locator(".answer-page:visible").count(),0);const noAnswers=await page.pdf({preferCSSPageSize:true});assert.equal(pdfPageCount(noAnswers),2,"A4 problems only");
   assert.deepEqual(errors,[],"no browser runtime errors");
-  console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 150 foundation questions, reproducible 20-question worksheet and 4/2-page PDFs.");
+  console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation questions, reproducible 20-question worksheet and 4/2-page PDFs.");
   await context.close();
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 });
