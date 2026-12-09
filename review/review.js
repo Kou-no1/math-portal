@@ -10,8 +10,7 @@ function controls(){
  const root=$("grade-buttons");root.replaceChildren();for(let g=1;g<=6;g++){const b=button(g+"年生",()=>{grade=g;only=null;controls();root.querySelector('[data-review-grade="'+g+'"]').focus()});b.dataset.reviewGrade=g;b.setAttribute("aria-pressed",String(grade===g));root.append(b)}
  $("all-topics").setAttribute("aria-pressed",String(only===null));
  $("review-topics").replaceChildren(...W.topics.filter(t=>t.grade===grade).map(t=>{const a=button("",()=>{only=t.id;controls();$("review-topics").querySelector('[data-topic-id="'+t.id+'"]').focus()});a.className="review-topic";a.dataset.topicId=t.id;a.setAttribute("aria-pressed",String(only===t.id));a.append(E("span",t.preview,"topic-preview"),E("strong",t.title));return a}));
- $("all-topics").addEventListener("click",()=>{only=null;controls()});
-for(const b of document.querySelectorAll("[data-level]"))b.setAttribute("aria-pressed",String(b.dataset.level===level));
+ for(const b of document.querySelectorAll("[data-level]"))b.setAttribute("aria-pressed",String(b.dataset.level===level));
  const allowed=M.availableCounts(grade,level,only);if(!allowed.includes(count))count=allowed[0]||10;
  for(const b of document.querySelectorAll("[data-count]")){b.disabled=!allowed.includes(Number(b.dataset.count));b.setAttribute("aria-pressed",String(Number(b.dataset.count)===count))}
  $("count-note").textContent=allowed.includes(20)?"":"この分野・難易度では、重複しない10問を練習できます。";$("start").disabled=!allowed.length;
@@ -33,6 +32,7 @@ function result(){
  const missed=queue.filter(q=>r.missed.includes(q.id));$("missed-panel").hidden=!missed.length;const list=$("missed-list");list.replaceChildren();for(const q of missed){const card=E("article",undefined,"report-card");card.append(E("strong",q.prompt),E("p",q.explanation));list.append(card)}
  $("retry-missed").onclick=()=>launch(missed,true);focus("result-heading");
 }
+$("all-topics").addEventListener("click",()=>{only=null;controls()});
 for(const b of document.querySelectorAll("[data-level]"))b.addEventListener("click",()=>{level=b.dataset.level;controls()});
 for(const b of document.querySelectorAll("[data-count]"))b.addEventListener("click",()=>{count=Number(b.dataset.count);controls()});
 $("start").addEventListener("click",start);$("new-set").addEventListener("click",start);$("back-setup").addEventListener("click",()=>{show("setup");$("start").focus()});$("quit").addEventListener("click",()=>{show("setup");$("start").focus()});$("hint-toggle").addEventListener("click",()=>{$("hint-box").hidden=!$("hint-box").hidden;$("hint-toggle").textContent=$("hint-box").hidden?"ヒントを見る":"ヒントを閉じる"});$("reveal").addEventListener("click",()=>finish(true));$("next").addEventListener("click",()=>{if(!answered)return;if(++pos===queue.length)result();else{renderQuestion();focus("quiz-heading")}});controls();show("setup");

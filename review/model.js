@@ -86,14 +86,16 @@
   return shuffle(nearest,rand).slice(0,2);
  }
  function availableCounts(grade,level,only=null){
+  if(!Number.isInteger(grade)||grade<1||grade>6||!levels.includes(level))return [];
   if(only===null)return [10,20];
-  if(!W.topics.some(t=>t.grade===grade&&t.id===only)||!levels.includes(level))return [];
+  if(!W.topics.some(t=>t.grade===grade&&t.id===only))return [];
   return [10,20].filter(n=>band(only,level).length>=n);
  }
  function generate(grade,level,count,seed,only=null){
   if(!Number.isInteger(grade)||grade<1||grade>6||!levels.includes(level)||![10,20].includes(count))throw RangeError("invalid session settings");
   const selected=W.topics.filter(t=>t.grade===grade&&(only===null||t.id===only));
   if(!selected.length)throw RangeError("unknown topic for grade");
+  if(!availableCounts(grade,level,only).includes(count))throw RangeError("not enough distinct questions for this level and topic");
   const rand=rng(seed),topics=shuffle(selected,rand);
   const pools=new Map(topics.map(t=>[t.id,shuffle(band(t.id,level),rand)]));
   const all=[];
