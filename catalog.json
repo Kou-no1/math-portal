@@ -2336,5 +2336,144 @@
       "recordSharing": "none",
       "publicationApproval": "pending"
     }
-  ]
+  ],
+  "storyPractice": {
+    "url": "./story/",
+    "families": [
+      {
+        "id": "join",
+        "grade": 1,
+        "title": "あわせて いくつ",
+        "preview": "3＋4",
+        "related": "../foundation/#first-add"
+      },
+      {
+        "id": "take",
+        "grade": 1,
+        "title": "のこりは いくつ",
+        "preview": "9−3",
+        "related": "../foundation/#first-sub"
+      },
+      {
+        "id": "compare",
+        "grade": 1,
+        "title": "ちがいは いくつ",
+        "preview": "8−5",
+        "related": "../foundation/#count"
+      },
+      {
+        "id": "groups",
+        "grade": 2,
+        "title": "同じ数ずつのまとまり",
+        "preview": "4×6",
+        "related": "../foundation/#groups"
+      },
+      {
+        "id": "shopping",
+        "grade": 2,
+        "title": "買い物のおつり",
+        "preview": "100−30−20",
+        "related": "../lab/#column"
+      },
+      {
+        "id": "duration",
+        "grade": 2,
+        "title": "何分かかったかな",
+        "preview": "9:20 → 10:05",
+        "related": "../foundation/#time-gap"
+      },
+      {
+        "id": "sharing",
+        "grade": 3,
+        "title": "同じ数ずつ分ける",
+        "preview": "36÷4",
+        "related": "../#path-multiplication"
+      },
+      {
+        "id": "remainder",
+        "grade": 3,
+        "title": "あまりも入れる",
+        "preview": "25÷4 → 7箱",
+        "related": "../review/?grade=3&topic=division"
+      },
+      {
+        "id": "decimal-length",
+        "grade": 3,
+        "title": "長さをつなぐ",
+        "preview": "1.2＋2.4",
+        "related": "../foundation/#decimal"
+      },
+      {
+        "id": "rectangle",
+        "grade": 4,
+        "title": "花だんの広さ",
+        "preview": "8×6",
+        "related": "../lab/#area"
+      },
+      {
+        "id": "seat-groups",
+        "grade": 4,
+        "title": "班に分ける",
+        "preview": "156÷12",
+        "related": "../review/?grade=4&topic=longdiv"
+      },
+      {
+        "id": "fraction-left",
+        "grade": 4,
+        "title": "分数で残りを考える",
+        "preview": "1−3/8",
+        "related": "../foundation/#mixed-fraction"
+      },
+      {
+        "id": "unit-price",
+        "grade": 5,
+        "title": "1個あたりで比べる",
+        "preview": "360÷4",
+        "related": "../foundation/#unit-rate"
+      },
+      {
+        "id": "discount",
+        "grade": 5,
+        "title": "値引き後の値段",
+        "preview": "800×0.75",
+        "related": "../lab/#ratio"
+      },
+      {
+        "id": "box",
+        "grade": 5,
+        "title": "箱に入る立方体",
+        "preview": "4×5×6",
+        "related": "../lab/#volume"
+      },
+      {
+        "id": "ratio",
+        "grade": 6,
+        "title": "比に合わせて分ける",
+        "preview": "40÷5×2",
+        "related": "../foundation/#ratio-share"
+      },
+      {
+        "id": "scale",
+        "grade": 6,
+        "title": "縮尺から実際の長さ",
+        "preview": "3×1000",
+        "related": "../#path-ratio"
+      },
+      {
+        "id": "work",
+        "grade": 6,
+        "title": "反比例する時間",
+        "preview": "24÷6",
+        "related": "../lab/#relation"
+      }
+    ],
+    "levels": [
+      "basic",
+      "challenge"
+    ],
+    "variantsPerFamilyPerLevel": 10,
+    "generatedConditions": 360,
+    "status": "draft",
+    "alignmentStatus": "recommended"
+  }
 }
