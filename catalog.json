@@ -2640,7 +2640,42 @@
         }
       ],
       "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
-      "referenceCheckedAt": "2026-12-09"
+      "referenceCheckedAt": "2026-12-09",
+      "officialResources": [
+        {
+          "id": "koishikawa",
+          "name": "東京都立小石川中等教育学校",
+          "url": "https://www.metro.ed.jp/koishikawa-s/guide/test.html",
+          "coverage": "令和5〜8年度",
+          "type": "適性検査Ⅰ・Ⅱ・Ⅲ、出題方針、解答用紙、解答例",
+          "checkedAt": "2026-12-09",
+          "source": "official-school",
+          "rights": "link-only",
+          "downloaded": false
+        },
+        {
+          "id": "oshukan",
+          "name": "東京都立桜修館中等教育学校",
+          "url": "https://www.metro.ed.jp/oshukan-s/guide/test.html",
+          "coverage": "令和5〜8年度",
+          "type": "適性検査Ⅰ・Ⅱ等、出題方針、解答例",
+          "checkedAt": "2026-12-09",
+          "source": "official-school",
+          "rights": "link-only",
+          "downloaded": false
+        },
+        {
+          "id": "minamitama",
+          "name": "東京都立南多摩中等教育学校",
+          "url": "https://www.metro.ed.jp/minamitama-s/guide/test.html",
+          "coverage": "令和4〜8年度",
+          "type": "適性検査Ⅰ・Ⅱ、出題方針、解答用紙、解答例",
+          "checkedAt": "2026-12-09",
+          "source": "official-school",
+          "rights": "link-only",
+          "downloaded": false
+        }
+      ]
     },
     "normReferenced": false
   }
