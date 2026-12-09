@@ -17,11 +17,12 @@
   default:throw RangeError("unknown audit");
  }}
  function checkCompound(q){const a=M.parseAnswer(q.answer);return !!a&&Math.abs(a.n/a.d-computed(q))<1e-9&&q.steps.length>=2&&q.alternate.length>=2&&q.hints.length>=2&&!!q.check}
+ function mixedRandom(seed){let s=seed>>>0;return n=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return Math.floor(((t^(t>>>14))>>>0)/4294967296*n)}}
  function generate(mode,level,count,seed){
   const r=rng(seed);
   if(mode==="compound"){if(![6,12].includes(count))throw RangeError("count");return shuffle(C,r).slice(0,count).map(q=>({...q,compound:true}))}
   if(mode!=="mixed"||!M.levels.includes(level)||![10,15].includes(count))throw RangeError("settings");
-  return shuffle(M.examTopics,r).slice(0,count).map(t=>M.question(t.id,r(10),level));
+  const pick=mixedRandom(seed);return shuffle(M.examTopics,pick).slice(0,count).map(t=>M.question(t.id,pick(10),level));
  }
  function detail(q){return q.compound?{method:"複数の条件を整理して、既習の考え方を組み合わせよう。",alternate:q.alternate,check:q.check,result:q.answer}:S.detail(q)}
  function report(rows,answers,hints){
