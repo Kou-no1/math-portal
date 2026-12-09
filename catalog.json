@@ -2795,6 +2795,25 @@
       "solutionBook": "./admissions/answers.html?mode=science",
       "writtenAnswerNotes": 10
     },
-    "normReferenced": false
+    "normReferenced": false,
+    "challenge": {
+      "url": "./admissions/challenge.html",
+      "mixedTopics": 15,
+      "mixedConditions": 450,
+      "originalCompoundQuestions": 12,
+      "counts": {
+        "mixed": [
+          10,
+          15
+        ],
+        "compound": [
+          6,
+          12
+        ]
+      },
+      "answers": "all",
+      "normReferenced": false,
+      "reviewStatus": "teacher-review-pending"
+    }
   }
 }
