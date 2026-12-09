@@ -3098,6 +3098,33 @@
       "history": false,
       "normReferenced": false,
       "status": "draft"
+    },
+    "scienceExam": {
+      "url": "./admissions/science-exam.html",
+      "book": "./admissions/science-exam-book.html",
+      "version": "B1",
+      "forms": 6,
+      "casesPerForm": 3,
+      "reusedDistinctCases": 18,
+      "subquestions": 63,
+      "numeric": 45,
+      "written": 18,
+      "multiSourceCases": 9,
+      "minutes": [
+        20,
+        30,
+        45
+      ],
+      "automaticSubmission": true,
+      "hints": false,
+      "assessment": {
+        "numeric": "exact-numeric",
+        "written": "explicit-self-check",
+        "combinedScore": false
+      },
+      "record": "session-only, no existing science record update",
+      "normReferenced": false,
+      "reviewStatus": "teacher-review-pending"
     }
   }
 }
