@@ -2759,7 +2759,8 @@
           "domain": "物理・数量関係",
           "questionCount": 3,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
         },
         {
           "id": "solubility",
@@ -2767,7 +2768,8 @@
           "domain": "化学・実験条件",
           "questionCount": 3,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "chemistry"
         },
         {
           "id": "cooling",
@@ -2775,7 +2777,8 @@
           "domain": "熱・データ比較",
           "questionCount": 3,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
         },
         {
           "id": "plant",
@@ -2783,7 +2786,8 @@
           "domain": "生物・条件制御",
           "questionCount": 3,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "biology"
         },
         {
           "id": "electric",
@@ -2791,7 +2795,8 @@
           "domain": "電気・数量モデル",
           "questionCount": 3,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
         },
         {
           "id": "rain",
@@ -2799,7 +2804,8 @@
           "domain": "算数・環境・資料活用",
           "questionCount": 3,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "environment"
         },
         {
           "id": "pendulum",
@@ -2808,7 +2814,8 @@
           "questionCount": 3,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending",
-          "chart": "bar"
+          "chart": "bar",
+          "category": "physics"
         },
         {
           "id": "shadow",
@@ -2817,7 +2824,8 @@
           "questionCount": 3,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending",
-          "chart": "line"
+          "chart": "line",
+          "category": "earth"
         },
         {
           "id": "sediment",
@@ -2826,7 +2834,8 @@
           "questionCount": 3,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending",
-          "chart": "bar"
+          "chart": "bar",
+          "category": "earth"
         },
         {
           "id": "germination",
@@ -2835,7 +2844,8 @@
           "questionCount": 3,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending",
-          "chart": "bar"
+          "chart": "bar",
+          "category": "biology"
         },
         {
           "id": "solar-plan",
@@ -2844,7 +2854,8 @@
           "questionCount": 4,
           "materialCount": 2,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "environment"
         },
         {
           "id": "water-filter",
@@ -2853,7 +2864,8 @@
           "questionCount": 4,
           "materialCount": 2,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "chemistry"
         },
         {
           "id": "electromagnet",
@@ -2862,7 +2874,8 @@
           "questionCount": 4,
           "materialCount": 2,
           "dataStatus": "original-simulated",
-          "reviewStatus": "teacher-review-pending"
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
         },
         {
           "id": "buoyancy",
@@ -2965,7 +2978,29 @@
       ],
       "solutionBook": "./admissions/answers.html?mode=science",
       "writtenAnswerNotes": 19,
-      "multiSourceSets": 9
+      "multiSourceSets": 9,
+      "categories": [
+        {
+          "id": "physics",
+          "label": "物理・電気・力"
+        },
+        {
+          "id": "chemistry",
+          "label": "化学・物質"
+        },
+        {
+          "id": "biology",
+          "label": "生物・植物"
+        },
+        {
+          "id": "earth",
+          "label": "地学・気象"
+        },
+        {
+          "id": "environment",
+          "label": "数理・環境"
+        }
+      ]
     },
     "normReferenced": false,
     "challenge": {
