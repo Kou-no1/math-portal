@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="2n-20261209-1";
+const VERSION="2o-20261209-2";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "foundation/foundation.css",
@@ -58,5 +58,5 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener("fetch",event=>{
  const key=canonical(event.request);if(!key)return;
- event.respondWith((async()=>{const cache=await caches.open(CACHE),hit=await cache.match(key);return hit||fetch(event.request)})());
+ event.respondWith((async()=>{const hit=await caches.match(key,{cacheName:CACHE});return hit||fetch(event.request)})());
 });

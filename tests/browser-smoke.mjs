@@ -133,7 +133,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   assert.equal(await off.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);
   await off.evaluate(async()=>{const c=await caches.open("unrelated-keep-test");await c.put("/unrelated-sentinel",new Response("keep"))});
   await off.locator("#offline-prepare").click();
-  await off.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active,{timeout:30000});
+  await off.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active,undefined,{timeout:30000});
   await off.reload();await off.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const cacheNames=await off.evaluate(()=>caches.keys());assert.ok(cacheNames.some(k=>k.startsWith("math-portal-offline:")));assert.ok(cacheNames.includes("unrelated-keep-test"));
   await offlineContext.setOffline(true);
@@ -145,7 +145,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   await offlineContext.setOffline(false);
   await off.goto(base+"/");await off.locator("#offline-guide summary").click();await visible(off,"#offline-remove");
   off.once("dialog",d=>d.accept());await off.locator("#offline-remove").click();await off.waitForFunction(async()=>!(await caches.keys()).some(k=>k.startsWith("math-portal-offline:")));
-  assert.ok(await off.evaluate(async()=>!!(await (await caches.open("unrelated-keep-test")).match("/unrelated-sentinel"))));assert.deepEqual(offlineErrors,[]);await offlineContext.close();console.log("Offline opt-in, seven routes and cache isolation passed.");
+  await off.evaluate(async()=>{await fetch("/src/portal.css")});assert.equal(await off.evaluate(async()=>(await caches.keys()).some(k=>k.startsWith("math-portal-offline:"))),false);assert.ok(await off.evaluate(async()=>!!(await (await caches.open("unrelated-keep-test")).match("/unrelated-sentinel"))));assert.deepEqual(offlineErrors,[]);await offlineContext.close();console.log("Offline opt-in, seven routes and cache isolation passed.");
   assert.deepEqual(errors,[],"no browser runtime errors");
   console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation + 70 mixed + 10 focused review questions, reproducible 20-question worksheet and 4/2-page PDFs.");
   await context.close();
