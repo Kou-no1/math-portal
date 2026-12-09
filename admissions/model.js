@@ -18,6 +18,8 @@
  ];
  examTopics.push(...[{"id":"passage","title":"通過算","preview":"列車の長さ＋橋の長さ","tool":"距離・速さ・時間"},{"id":"age","title":"年齢算","preview":"年齢差は一定","tool":"線分図・表"},{"id":"equivalent","title":"相当算","preview":"残りは全体の何分のいくつ","tool":"割合・逆算"}]);
  examTopics.push(...[{"id":"similarity","title":"相似と長さ・面積","preview":"△ → △","tool":"相似・平行線"},{"id":"area-ratio","title":"三角形の面積比","preview":"△ 2：3","tool":"共通の高さ"},{"id":"auxiliary","title":"補助線で求める面積","preview":"L字形を分ける","tool":"長方形への分割"}]);
+ techniques.push({"id":"venn","title":"ベン図をつくる","preview":"A ○∩○ B","grades":[4,5,6],"tool":"ベン図","desc":"重なる部分と重ならない部分に人数を入れる"});
+ examTopics.push(...[{"id":"divisors","title":"約数の個数・公約数","preview":"2×2×3×5","tool":"素因数分解"},{"id":"remainders","title":"余りと周期","preview":"□÷4 余り2","tool":"周期・最小公倍数"},{"id":"painted-cube","title":"色を塗った立方体","preview":"立体→小立方体","tool":"面・辺・頂点"},{"id":"ordering","title":"論理的推理・順序","preview":"A→□→C","tool":"条件整理"},{"id":"venn","title":"集合と重なり","preview":"○∩○","tool":"ベン図"}]);
  const levels=["basic","standard","advanced"];
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
  function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
@@ -47,7 +49,7 @@
  const l=["basic","standard","advanced"].indexOf(level);let prompt,answer,unit,hints,steps,values;
  if(id==="similarity"){
   const p=2+i%3,q=p+2+i%2,ub=2*(2+i%4),uh=2+i%5,ab=q*ub,bc=q*uh,ad=p*ub,de=p*uh,full=ab*bc/2,small=ad*de/2;
-  const common="図の直角三角形ABCで、Dは辺AB上、Eは辺AC上にあり、DEはBCと平行です。";
+  const common="図の直角三角形ABC（角ABC＝90°）で、Dは辺AB上、Eは辺AC上にあり、DEはBCと平行です。";
   if(l===0){prompt=common+" AB＝"+ab+"cm、AD＝"+ad+"cm、BC＝"+bc+"cmのとき、DEは何cm？";answer=de;unit="cm";hints=["△ADEと△ABCは相似。対応する辺を探そう。","AD：AB＝DE：BC。"];steps=["相似比は AD：AB＝"+p+"："+q+"。","DE＝"+bc+"×"+p+"÷"+q+"＝"+de+"cm。"]}
   else if(l===1){prompt=common+" AD＝"+ad+"cm、DE＝"+de+"cm、BC＝"+bc+"cmのとき、ABは何cm？";answer=ab;unit="cm";hints=["小さい三角形と大きい三角形の対応を考える。","DE：BC＝AD：AB。"];steps=["小：大＝"+de+"："+bc+"＝"+p+"："+q+"。","AB＝"+ad+"×"+q+"÷"+p+"＝"+ab+"cm。"]}
   else{prompt=common+" AB＝"+ab+"cm、AD＝"+ad+"cm、BC＝"+bc+"cmのとき、四角形DBCEの面積は何cm²？";answer=full-small;unit="cm²";hints=["相似でDEを求める。","全体の三角形から小さい三角形を引く。"];steps=["DE＝"+bc+"×"+p+"÷"+q+"＝"+de+"cm。","△ABC＝"+ab+"×"+bc+"÷2＝"+full+"cm²。","△ADE＝"+ad+"×"+de+"÷2＝"+small+"cm²。","差："+full+"−"+small+"＝"+answer+"cm²。"]}
@@ -69,8 +71,50 @@
  }else throw RangeError("topic");
  return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null,geometry:id};
 }
+ function newQuestion(id,i,level){
+ const l=["basic","standard","advanced"].indexOf(level);
+ let prompt,answer,unit="",hints,steps,values;
+ if(id==="divisors"){
+  const a=1+i%4,b=1+Math.floor(i/4),c=1+i%2,g=2**a*3**b,fs=l===1?[[2,a],[3,b],[5,c]]:[[2,a],[3,b]],n=l===1?g*5**c:g,x=g*5,y=g*7;
+  answer=fs.reduce((z,[p,e])=>z*(e+1),1);unit="個";
+  prompt=l===2?x+"と"+y+"の正の公約数は何個ありますか？":n+"の正の約数は何個ありますか？";
+  hints=[l===2?"2数の最大公約数の約数を考えよう。":"素数の積に分解しよう。","それぞれの素数の指数を0から最大まで選ぶ。選択肢の数をかける。"];
+  steps=[(l===2?"最大公約数は"+g+"。":"") + n+"＝"+fs.map(([p,e])=>p+"の"+e+"乗").join("×")+"。","各指数の選び方をかける："+fs.map(([p,e])=>"("+e+"＋1)").join("×")+"＝"+answer+"個。"];
+  values={mode:l,n,x,y,factors:fs};
+ }else if(id==="remainders"){
+  const a=3+i%3,b=a+1,period=a*b,r=1+i%(a-1);
+  if(l===0){const n=50+7*i,k=Math.floor((n-r)/a)+1,last=r+(k-1)*a;prompt="1から"+n+"までの整数で、"+a+"で割ると余りが"+r+"になる数は何個？";answer=k;unit="個";hints=["最初は余りと同じ数。","割る数だけ増える数列を考える。"];steps=["最初は"+r+"、次は"+(r+a)+"、最後は"+last+"。","("+last+"−"+r+")÷"+a+"＋1＝"+k+"個。"];values={mode:l,a,r,n}}
+  else{const first=1+(i*7+3)%(period-1),ra=first%a,rb=first%b,n=period*(3+i%4)+i+5,k=Math.floor((n-first)/period)+1,cond=a+"で割ると余りが"+ra+"、"+b+"で割ると余りが"+rb+"になる";
+   prompt=l===1?cond+"最小の正の整数は？":"1から"+n+"までの整数のうち、"+cond+"数は何個？";
+   answer=l===1?first:k;unit=l===1?"":"個";hints=["片方の余りを満たす数を順に書き出そう。","両方の余りを満たす数は最小公倍数ごとに繰り返される。"];
+   steps=["最初に2条件を満たす正の整数は"+first+"。",a+"と"+b+"は連続する整数なので最小公倍数は"+period+"。",l===1?"最初の"+first+"が答え。":"最後は"+(first+(k-1)*period)+"。最初を含めて"+k+"個。"];values={mode:l,a,b,ra,rb,period,first,n}}
+ }else if(id==="painted-cube"){
+  const n=3+i+l,edge=12*(n-2),face=6*(n-2)**2,inside=(n-2)**3,total=n**3;
+  prompt="1辺"+n+"cmの立方体の外側6面すべてに色を塗り、1辺1cmの小立方体に切り分けました。"+["ちょうど2面","ちょうど1面","少なくとも1面"][l]+"に色が付いた小立方体は何個？";unit="個";answer=[edge,face,total-inside][l];
+  hints=l===0?["辺の途中に着目。","頂点は3面に色が付くので除く。"]:l===1?["面の内側に着目。","辺と頂点を除くと1面は("+n+"−2)×("+n+"−2)個。"]:["色が付かない内部に着目。","全体から内部の立方体を引く。"];
+  steps=l===0?["辺1本は"+n+"−2＝"+(n-2)+"個。","12本の辺で12×"+(n-2)+"＝"+edge+"個。"]:l===1?["各面の内側は"+(n-2)+"×"+(n-2)+"＝"+(n-2)**2+"個。","6面で6×"+(n-2)**2+"＝"+face+"個。"]:["全体は"+n+"の3乗＝"+total+"個、内部は"+(n-2)+"の3乗＝"+inside+"個。",total+"−"+inside+"＝"+answer+"個。"];
+  values={mode:l,n,edge,face,inside,total};
+ }else if(id==="ordering"){
+  const names="ABCDEF".slice(0,4+l).split(""),all=[];function perm(left,p){if(!left.length)all.push(p);else for(const x of left)perm(left.filter(y=>y!==x),[...p,x])}perm(names,[]);
+  const p=all[(i*17+l*7)%all.length],conds=l===0?[["before",p[0],p[2]],["before",p[2],p[3]],["adjacent",p[0],p[1]]]:l===1?[["adjacent",p[0],p[1]],["adjacent",p[2],p[3]],["before",p[3],p[4]],["before",p[0],p[2]]]:[["before",p[0],p[3]],["adjacent",p[4],p[5]],["adjacent",p[0],p[1]],["adjacent",p[1],p[2]],["before",p[3],p[4]]];
+  const cut=i%conds.length,conditions=[...conds.slice(cut),...conds.slice(0,cut)].reverse(),target=p[1+i%(names.length-2)];answer=p.indexOf(target)+1;unit="番目";
+  prompt=names.join("、")+"の"+names.length+"人が1列に並びます。"+conditions.map(([k,a,b])=>a+"は"+b+"の"+(k==="adjacent"?"すぐ前":"前")+"。").join(" ")+target+"は先頭から何番目？";
+  const blocks=l===0?[p.slice(0,2),p.slice(2,3),p.slice(3)]:l===1?[p.slice(0,2),p.slice(2,4),p.slice(4)]:[p.slice(0,3),p.slice(3,4),p.slice(4)];
+  hints=["すぐ前の関係にある人を1つのまとまりにする。","まとまり同士の前後関係を調べよう。"];
+  steps=["連続するまとまり："+blocks.filter(x=>x.length>1).map(x=>x.join("→")).join("、")+"。","前後関係から "+blocks.map(x=>"["+x.join("→")+"]").join("→")+"。","全員の順番は"+p.join("→")+"。"+target+"は"+answer+"番目。"];values={names,conditions,order:p,target};
+ }else if(id==="venn"){
+  const onlyA=5+i+2*l,onlyB=3+(i*3)%9+l,both=2+(i*2)%8+l,neither=2+i%4+l,A=onlyA+both,B=onlyB+both,N=onlyA+onlyB+both+neither,one=onlyA+onlyB;
+  const begin=N+"人に好きなスポーツを聞きました。サッカーが好きな人は"+A+"人、水泳が好きな人は"+B+"人です。";unit="人";
+  if(l===0){prompt=begin+" 両方が好きな人は"+both+"人です。少なくともどちらか一方が好きな人は何人？";answer=N-neither;hints=["AとBを足すと両方の人を2回数える。","重なりを1回引こう。"];steps=[A+"＋"+B+"＝"+(A+B)+"人。","重複分を引く："+(A+B)+"−"+both+"＝"+answer+"人。"]}
+  else if(l===1){prompt=begin+" どちらも好きではない人は"+neither+"人。両方が好きな人は何人？";answer=both;hints=["全体からどちらでもない人を引く。","2つの円の人数の和との差が重なり。"];steps=["少なくとも一方："+N+"−"+neither+"＝"+(N-neither)+"人。","重なり："+A+"＋"+B+"−"+(N-neither)+"＝"+both+"人。"]}
+  else{prompt=begin+" どちらか一方だけが好きな人は"+one+"人です。どちらも好きではない人は何人？";answer=neither;hints=["円の人数の合計は、一方だけの人を1回、両方を2回数える。","両方を求めて、全体から一方だけと両方を引く。"];steps=["両方："+ "("+A+"＋"+B+"−"+one+")÷2＝"+both+"人。","どちらでもない："+N+"−"+one+"−"+both+"＝"+neither+"人。"]}
+  values={mode:l,N,A,B,onlyA,onlyB,both,neither,one};
+ }else throw RangeError("topic");
+ return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
+}
  function question(id,i,level="basic"){
   if(!examTopics.some(t=>t.id===id)||!integer(i,0,9)||!levels.includes(level))throw RangeError("question");
+  if(["divisors","remainders","painted-cube","ordering","venn"].includes(id))return newQuestion(id,i,level);
   if(["similarity","area-ratio","auxiliary"].includes(id))return geometryQuestion(id,i,level);
   if(["passage","age","equivalent"].includes(id))return additionalQuestion(id,i,level);
   const l=levels.indexOf(level);let prompt,answer,unit,hints,steps,values,diagram=null;

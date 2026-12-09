@@ -44,6 +44,17 @@ function diagram(root,q,reveal){
   for(const [i,x] of b.entries()){line(a[0],ys[1]+11,x,ys[2]-11,green,1.2);node(x,ys[2],"B"+(i+1))}
   for(const [i,x] of c.entries()){line(b[0],ys[2]+11,x,ys[3]-11,accent,1.2);node(x,ys[3],"C"+(i+1))}
   text(210,240,"代表の枝を展開："+v.a+"×"+v.b+"×"+v.c+"＝"+q.answer+"通り",12);label="代表の枝を展開した樹形図。各段の数 "+v.a+"、"+v.b+"、"+v.c+"。";
+
+ }else if(t==="venn"){
+  rect(12,12,396,218,"#fff");s.append(svg("circle",{cx:155,cy:111,r:83,fill:"#bcd8f3","fill-opacity":.65,stroke:ink,"stroke-width":2}),svg("circle",{cx:265,cy:111,r:83,fill:"#f5d69d","fill-opacity":.65,stroke:accent,"stroke-width":2}));
+  text(122,45,"サッカー",13);text(300,45,"水泳",13);for(const [x,name,n] of [[120,"だけ",v.onlyA],[210,"両方",v.both],[300,"だけ",v.onlyB]]){text(x,98,name,12);text(x,128,n+"人",19)}
+  text(25,216,"どちらでもない "+v.neither+"人",13,"start");text(397,216,"全体 "+v.N+"人",13,"end");label="ベン図。サッカーだけ"+v.onlyA+"人、両方"+v.both+"人、水泳だけ"+v.onlyB+"人、どちらでもない"+v.neither+"人。";
+ }else if(t==="painted-cube"){
+  const n=v.n,scale=Math.min(7/n,1),p=(x,y,z)=>[25+(16*x+10*y)*scale,91+(-7*y+12*z)*scale];poly([p(0,0,0),p(n,0,0),p(n,n,0),p(0,n,0)],"#e0f4e9");poly([p(0,0,0),p(n,0,0),p(n,0,n),p(0,0,n)],"#dbe9fa");poly([p(n,0,0),p(n,n,0),p(n,n,n),p(n,0,n)],"#f5d69d");
+  const seg=(a,b)=>line(...a,...b,ink,.7);for(let j=1;j<n;j++){seg(p(j,0,0),p(j,n,0));seg(p(0,j,0),p(n,j,0));seg(p(j,0,0),p(j,0,n));seg(p(0,0,j),p(n,0,j));seg(p(n,j,0),p(n,j,n));seg(p(n,0,j),p(n,n,j))}
+  text(300,41,"1辺 "+n+"cm",13);text(300,82,"3面：8個",12);text(300,103,"2面："+v.edge+"個",12);text(300,124,"1面："+v.face+"個",12);text(300,145,"0面："+v.inside+"個",12);text(210,230,"頂点・辺・面の内側・内部に分ける",13);label="立方体。色の付く面数3面8個、2面"+v.edge+"個、1面"+v.face+"個、0面"+v.inside+"個。";
+ }else if(t==="ordering"){
+  const n=v.order.length,gap=360/n;text(210,29,"条件を全部満たす並び",15);for(const [i,name] of v.order.entries()){const x=30+i*gap;rect(x,82,gap-6,60,name===v.target?"#f5d69d":"#dbe9fa");text(x+(gap-6)/2,106,(i+1)+"番",12);text(x+(gap-6)/2,130,name,19)}text(210,186,v.target+"は先頭から"+(v.order.indexOf(v.target)+1)+"番目",15);label="先頭から"+v.order.join("、")+"。";
  }else return false;
  s.setAttribute("aria-label",label);root.append(s);root.append(E("p",reveal?"解法の図。辺や面積の寸法は模式図として示す場合があります。":"問題の図。分かっていない量は表示しません。","micro"));return true;
 }

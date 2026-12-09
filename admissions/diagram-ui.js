@@ -38,7 +38,16 @@ function mount(root,q,options){
   summary.textContent="展開中：A"+selectedA+" → B"+selectedB+"（他の枝も同じ選択数）。全体の枝の組合せ："+z.paths[2]+"通り。";
   figure.setAttribute("aria-label","樹形図、上着"+a+"枝、各上着にズボン"+b+"枝、各ズボンに帽子"+c+"枝、代表の枝を展開。全体"+z.paths[2]+"通り");
  }
- function render(){for(const f of fields){const input=inputs.get(f.id);input.value=state[f.id];input.disabled=!options.canEdit()}for(const {f,minus,plus} of fieldButtons){minus.disabled=!options.canEdit()||state[f.id]===0;plus.disabled=!options.canEdit()||state[f.id]===f.max}clear.disabled=verify.disabled=!options.canEdit();figure.replaceChildren();const z=M.scene(q,state);if(k==="crane")area(z);else if(k==="travel")travel(z);else tree(z)}
+
+ function venn(z){
+  rect(12,12,376,218,"#fff");
+  figure.append(S("circle",{cx:146,cy:110,r:82,fill:"#bcd8f3","fill-opacity":.65,stroke:"#234b7a","stroke-width":2}),S("circle",{cx:254,cy:110,r:82,fill:"#f5d69d","fill-opacity":.65,stroke:"#a84620","stroke-width":2}));
+  text(116,44,"サッカー",12);text(286,44,"水泳",12);text(112,99,"だけ",11);text(200,99,"両方",11);text(288,99,"だけ",11);
+  text(112,130,z.onlyA+"人",20);text(200,130,z.both+"人",20);text(288,130,z.onlyB+"人",20);text(20,217,"どちらでもない "+z.neither+"人",13,"start");text(382,217,"全体 "+z.total+"人",13,"end");
+  summary.textContent="サッカー合計 "+z.A+"人／水泳合計 "+z.B+"人。4領域の合計 "+z.total+"人（問題："+q.values.N+"人）。円の広さは人数に比例しません。";
+  figure.setAttribute("aria-label","ベン図、サッカーだけ"+z.onlyA+"人、両方"+z.both+"人、水泳だけ"+z.onlyB+"人、どちらでもない"+z.neither+"人");
+ }
+ function render(){for(const f of fields){const input=inputs.get(f.id);input.value=state[f.id];input.disabled=!options.canEdit()}for(const {f,minus,plus} of fieldButtons){minus.disabled=!options.canEdit()||state[f.id]===0;plus.disabled=!options.canEdit()||state[f.id]===f.max}clear.disabled=verify.disabled=!options.canEdit();figure.replaceChildren();const z=M.scene(q,state);if(k==="crane")area(z);else if(k==="travel")travel(z);else if(k==="venn")venn(z);else tree(z)}
  if(k==="travel")figure.addEventListener("click",e=>{const r=figure.getBoundingClientRect();if(!r.width)return;const x=(e.clientX-r.left)/r.width*400,t=Math.round((x-44)/326*24);set("meeting",Math.max(0,Math.min(24,t)))});
  render();return {freeze:render};
 }

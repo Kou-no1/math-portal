@@ -2553,9 +2553,21 @@
           ],
           "tool": "樹形図",
           "desc": "選択肢を枝にして、重複や抜けを防ぐ"
+        },
+        {
+          "id": "venn",
+          "title": "ベン図をつくる",
+          "preview": "A ○∩○ B",
+          "grades": [
+            4,
+            5,
+            6
+          ],
+          "tool": "ベン図",
+          "desc": "重なる部分と重ならない部分に人数を入れる"
         }
       ],
-      "conditions": 180
+      "conditions": 210
     },
     "exam": {
       "url": "./admissions/#exam",
@@ -2649,9 +2661,39 @@
           "title": "補助線で求める面積",
           "preview": "L字形を分ける",
           "tool": "長方形への分割"
+        },
+        {
+          "id": "divisors",
+          "title": "約数の個数・公約数",
+          "preview": "2×2×3×5",
+          "tool": "素因数分解"
+        },
+        {
+          "id": "remainders",
+          "title": "余りと周期",
+          "preview": "□÷4 余り2",
+          "tool": "周期・最小公倍数"
+        },
+        {
+          "id": "painted-cube",
+          "title": "色を塗った立方体",
+          "preview": "立体→小立方体",
+          "tool": "面・辺・頂点"
+        },
+        {
+          "id": "ordering",
+          "title": "論理的推理・順序",
+          "preview": "A→□→C",
+          "tool": "条件整理"
+        },
+        {
+          "id": "venn",
+          "title": "集合と重なり",
+          "preview": "○∩○",
+          "tool": "ベン図"
         }
       ],
-      "conditions": 450,
+      "conditions": 600,
       "levels": [
         "basic",
         "standard",
@@ -2659,11 +2701,11 @@
       ],
       "solutionBook": "./admissions/answers.html",
       "explanationCoverage": {
-        "answer": 450,
-        "steps": 450,
-        "alternativeOrViewpoint": 450,
-        "verification": 450,
-        "diagramTopics": 9,
+        "answer": 600,
+        "steps": 600,
+        "alternativeOrViewpoint": 600,
+        "verification": 600,
+        "diagramTopics": 12,
         "reviewStatus": "teacher-review-pending"
       }
     },
@@ -2826,8 +2868,8 @@
     "normReferenced": false,
     "challenge": {
       "url": "./admissions/challenge.html",
-      "mixedTopics": 15,
-      "mixedConditions": 450,
+      "mixedTopics": 20,
+      "mixedConditions": 600,
       "originalCompoundQuestions": 12,
       "counts": {
         "mixed": [
