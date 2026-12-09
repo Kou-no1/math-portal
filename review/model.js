@@ -71,18 +71,36 @@
   const suffix={area:" の面積は何cm²？",volume:" の体積は何cm³？",rectangleperimeter:"の長さは何cm？",percent:"はいくつ？",proportion:" のとき、yは？",inverse:" のとき、yは？",fractionadd:"（約分して答える）",fractionmul:"（約分して答える）",fractiondiv:"（約分して答える）"};
   return p+(suffix[id]||"");
  }
- function generate(grade,level,count,seed){
+ function answerMetric(value){
+  const s=String(value).trim(),fraction=s.match(/^(\d+)\/(\d+)$/),time=s.match(/^(\d+)時(\d+)分$/),division=s.match(/^(\d+) あまり (\d+)$/);
+  if(fraction)return Number(fraction[1])/Number(fraction[2]);
+  if(time)return Number(time[1])*60+Number(time[2]);
+  if(division)return Number(division[1])*10+Number(division[2]);
+  const n=parseFloat(s);return Number.isFinite(n)?n:null;
+ }
+ function distractors(id,row,rand){
+  const correct=answerMetric(row.answer);
+  const variants=[...new Set(band(id,"basic").map(q=>q.answer))].filter(x=>x!==row.answer&&answerMetric(x)!==correct);
+  if(variants.length<2)throw Error("not enough choices");
+  const nearest=shuffle(variants,rand).sort((a,b)=>Math.abs(answerMetric(a)-correct)-Math.abs(answerMetric(b)-correct)).slice(0,Math.min(6,variants.length));
+  return shuffle(nearest,rand).slice(0,2);
+ }
+ function availableCounts(grade,level,only=null){
+  if(only===null)return [10,20];
+  if(!W.topics.some(t=>t.grade===grade&&t.id===only)||!levels.includes(level))return [];
+  return [10,20].filter(n=>band(only,level).length>=n);
+ }
+ function generate(grade,level,count,seed,only=null){
   if(!Number.isInteger(grade)||grade<1||grade>6||!levels.includes(level)||![10,20].includes(count))throw RangeError("invalid session settings");
-  const rand=rng(seed),topics=shuffle(W.topics.filter(t=>t.grade===grade),rand);
+  const selected=W.topics.filter(t=>t.grade===grade&&(only===null||t.id===only));
+  if(!selected.length)throw RangeError("unknown topic for grade");
+  const rand=rng(seed),topics=shuffle(selected,rand);
   const pools=new Map(topics.map(t=>[t.id,shuffle(band(t.id,level),rand)]));
   const all=[];
   for(let i=0;i<count;i++){
    const t=topics[i%topics.length],id=t.id,row=pools.get(id).pop();
-   if(!row)throw Error("pool exhausted");
-   const variants=[...new Set(band(id,"basic").map(q=>q.answer))].filter(x=>x!==row.answer);
-   if(variants.length<2)throw Error("not enough choices");
-   // Select distractors from the same question family; answers retain their original units.
-   const wrong=shuffle(variants,rand).slice(0,2);
+   if(!row)throw RangeError("not enough distinct questions for this level and topic");
+   const wrong=distractors(id,row,rand);
    all.push({id:id+":"+row.sourceIndex,topic:id,title:t.title,prompt:promptFor(id,row.prompt),sourcePrompt:row.prompt,answer:row.answer,options:shuffle([row.answer,...wrong],rand),hint:topicInfo[id][0],related:topicInfo[id][1],explanation:row.explanation,rank:row.rank});
   }
   return all;
@@ -92,5 +110,5 @@
   for(const q of queue){const ok=firstAnswers[q.id]===true;if(ok)first++;else missed.push(q.id);if(!topics.has(q.topic))topics.set(q.topic,{topic:q.topic,title:q.title,total:0,first:0,related:q.related});const t=topics.get(q.topic);t.total++;if(ok)t.first++}
   return {total:queue.length,first,missed,topics:[...topics.values()]};
  }
- return {levels,band,complexity,generate,report,topicInfo};
+ return {levels,band,complexity,generate,report,topicInfo,availableCounts,answerMetric};
 });

@@ -9,6 +9,7 @@ function invalidate(){rendered=null;$("worksheet-preview").hidden=true;$("worksh
 function choices(){
  $("print-grades").replaceChildren(...Array.from({length:6},(_,i)=>button((i+1)+"年生",grade===i+1,()=>{if(grade!==i+1){grade=i+1;topic=M.topics.find(t=>t.grade===grade).id;invalidate();choices();$("print-grades").children[i].focus()}})));
  $("print-topics").replaceChildren(...M.topics.filter(t=>t.grade===grade).map(t=>{const b=button("",topic===t.id,()=>{if(topic!==t.id){topic=t.id;invalidate();choices();$("print-topics").querySelector('[aria-pressed="true"]').focus()}},"print-topic");b.dataset.printTopic=t.id;b.append(node("span",t.preview,"topic-preview"),node("strong",t.title),node("span",t.description,"micro"));return b}));
+ const practice=document.getElementById("practice-topic");if(practice)practice.href="../review/?grade="+grade+"&topic="+encodeURIComponent(topic);
  for(const b of document.querySelectorAll("[data-count]"))b.setAttribute("aria-pressed",String(Number(b.dataset.count)===count));
 }
 function randomSeed(){const v=new Uint32Array(1);if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(v);else v[0]=(Date.now()>>>0);return v[0]||1}

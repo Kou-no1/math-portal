@@ -111,7 +111,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
    await visible(page,"#result");assert.equal(await page.locator("#topic-report .report-card").count(),4);
    if(g===1&&await page.locator("#retry-missed").isVisible()){await page.locator("#retry-missed").click();await visible(page,"#quiz");assert.ok((await page.locator("#quiz-mode").textContent()).includes("まちがい直し"))}
   }
-  await page.goto(base+"/print/?grade=6&topic=inverse");await visible(page,"#print-topics button");assert.equal(await page.locator('[data-print-topic="inverse"]').getAttribute("aria-pressed"),"true");
+  await page.goto(base+"/review/?grade=1&topic=missing10");await visible(page,"#start");assert.equal(await page.locator('[data-topic-id="missing10"]').getAttribute("aria-pressed"),"true");await page.locator('[data-level="intro"]').click();assert.equal(await page.locator('[data-count="20"]').isDisabled(),true);await page.locator("#start").click();for(let i=0;i<10;i++){assert.ok((await page.locator("#quiz-heading").textContent()).includes("まとまり"));const opts=page.locator("#options button");for(let j=0;j<3;j++){await opts.nth(j).click();if(await page.locator("#next").isVisible())break}await page.locator("#next").click()}await visible(page,"#result");assert.equal(await page.locator("#topic-report .report-card").count(),1);await page.goto(base+"/print/?grade=6&topic=inverse");await visible(page,"#print-topics button");assert.equal(await page.locator('[data-print-topic="inverse"]').getAttribute("aria-pressed"),"true");assert.equal(await page.locator("#practice-topic").getAttribute("href"),"../review/?grade=6&topic=inverse");
   await page.goto(base+"/print/?grade=6");await visible(page,"#print-topics button");
   assert.equal(await page.locator('#print-grades [aria-pressed="true"]').textContent(),"6年生");
   assert.equal(await page.locator("#print-topics button").count(),4);
@@ -126,7 +126,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:false});assert.equal(pdfPageCount(pdf),4,"A4 problem and solution pages");
   await page.locator("#include-answers").uncheck();assert.equal(await page.locator(".answer-page:visible").count(),0);const noAnswers=await page.pdf({preferCSSPageSize:true});assert.equal(pdfPageCount(noAnswers),2,"A4 problems only");
   assert.deepEqual(errors,[],"no browser runtime errors");
-  console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation + 70 mixed review questions, reproducible 20-question worksheet and 4/2-page PDFs.");
+  console.log("Browser QA: six viewports, grade and review state, search, 120 lab + 270 foundation + 70 mixed + 10 focused review questions, reproducible 20-question worksheet and 4/2-page PDFs.");
   await context.close();
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 });

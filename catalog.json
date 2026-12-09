@@ -2264,5 +2264,77 @@
       "source": "original",
       "status": "draft"
     }
+  ],
+  "specialistApps": [
+    {
+      "id": "keisan-no-hoshi",
+      "name": "けいさんのほし",
+      "purpose": "九九や四則計算をゲーム感覚で繰り返し練習する",
+      "preview": "7 × 8",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "repo": "manabitane/keisan-no-hoshi",
+      "sourcePath": "README.md",
+      "url": "https://manabitane.jp/math-planet/",
+      "urlStatus": "repository-documented",
+      "liveStatus": "unverified",
+      "childVisible": false,
+      "note": "公開先はREADME記載。各モードの学年対応・本番アクセスは未確認。",
+      "checkedAt": "2026-12-09",
+      "alignmentStatus": "recommended",
+      "recordSharing": "none",
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "katachi-no-hoshi",
+      "name": "カタチのほし",
+      "purpose": "図形の回転・対称・展開図・空間認識を操作して学ぶ",
+      "preview": "△ → ◇",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "repo": "Kou-no1/katachi-no-hoshi",
+      "sourcePath": "README.md",
+      "url": "https://manabitane.jp/katachi-no-hoshi/",
+      "urlStatus": "repository-documented",
+      "liveStatus": "unverified",
+      "childVisible": false,
+      "note": "公開先はREADME記載。小学生向けの学習入口はあるが、全学年の本番対応は未確認。",
+      "checkedAt": "2026-12-09",
+      "alignmentStatus": "recommended",
+      "recordSharing": "none",
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "kazu-no-tane",
+      "name": "かずのたね",
+      "purpose": "就学前の親子向け。具体物を数えて数量の基礎を育てる",
+      "preview": "● ● ●",
+      "grades": [
+        1
+      ],
+      "repo": "Kou-no1/kazu-no-tane",
+      "sourcePath": "README.md",
+      "url": null,
+      "urlStatus": "candidate-only",
+      "liveStatus": "unverified",
+      "childVisible": false,
+      "note": "READMEでは候補URLを未公開・未確認と記載。児童向け外部リンクは設定しない。",
+      "checkedAt": "2026-12-09",
+      "alignmentStatus": "recommended",
+      "recordSharing": "none",
+      "publicationApproval": "pending"
+    }
   ]
 }
