@@ -27,6 +27,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   await page.goto(base+"/");await visible(page,".grade-choice");
   await page.locator('.grade-choice[href="#grade-2"]').click();await visible(page,'[data-grade-guide="2"]');
   assert.equal(await page.locator('[data-grade-guide="2"] [data-guide-primary]').getAttribute("data-open-lesson"),"g2-053keta");
+  assert.equal(await page.locator('[data-foundation-start="2"]').getAttribute("href"),"./foundation/#capacity");
   const keys=await page.evaluate(()=>JSON.parse(localStorage.getItem("math-portal:v1:selected-grade")));
   assert.deepEqual(keys,{schemaVersion:1,grade:2});
   await page.goto(base+"/#path-numbers");await visible(page,'[data-path-panel="numbers"]');

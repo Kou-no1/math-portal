@@ -58,7 +58,7 @@ function render(){
  $("next-unit").hidden=!next;if(next){$("next-unit").href="#"+next.id;$("next-unit").textContent="次："+next.title}
  $("review-summary").hidden=plan.indices.length===0;root.replaceChildren();
  for(const idx of plan.indices){const q=M.makeQuestion(unit.id,idx),item=el("article",undefined,"review-item");item.append(el("strong",(idx+1)+"問目："+q.prompt),el("p",q.explanation,"micro"));root.append(item)}
- const related=M.units.find(u=>u.id===plan.relatedUnit);$("related-unit").hidden=!related;if(related){$("related-unit").href="#"+related.id;$("related-unit").textContent="基礎を見なおす："+related.title}
+ const related=M.units.find(u=>u.id===plan.relatedUnit);$("related-unit").hidden=!related;if(related){$("related-unit").href="#"+related.id;$("related-unit").textContent="関連する学習："+related.title}
  $("related-path").href="../#path-"+plan.path;
  return
  }

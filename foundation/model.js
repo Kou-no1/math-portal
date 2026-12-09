@@ -58,7 +58,7 @@
  if(id==="mixed-fraction"){
   const d=3+i%6,a=d+1+i%(d-1),b=1+(i*2)%(d-1),sub=i%2===1,n=sub?a-b:a+b;
   const fmt=v=>v%d===0?String(v/d):v+"/"+d;
-  return out(a+"/"+d+(sub?" − ":" ＋ ")+b+"/"+d+" は？（同じ分母で答える）",fmt(n),options(n).map(v=>fmt(Number(v))),{kind:"mixed-fraction",a,b,d,sub},"分母はそのまま。分子が表す単位分数の個数を計算しよう。","1/"+d+"が "+a+(sub?"−":"＋")+b+"＝"+n+"こ。答えは"+fmt(n)+"。")
+  return out(a+"/"+d+(sub?" − ":" ＋ ")+b+"/"+d+" は？（分母を変えずに計算し、整数になるときは整数で答える）",fmt(n),options(n).map(v=>fmt(Number(v))),{kind:"mixed-fraction",a,b,d,sub},"分母はそのまま。分子が表す単位分数の個数を計算しよう。","1/"+d+"が "+a+(sub?"−":"＋")+b+"＝"+n+"こ。答えは"+fmt(n)+"。")
  }
  if(id==="rounding"){
   const step=[10,100,1000][i%3],lower=(3+i)*step,delta=[.3,.5,.7,.4,.6,.2,.9,.1,.5,.8][i],value=lower+Math.round(delta*step),answer=Math.floor((value+step/2)/step)*step;
