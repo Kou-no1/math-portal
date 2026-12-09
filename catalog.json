@@ -2753,6 +2753,33 @@
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending",
           "chart": "bar"
+        },
+        {
+          "id": "solar-plan",
+          "title": "太陽光発電と教室の電気利用",
+          "domain": "電気・環境・複数資料",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "water-filter",
+          "title": "水をこす装置の性能を比べる",
+          "domain": "化学・数量比較・複数資料",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "electromagnet",
+          "title": "電磁石の強さと条件を調べる",
+          "domain": "物理・条件制御・複数資料",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
         }
       ],
       "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
@@ -2793,7 +2820,8 @@
         }
       ],
       "solutionBook": "./admissions/answers.html?mode=science",
-      "writtenAnswerNotes": 10
+      "writtenAnswerNotes": 13,
+      "multiSourceSets": 3
     },
     "normReferenced": false,
     "challenge": {
