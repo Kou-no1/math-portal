@@ -1,0 +1,71 @@
+(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.MathAdmissions=m;})(globalThis,function modelFactory(){
+ const techniques=[
+ {id:"sumdiff",title:"合計と差（和差算）",preview:"A ━━━━━━ / B ━━━━",grades:[3,4,5,6],tool:"線分図",desc:"同じ部分と差の部分を自分で描く"},
+ {id:"ratio",title:"比で分ける",preview:"A 2：B 3",grades:[5,6],tool:"線分図",desc:"比に対応する等しい長さを作る"},
+ {id:"times",title:"何倍と合計（倍数算）",preview:"A 3倍：B 1倍",grades:[3,4,5,6],tool:"線分図",desc:"1つ分の長さをそろえて倍を表す"}
+ ];
+ const examTopics=[
+ {id:"sumdiff",title:"和差算",preview:"合計と差",tool:"線分図"},
+ {id:"ratio",title:"比・比例配分",preview:"2：3",tool:"線分図"},
+ {id:"times",title:"倍数算",preview:"3倍と合計",tool:"線分図"},
+ {id:"crane",title:"つるかめ算",preview:"2本・4本の足",tool:"面積図・差"},
+ {id:"travel",title:"旅人算",preview:"→　←",tool:"速さと時間"},
+ {id:"work",title:"仕事算",preview:"1日分の仕事",tool:"最小公倍数"},
+ {id:"sequence",title:"規則性",preview:"3, 7, 11, …",tool:"表・数列"},
+ {id:"cases",title:"場合の数",preview:"3×4×2",tool:"樹形図・積"},
+ {id:"salt",title:"食塩水の濃度",preview:"200g × 8%",tool:"割合・保存量"}
+ ];
+ const levels=["basic","standard","advanced"];
+ const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+ function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
+ const fmt=x=>String(Math.round(x*1000)/1000);
+ function question(id,i,level="basic"){
+  if(!examTopics.some(t=>t.id===id)||!integer(i,0,9)||!levels.includes(level))throw RangeError("question");
+  const l=levels.indexOf(level);let prompt,answer,unit,hints,steps,values,diagram=null;
+  if(id==="sumdiff"){
+   const b=12+(i+1)*3+l*10,d=4+i+l*3,a=b+d,total=a+b;
+   prompt="AさんとBさんは合わせて"+total+"枚のカードを持っています。AさんはBさんより"+d+"枚多く持っています。Bさんは何枚？";answer=b;unit="枚";hints=["AとBの同じ長さの部分を考えよう。","合計から差の"+d+"枚を取り除くと、Bさん2人分になる。"];steps=["合計から差を引く："+total+"−"+d+"＝"+2*b,"同じ部分が2つなので："+2*b+"÷2＝"+b+"枚"];values={a,b,d,total};diagram={kind:id,left:"A",right:"B",known:[{role:"total",label:"合計 "+total+"枚"},{role:"difference",label:"差 "+d+"枚"}],need:"Bの枚数",a:2,b:1};
+  }else if(id==="ratio"||id==="times"){
+   const p=id==="times"?2+i%3+l:2+i%3,q=id==="times"?1:3+(i+l)%4,k=5+i+l*5,g=gcd(p,q),a=p*k,b=q*k,total=a+b;
+   prompt=id==="times"?"Aの長さはBの長さの"+p+"倍で、合計"+total+"cmです。Bは何cm？":"AとBの長さの比は"+p+"："+q+"で、合計"+total+"cmです。Aは何cm？";
+   answer=id==="times"?b:a;unit="cm";hints=["同じ長さの1つ分を作ろう。","全体を"+(p+q)+"等分したと考えよう。"];steps=["比の数の合計："+p+"＋"+q+"＝"+(p+q), "1つ分："+total+"÷"+(p+q)+"＝"+k+"cm",id==="times"?"Bは1つ分なので "+k+"cm":"Aは"+p+"つ分："+k+"×"+p+"＝"+a+"cm"];values={p,q,k,a,b,total};diagram={kind:id,left:"A",right:"B",known:[{role:"total",label:"合計 "+total+"cm"},{role:"ratio",label:id==="times"?"AはBの"+p+"倍":"A：B＝"+p+"："+q}],need:id==="times"?"Bの長さ":"Aの長さ",a:p/g,b:q/g};
+  }else if(id==="crane"){
+   const birds=5+i+l*3,turtles=3+(i*2)%8+l,n=birds+turtles,legs=birds*2+turtles*4;
+   prompt="つるとかめが合わせて"+n+"匹います。足の合計は"+legs+"本です。かめは何匹？";answer=turtles;unit="匹";hints=["全部つるだと仮定しよう。","かめ1匹に取り替えると足が2本増える。"];steps=["全部つるなら "+n+"×2＝"+2*n+"本","足の差 "+legs+"−"+2*n+"＝"+2*turtles+"本","1匹あたり2本の差："+2*turtles+"÷2＝"+turtles+"匹"];values={n,legs,birds,turtles};
+  }else if(id==="travel"){
+   const a=60+10*(i%4)+l*15,b=40+5*(i%5)+l*10,t=5+i+l*3,d=(a+b)*t;
+   prompt=d+"mはなれた2人が、同時に向かい合って歩きます。Aは分速"+a+"m、Bは分速"+b+"mです。何分後に出会う？";answer=t;unit="分";hints=["1分で2人の間は何m縮む？","向かい合うので速さを足す。"];steps=["1分に縮む距離："+a+"＋"+b+"＝"+(a+b)+"m","出会う時間："+d+"÷"+(a+b)+"＝"+t+"分"];values={a,b,t,d};
+  }else if(id==="work"){
+   const a=6+2*(i%5)+l*2,b=a*2,common=a*b/gcd(a,b),per=common/a+common/b,t=common/per;
+   // Ask exact fraction if the answer is not integral.
+   const g=gcd(common,per);answer=common%per===0?common/per:(common/g)+"/"+(per/g);unit="日";
+   prompt="同じ仕事をAは"+a+"日、Bは"+b+"日で終えます。2人が同じ速さのまま協力すると何日？（分数でも可）";hints=["仕事全体を2つの日数の最小公倍数と考えよう。","1日に進む仕事の量を足そう。"];steps=["仕事全体を"+common+"とすると、Aは1日に"+common/a+"、Bは"+common/b,"2人で1日に "+common/a+"＋"+common/b+"＝"+per,"必要な日数："+common+"÷"+per+"＝"+answer+"日"];values={a,b,common,per};
+  }else if(id==="sequence"){
+   const a=2+i,d=3+i%5+l*2,n=12+i+l*6;
+   prompt="数が "+[a,a+d,a+2*d,a+3*d].join("、")+"、… と同じ差で増えます。第"+n+"番目の数はいくつ？";answer=a+(n-1)*d;unit="";hints=["となり合う数の差を求めよう。","最初から第"+n+"番目まで、増える回数は"+(n-1)+"回。"];steps=["差："+(a+d)+"−"+a+"＝"+d,"第"+n+"番目："+a+"＋"+d+"×"+(n-1)+"＝"+answer];values={a,d,n};
+  }else if(id==="cases"){
+   const a=2+i%4+l,b=3+(i*2)%5+l,c=2+i%3;
+   prompt="上着が"+a+"種類、ズボンが"+b+"種類、ぼうしが"+c+"種類あります。それぞれ1つずつ選ぶ着こなしは何通り？";answer=a*b*c;unit="通り";hints=["上着を1つ決めたときの組合せを考えよう。","各選択の数をかけ合わせる。"];steps=["上着とズボン："+a+"×"+b+"＝"+a*b,"さらに帽子："+a*b+"×"+c+"＝"+answer+"通り"];values={a,b,c};
+  }else if(id==="salt"){
+   const mass=100+100*(i%4)+l*100,pct=4+i%7,add=mass,initial=mass*pct/100,total=mass+add;
+   prompt=mass+"gの"+pct+"%の食塩水に、水を"+add+"g加えました。よく混ぜた後の濃度は何%？（食塩はこぼれず蒸発しない）";answer=initial/total*100;unit="%";hints=["水を足しても食塩の重さは変わらない。","食塩の重さ÷食塩水全体の重さ×100。"];steps=["食塩の重さ："+mass+"×"+pct+"÷100＝"+initial+"g","混ぜた後の全体："+mass+"＋"+add+"＝"+total+"g","濃度："+initial+"÷"+total+"×100＝"+fmt(answer)+"%"];values={mass,pct,add};
+  }
+  return {id:id+":"+level+":"+i,topic:id,prompt,answer:typeof answer==="number"?fmt(answer):String(answer),unit,hints,steps,values,diagram};
+ }
+ // Two blank rows are drawn in discrete units. No lengths are filled in for the learner.
+ function emptyDrawing(){return {a:0,b:0,marks:[]}}
+ function setLength(state,row,n){if(!["a","b"].includes(row)||!integer(n,0,16))throw RangeError("length");return {...state,[row]:n}}
+ function toggleMark(state,role){if(!["total","difference","ratio"].includes(role))throw RangeError("annotation");const marks=new Set(state.marks);if(marks.has(role))marks.delete(role);else marks.add(role);return {...state,marks:[...marks]}}
+ function checkDrawing(q,s){if(!q?.diagram||!integer(s?.a,0,16)||!integer(s?.b,0,16)||!Array.isArray(s.marks))return {ok:false,hint:"まず2本の線を描こう。"};if(!s.a||!s.b)return {ok:false,hint:"AとBの両方の線を描こう。"};const needed=q.diagram.known.map(k=>k.role);if(needed.some(k=>!s.marks.includes(k))||s.marks.some(k=>!needed.includes(k)))return {ok:false,hint:"問題に出てくる、分かっている数量を図の正しい場所に付けよう。"};if(q.topic==="sumdiff"){if(s.a<=s.b)return {ok:false,hint:"Aの方が多いので、同じ始点からAを長く描こう。"};return {ok:true,hint:"同じ部分と差を表せたね。長さは数量の関係を表す目安です。"}}if(s.a*q.diagram.b!==s.b*q.diagram.a)return {ok:false,hint:"1つ分を同じ長さにして、AとBの比が合うようにしよう。"};return {ok:true,hint:"比を同じ長さのまとまりで表せたね。"}}
+ function parseAnswer(raw){const s=String(raw??"").normalize("NFKC").trim().replace(/−/g,"-");const m=s.match(/^(-?\d+)\/([1-9]\d*)$/);if(m){const n=Number(m[1]),d=Number(m[2]);return Number.isSafeInteger(n)&&Number.isSafeInteger(d)?{n,d}:null}if(!/^-?\d{1,9}(?:\.\d{1,6})?$/.test(s))return null;const [a,b=""]=s.split("."),d=10**b.length,n=Number(a)*d+(s.startsWith("-")?-1:1)*Number(b||0);return {n,d}}
+ function correct(raw,expected){const a=parseAnswer(raw),b=parseAnswer(expected);return !!a&&!!b&&BigInt(a.n)*BigInt(b.d)===BigInt(b.n)*BigInt(a.d)}
+ const cases=[
+ {id:"lever",title:"てこの実験から規則を見つける",domain:"物理・数量関係",intro:"水平なてこを使い、支点からの距離とおもりの重さを調べます。てこ自体の重さは無視し、おもりは同じ種類です。左に60gのおもりを支点から8cmの位置につるします。表は右側を調整したときの架空の実験結果です。",headers:["右のおもり (g)","支点からの距離 (cm)"],rows:[[40,12],[60,8],[80,6],[120,4]],questions:[{prompt:"左側の重さと距離の積はいくつ？（g・cm）",answer:"480",explanation:"60×8＝480。表の右側も同じ積になっています。"},{"prompt":"右側に96gをつるす場合、つり合う距離は何cm？",answer:"5",explanation:"480÷96＝5cm。"},{"prompt":"右側の重さを2倍にすると、つり合う距離をどう変える必要があるか。表の数値を使って説明しよう。",sample:"距離を半分にする。表では40g・12cmと80g・6cmで、どちらも重さ×距離が480となるから。",rubric:["距離は半分になると述べる","表の40gと80gなど具体的な組を示す","重さ×距離が一定である根拠を示す"]}]},
+ {id:"solubility",title:"水温と溶ける量を読み取る",domain:"化学・実験条件",intro:"水100gに溶ける物質Xの最大量を温度ごとに調べたという仮想データです。水の蒸発や物質Xの変化はないものとします。温度を十分に保ち、よくかき混ぜて測りました。",headers:["水温 (℃)","最大量 (g / 水100g)"],rows:[[20,12],[40,25],[60,50]],questions:[{prompt:"40℃の水200gに溶けるXの最大量は何g？",answer:"50",explanation:"水の量が2倍なので25×2＝50g。"},{"prompt":"60℃の水100gにXを50g溶かし、20℃まで冷やすと何gが溶けきれずに出てくる？",answer:"38",explanation:"20℃では12gまで。50−12＝38g。"},{"prompt":"温度だけで溶ける量が変わるか調べるとき、そろえる条件を2つ挙げ、その理由を説明しよう。",sample:"水の量と物質の種類をそろえる。これらが違うと溶ける量にも影響し、温度だけの影響か判断できなくなるから。",rubric:["水の量を一定にすると述べる","同じ物質の種類を使うと述べる","温度以外の影響を除くためという理由を述べる"]}]},
+ {id:"cooling",title:"保冷方法を比べて提案する",domain:"熱・データ比較",intro:"同じ容器に同量の20℃の水を入れ、5℃の部屋に置きました。Aは何も巻かず、Bは布を巻き、Cは断熱材を巻きました。次の表は説明用の仮想測定値です。",headers:["時間 (分)","A (℃)","B (℃)","C (℃)"],rows:[[0,20,20,20],[10,15,18,19],[20,12,16,18],[30,10,14,17]],questions:[{prompt:"30分でAの水温は何℃下がった？",answer:"10",explanation:"20−10＝10℃。"},{"prompt":"30分でCの水温は何℃下がった？",answer:"3",explanation:"20−17＝3℃。"},{"prompt":"この条件で水をなるべく温かいまま保つにはどれを選ぶか。数値を示して理由を説明し、より確かな比較のための工夫を1つ述べよう。",sample:"C。30分後も17℃で下がったのは3℃と最も小さい。同じ条件で何回か測り平均を比べると、偶然の測定差を減らせる。",rubric:["Cを選ぶ","30分後の温度または温度低下の数値を根拠にする","同条件での反復測定など、比較を確かにする工夫を述べる"]}]},
+ {id:"plant",title:"植物の成長を公平に調べる",domain:"生物・条件制御",intro:"同じ種類の苗を、同じ土・水・温度で育て、光を当てる時間だけ変えたとします。表は1週間の仮想測定値（各条件3株の平均）です。高さの増加だけで植物全体の健康を断定はしません。",headers:["光の時間 (時間/日)","最初 (cm)","7日後 (cm)"],rows:[[2,5,6],[6,5,9],[10,5,11]],questions:[{prompt:"6時間の条件で、1週間に平均何cm伸びた？",answer:"4",explanation:"9−5＝4cm。"},{"prompt":"10時間の条件の増加は、2時間の条件の何倍？",answer:"6",explanation:"(11−5)÷(6−5)＝6倍。"},{"prompt":"光の時間だけの影響を調べるため、光以外の条件を2つそろえる必要がある。何をそろえ、なぜか説明しよう。",sample:"水の量と温度をそろえる。成長には水や温度も関係するので、それらが違うと光の時間だけの影響と区別できないから。",rubric:["水・温度・土・苗の種類のうち具体的な条件を1つ示す","それと異なる条件をもう1つ示す","光以外の影響を区別するためと説明する"]}]},
+ {id:"electric",title:"消費電力と利用時間を考える",domain:"電気・数量モデル",intro:"同じ明るさの照明を比較します。この問題では、消費電力量(Wh)＝消費電力(W)×利用時間(時間)とします。表は計算用の仮想条件です。",headers:["照明","消費電力 (W)","1日の利用時間 (時間)"],rows:[["A",40,5],["B",10,5],["C",8,5]],questions:[{prompt:"Aを1日に使うと何Wh？",answer:"200",explanation:"40×5＝200Wh。"},{"prompt":"AからCに交換すると、1日あたり何Wh減る？",answer:"160",explanation:"Aは200Wh、Cは8×5＝40Wh。差は160Wh。"},{"prompt":"電力量を減らす方法を、器具を交換する方法と交換しない方法の2つで提案し、式を使って説明しよう。",sample:"同じ明るさで消費電力の小さい照明に替える。また、必要のないとき消して利用時間を短くする。電力量は消費電力×利用時間なので、どちらかを減らせば小さくなる。",rubric:["消費電力の小さい器具への交換を示す","利用時間を減らす工夫を示す","電力量＝消費電力×利用時間と関連づける"]}]},
+ {id:"rain",title:"雨水タンクの使い方を計画する",domain:"算数・環境・資料活用",intro:"学校の花だんに使う雨水を、容量100Lのタンクにためます。初めに20L入っています。各日の朝に表の量が流入し、満水を超える分はあふれます。その日の午後に表の量を使う計画です。雨以外の増減はありません。",headers:["日","流入 (L)","使用予定 (L)"],rows:[["月",35,15],["火",50,20],["水",25,30]],questions:[{prompt:"月曜日の使用後、タンクに何L残る？",answer:"40",explanation:"20＋35−15＝40L。"},{"prompt":"水曜日の朝、流入時に何Lあふれる？",answer:"0",explanation:"火曜終了は40＋50−20＝70L、水曜朝は70＋25＝95Lで容量以内。"},{"prompt":"木曜日に60L流入する予報が出た。あふれを減らすには水曜の使用後、木曜の流入前にどのような工夫ができるか。必要な空き容量を計算して説明しよう。",sample:"水曜終了は95−30＝65L。空きは35Lで60L入れるには25L足りない。木曜朝までに25L以上を別容器に移すか、必要な用途で使い、空きを60L以上にする。",rubric:["水曜終了65L、空き35Lを算出","不足する空き25Lを算出","25L以上を有効利用または安全に別容器へ移す提案"]}]}
+ ];
+ return {techniques,examTopics,levels,question,emptyDrawing,setLength,toggleMark,checkDrawing,parseAnswer,correct,cases};
+});

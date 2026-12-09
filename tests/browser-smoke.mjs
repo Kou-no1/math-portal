@@ -126,21 +126,24 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
   const pdfPageCount=bytes=>(Buffer.from(bytes).toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:false});assert.equal(pdfPageCount(pdf),4,"A4 problem and solution pages");
   await page.locator("#include-answers").uncheck();assert.equal(await page.locator(".answer-page:visible").count(),0);const noAnswers=await page.pdf({preferCSSPageSize:true});assert.equal(pdfPageCount(noAnswers),2,"A4 problems only");
+  // Thinking lab: actually draw two bars, annotate them, solve and inspect science rubric.
+  await page.goto(base+"/admissions/#technique");await visible(page,"#math-start");await page.locator("#math-start").click();await visible(page,"#drawing");assert.equal(await page.locator("#math-answer").isVisible(),false);await page.locator("#draw-check").click();assert.ok((await page.locator("#draw-feedback").textContent()).includes("両方")||(await page.locator("#draw-feedback").textContent()).includes("まず"));for(const [row,n] of [["a",6],["b",4]])for(let i=0;i<n;i++)await page.locator('[data-row="'+row+'"][data-delta="1"]').click();await page.locator('[data-mark="total"]').click();await page.locator('[data-mark="difference"]').click();await page.locator("#draw-check").click();await visible(page,"#math-answer");await page.locator("#answer-input").fill("15");await page.locator("#answer-form button").click();await visible(page,"#math-solution");
+  await page.goto(base+"/admissions/#science");await visible(page,'[data-science-id="lever"]');await page.locator('[data-science-id="lever"]').click();for(const answer of ["480","5"]){await page.locator("#science-answer").fill(answer);await page.locator("#science-form button").click();await page.locator("#science-next").click()}await visible(page,"#science-written");await page.locator("#written").fill("距離を半分にする。40g・12cmと80g・6cmは積480。");await page.locator("#show-rubric").click();await visible(page,"#rubric-panel");for(const el of await page.locator("[data-rubric]").all())await el.check();await page.locator("#science-next").click();await visible(page,"#science-result");assert.ok((await page.locator("#science-score").textContent()).includes("3 / 3観点"));
   // Offline test: opt-in, full release caching, query routes, unrelated-cache isolation.
   const offlineContext=await browser.newContext({serviceWorkers:"allow",viewport:{width:390,height:844}});
-  const off=await offlineContext.newPage(),offlineErrors=[];off.on("pageerror",e=>offlineErrors.push(e.message));
+  let off=await offlineContext.newPage();const offlineErrors=[];off.on("pageerror",e=>offlineErrors.push(e.message));
   await off.goto(base+"/");await off.locator("#offline-guide summary").click();
   assert.equal(await off.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);
   await off.evaluate(async()=>{const c=await caches.open("unrelated-keep-test");await c.put("/unrelated-sentinel",new Response("keep"))});
   await off.locator("#offline-prepare").click();
-  await off.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active,undefined,{timeout:30000});
-  await off.reload();await off.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await off.waitForFunction(async()=>(await navigator.serviceWorker.getRegistration())?.active?.state==="activated",undefined,{timeout:30000});
+  await off.close();const offlinePage=await offlineContext.newPage();offlinePage.on("pageerror",e=>offlineErrors.push(e.message));await offlinePage.goto(base+"/index.html?offline-check=1",{waitUntil:"domcontentloaded"});await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,undefined,{timeout:15000});off=offlinePage;
   const cacheNames=await off.evaluate(()=>caches.keys());assert.ok(cacheNames.some(k=>k.startsWith("math-portal-offline:")));assert.ok(cacheNames.includes("unrelated-keep-test"));
   await offlineContext.setOffline(true);
-  for(const [path,selector] of [["/","h1"],["/lab/#volume","#lab-app"],["/foundation/#count","#learn-view"],["/review/?grade=1&topic=missing10","#start"],["/print/?grade=6&topic=inverse","#print-topics"],["/progress/?grade=1","#progress-units"],["/story/?grade=6","#start"]]){
+  for(const [path,selector] of [["/","h1"],["/lab/#volume","#lab-app"],["/foundation/#count","#learn-view"],["/review/?grade=1&topic=missing10","#start"],["/print/?grade=6&topic=inverse","#print-topics"],["/progress/?grade=1","#progress-units"],["/story/?grade=6","#start"],["/admissions/#technique","#math-start"]]){
    await off.goto(base+path,{waitUntil:"domcontentloaded"});await visible(off,selector);
   }
-  await off.locator("#start").click();await visible(off,"#quiz");assert.equal(await off.locator("#options button").count(),3);
+  await off.goto(base+"/story/?grade=6",{waitUntil:"domcontentloaded"});await off.locator("#start").click();await visible(off,"#quiz");assert.equal(await off.locator("#options button").count(),3);
   assert.equal(await off.evaluate(async()=>{try{await fetch("/not-in-offline-list");return true}catch{return false}}),false);
   await offlineContext.setOffline(false);
   await off.goto(base+"/");await off.locator("#offline-guide summary").click();await visible(off,"#offline-remove");

@@ -2475,5 +2475,173 @@
     "generatedConditions": 360,
     "status": "draft",
     "alignmentStatus": "recommended"
+  },
+  "admissions": {
+    "status": "draft",
+    "alignmentStatus": "recommended",
+    "technique": {
+      "url": "./admissions/#technique",
+      "topics": [
+        {
+          "id": "sumdiff",
+          "title": "合計と差（和差算）",
+          "preview": "A ━━━━━━ / B ━━━━",
+          "grades": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "tool": "線分図",
+          "desc": "同じ部分と差の部分を自分で描く"
+        },
+        {
+          "id": "ratio",
+          "title": "比で分ける",
+          "preview": "A 2：B 3",
+          "grades": [
+            5,
+            6
+          ],
+          "tool": "線分図",
+          "desc": "比に対応する等しい長さを作る"
+        },
+        {
+          "id": "times",
+          "title": "何倍と合計（倍数算）",
+          "preview": "A 3倍：B 1倍",
+          "grades": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "tool": "線分図",
+          "desc": "1つ分の長さをそろえて倍を表す"
+        }
+      ],
+      "conditions": 90
+    },
+    "exam": {
+      "url": "./admissions/#exam",
+      "topics": [
+        {
+          "id": "sumdiff",
+          "title": "和差算",
+          "preview": "合計と差",
+          "tool": "線分図"
+        },
+        {
+          "id": "ratio",
+          "title": "比・比例配分",
+          "preview": "2：3",
+          "tool": "線分図"
+        },
+        {
+          "id": "times",
+          "title": "倍数算",
+          "preview": "3倍と合計",
+          "tool": "線分図"
+        },
+        {
+          "id": "crane",
+          "title": "つるかめ算",
+          "preview": "2本・4本の足",
+          "tool": "面積図・差"
+        },
+        {
+          "id": "travel",
+          "title": "旅人算",
+          "preview": "→　←",
+          "tool": "速さと時間"
+        },
+        {
+          "id": "work",
+          "title": "仕事算",
+          "preview": "1日分の仕事",
+          "tool": "最小公倍数"
+        },
+        {
+          "id": "sequence",
+          "title": "規則性",
+          "preview": "3, 7, 11, …",
+          "tool": "表・数列"
+        },
+        {
+          "id": "cases",
+          "title": "場合の数",
+          "preview": "3×4×2",
+          "tool": "樹形図・積"
+        },
+        {
+          "id": "salt",
+          "title": "食塩水の濃度",
+          "preview": "200g × 8%",
+          "tool": "割合・保存量"
+        }
+      ],
+      "conditions": 270,
+      "levels": [
+        "basic",
+        "standard",
+        "advanced"
+      ]
+    },
+    "science": {
+      "url": "./admissions/#science",
+      "sets": [
+        {
+          "id": "lever",
+          "title": "てこの実験から規則を見つける",
+          "domain": "物理・数量関係",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "solubility",
+          "title": "水温と溶ける量を読み取る",
+          "domain": "化学・実験条件",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "cooling",
+          "title": "保冷方法を比べて提案する",
+          "domain": "熱・データ比較",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "plant",
+          "title": "植物の成長を公平に調べる",
+          "domain": "生物・条件制御",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "electric",
+          "title": "消費電力と利用時間を考える",
+          "domain": "電気・数量モデル",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "rain",
+          "title": "雨水タンクの使い方を計画する",
+          "domain": "算数・環境・資料活用",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        }
+      ],
+      "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
+      "referenceCheckedAt": "2026-12-09"
+    },
+    "normReferenced": false
   }
 }
