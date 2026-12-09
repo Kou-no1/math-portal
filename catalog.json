@@ -3021,6 +3021,35 @@
       "answers": "all",
       "normReferenced": false,
       "reviewStatus": "teacher-review-pending"
+    },
+    "studyPlan": {
+      "url": "./admissions/plan.html",
+      "storageKey": "math-portal:v1:admissions-progress",
+      "optIn": true,
+      "stores": "latest-category-only",
+      "mathTopics": 25,
+      "techniques": 8,
+      "scienceSets": 19,
+      "compoundQuestions": 12,
+      "sessionOptions": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "minutes": [
+        15,
+        25,
+        40
+      ],
+      "records": [
+        "math",
+        "technique",
+        "science",
+        "compound"
+      ],
+      "normReferenced": false,
+      "status": "draft"
     }
   }
 }
