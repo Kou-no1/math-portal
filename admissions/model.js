@@ -17,6 +17,7 @@
  {id:"salt",title:"食塩水の濃度",preview:"200g × 8%",tool:"割合・保存量"}
  ];
  examTopics.push(...[{"id":"passage","title":"通過算","preview":"列車の長さ＋橋の長さ","tool":"距離・速さ・時間"},{"id":"age","title":"年齢算","preview":"年齢差は一定","tool":"線分図・表"},{"id":"equivalent","title":"相当算","preview":"残りは全体の何分のいくつ","tool":"割合・逆算"}]);
+ examTopics.push(...[{"id":"similarity","title":"相似と長さ・面積","preview":"△ → △","tool":"相似・平行線"},{"id":"area-ratio","title":"三角形の面積比","preview":"△ 2：3","tool":"共通の高さ"},{"id":"auxiliary","title":"補助線で求める面積","preview":"L字形を分ける","tool":"長方形への分割"}]);
  const levels=["basic","standard","advanced"];
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
  function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
@@ -42,8 +43,35 @@
  }else throw RangeError("topic");
  return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
 }
+ function geometryQuestion(id,i,level){
+ const l=["basic","standard","advanced"].indexOf(level);let prompt,answer,unit,hints,steps,values;
+ if(id==="similarity"){
+  const p=2+i%3,q=p+2+i%2,ub=2*(2+i%4),uh=2+i%5,ab=q*ub,bc=q*uh,ad=p*ub,de=p*uh,full=ab*bc/2,small=ad*de/2;
+  const common="図の直角三角形ABCで、Dは辺AB上、Eは辺AC上にあり、DEはBCと平行です。";
+  if(l===0){prompt=common+" AB＝"+ab+"cm、AD＝"+ad+"cm、BC＝"+bc+"cmのとき、DEは何cm？";answer=de;unit="cm";hints=["△ADEと△ABCは相似。対応する辺を探そう。","AD：AB＝DE：BC。"];steps=["相似比は AD：AB＝"+p+"："+q+"。","DE＝"+bc+"×"+p+"÷"+q+"＝"+de+"cm。"]}
+  else if(l===1){prompt=common+" AD＝"+ad+"cm、DE＝"+de+"cm、BC＝"+bc+"cmのとき、ABは何cm？";answer=ab;unit="cm";hints=["小さい三角形と大きい三角形の対応を考える。","DE：BC＝AD：AB。"];steps=["小：大＝"+de+"："+bc+"＝"+p+"："+q+"。","AB＝"+ad+"×"+q+"÷"+p+"＝"+ab+"cm。"]}
+  else{prompt=common+" AB＝"+ab+"cm、AD＝"+ad+"cm、BC＝"+bc+"cmのとき、四角形DBCEの面積は何cm²？";answer=full-small;unit="cm²";hints=["相似でDEを求める。","全体の三角形から小さい三角形を引く。"];steps=["DE＝"+bc+"×"+p+"÷"+q+"＝"+de+"cm。","△ABC＝"+ab+"×"+bc+"÷2＝"+full+"cm²。","△ADE＝"+ad+"×"+de+"÷2＝"+small+"cm²。","差："+full+"−"+small+"＝"+answer+"cm²。"]}
+  values={mode:l,p,q,ab,bc,ad,de,full,small};
+ }else if(id==="area-ratio"){
+  const p=2+i%4,q=3+(i*3)%5,k=6+i+l*4,s1=p*k,s2=q*k,total=s1+s2;
+  const common="三角形ABCの辺BC上にDがあります。BD＝"+p+"cm、DC＝"+q+"cmです。";
+  if(l===0){prompt=common+" △ABCの面積は"+total+"cm²です。△ABDの面積は何cm²？";answer=s1;hints=["△ABDと△ADCの高さは同じ。","底辺の比を使って全体を分けよう。"];steps=["面積比 ABD：ADC＝"+p+"："+q+"。","1つ分："+total+"÷"+(p+q)+"＝"+k+"。","△ABD："+k+"×"+p+"＝"+s1+"cm²。"]}
+  else if(l===1){prompt=common+" △ABDの面積は"+s1+"cm²です。△ADCの面積は何cm²？";answer=s2;hints=["底辺が何倍か考えよう。","△ABDの面積をBDの長さでわって、DCの長さをかける。"];steps=["共通の高さなので面積は底辺に比例する。",s1+"÷"+p+"＝"+k+"。",k+"×"+q+"＝"+s2+"cm²。"]}
+  else{prompt=common+" △ADCの面積は"+s2+"cm²です。△ABCの面積は何cm²？";answer=total;hints=["△ADCから1cmあたりの面積を求める。","底辺BCはBD＋DC。"];steps=[s2+"÷"+q+"＝"+k+"。","BC＝"+p+"＋"+q+"＝"+(p+q)+"cm。",k+"×"+(p+q)+"＝"+total+"cm²。"]}
+  unit="cm²";values={mode:l,p,q,k,s1,s2,total};
+ }else if(id==="auxiliary"){
+  const W=9+i+l*2,H=8+i%5+l*2,w=3+i%4,h=2+i%3+l,mw=W-w,mh=H-h,area=W*H-mw*mh;
+  const common="図のL字形は、縦横の辺がすべて直角につながっています。";
+  if(l===0){prompt=common+" 全体を囲む長方形は横"+W+"cm、縦"+H+"cmです。右上の欠けた長方形は横"+mw+"cm、縦"+mh+"cmです。L字形の面積は何cm²？";answer=area;unit="cm²";hints=["大きな長方形から欠けた部分を引く。","それぞれの面積を計算しよう。"];steps=[W+"×"+H+"＝"+W*H+"cm²。",mw+"×"+mh+"＝"+mw*mh+"cm²。",W*H+"−"+mw*mh+"＝"+area+"cm²。"]}
+  else if(l===1){prompt=common+" 全体の横"+W+"cm、縦"+H+"cm、上の横辺"+w+"cm、右の縦辺"+h+"cmです。L字形の面積は何cm²？";answer=area;unit="cm²";hints=["欠けた長方形の辺は引き算で求められる。","補助線で大きな長方形を作って引こう。"];steps=["欠けた横："+W+"−"+w+"＝"+mw+"cm、縦："+H+"−"+h+"＝"+mh+"cm。",W+"×"+H+"−"+mw+"×"+mh+"＝"+area+"cm²。"]}
+  else{prompt=common+" 全体の横"+W+"cm、縦"+H+"cm、上の横辺"+w+"cm、L字形の面積"+area+"cm²です。右の縦辺は何cm？";answer=h;unit="cm";hints=["欠けた長方形の面積を求める。","欠けた幅で面積をわり、全体の縦から引く。"];steps=["欠けた面積："+W+"×"+H+"−"+area+"＝"+mw*mh+"cm²。","欠けた横："+W+"−"+w+"＝"+mw+"cm。","欠けた縦："+mw*mh+"÷"+mw+"＝"+mh+"cm。","右の縦辺："+H+"−"+mh+"＝"+h+"cm。"]}
+  values={mode:l,W,H,w,h,mw,mh,area};
+ }else throw RangeError("topic");
+ return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null,geometry:id};
+}
  function question(id,i,level="basic"){
   if(!examTopics.some(t=>t.id===id)||!integer(i,0,9)||!levels.includes(level))throw RangeError("question");
+  if(["similarity","area-ratio","auxiliary"].includes(id))return geometryQuestion(id,i,level);
   if(["passage","age","equivalent"].includes(id))return additionalQuestion(id,i,level);
   const l=levels.indexOf(level);let prompt,answer,unit,hints,steps,values,diagram=null;
   if(id==="sumdiff"){

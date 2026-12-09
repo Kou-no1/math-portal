@@ -2631,14 +2631,41 @@
           "title": "相当算",
           "preview": "残りは全体の何分のいくつ",
           "tool": "割合・逆算"
+        },
+        {
+          "id": "similarity",
+          "title": "相似と長さ・面積",
+          "preview": "△ → △",
+          "tool": "相似・平行線"
+        },
+        {
+          "id": "area-ratio",
+          "title": "三角形の面積比",
+          "preview": "△ 2：3",
+          "tool": "共通の高さ"
+        },
+        {
+          "id": "auxiliary",
+          "title": "補助線で求める面積",
+          "preview": "L字形を分ける",
+          "tool": "長方形への分割"
         }
       ],
-      "conditions": 360,
+      "conditions": 450,
       "levels": [
         "basic",
         "standard",
         "advanced"
-      ]
+      ],
+      "solutionBook": "./admissions/answers.html",
+      "explanationCoverage": {
+        "answer": 450,
+        "steps": 450,
+        "alternativeOrViewpoint": 450,
+        "verification": 450,
+        "diagramTopics": 9,
+        "reviewStatus": "teacher-review-pending"
+      }
     },
     "science": {
       "url": "./admissions/#science",
@@ -2764,7 +2791,9 @@
           "rights": "link-only",
           "downloaded": false
         }
-      ]
+      ],
+      "solutionBook": "./admissions/answers.html?mode=science",
+      "writtenAnswerNotes": 10
     },
     "normReferenced": false
   }

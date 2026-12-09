@@ -1,0 +1,52 @@
+(()=>{"use strict";const S=globalThis.MathAdmissionSolutions;if(!S)return;const E=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
+function svg(tag,attrs,text){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=String(text);return n}
+function diagram(root,q,reveal){
+ root.replaceChildren();const v=q.values,t=q.topic,s=svg("svg",{viewBox:"0 0 420 245",role:"img","aria-label":"数量関係を表す図"});const ink="#234b7a",accent="#a84620",green="#21664c";
+ const line=(x1,y1,x2,y2,stroke=ink,w=2,dash)=>{const a={x1,y1,x2,y2,stroke,"stroke-width":w,"stroke-linecap":"round"};if(dash)a["stroke-dasharray"]=dash;s.append(svg("line",a))};
+ const text=(x,y,val,size=12,anchor="middle",fill="#172b42")=>s.append(svg("text",{x,y,fill,"font-size":size,"font-weight":700,"text-anchor":anchor},val));
+ const poly=(points,fill="#dbe9fa")=>s.append(svg("polygon",{points:points.map(p=>p.join(",")).join(" "),fill,stroke:ink,"stroke-width":2}));
+ const rect=(x,y,w,h,fill)=>s.append(svg("rect",{x,y,width:w,height:h,fill,stroke:ink,"stroke-width":1}));
+ let label="";
+ if(t==="similarity"){
+  // Use one common scale for x and y so the triangle and corresponding edges remain geometrically exact.
+  const scale=Math.min(310/v.ab,160/v.bc),x=44,y=202,ab=v.ab*scale,bc=v.bc*scale,ad=v.ad*scale,de=v.de*scale;
+  poly([[x,y],[x+ab,y],[x+ab,y-bc]],"#e8f0ff");poly([[x,y],[x+ad,y],[x+ad,y-de]],reveal?"#f5d69d":"#dbe9fa");line(x+ad,y,x+ad,y-de,accent,2);line(x+ab,y,x+ab,y-bc,ink,2);line(x+ab-8,y,x+ab-8,y-8,ink,1);line(x+ab-8,y-8,x+ab,y-8,ink,1);
+  text(x-10,y+4,"A");text(x+ab+10,y+4,"B");text(x+ab+8,y-bc-8,"C");text(x+ad,y+15,"D");text(x+ad-8,y-de-8,"E");
+  const abLabel=v.mode===1&&!reveal?"？":v.ab+"cm",deLabel=v.mode===0&&!reveal?"？":(v.mode===2&&!reveal?"DE":v.de+"cm");
+  text(x+ab/2,236,"AB "+abLabel,12);text(x+ad/2,y+15,"AD "+v.ad+"cm",11);text(x+ab+14,y-bc/2,"BC "+v.bc+"cm",11,"start");text(x+ad-7,y-de/2,deLabel,11,"end");label="直角三角形ABCとADE、DEとBCが平行。AB "+abLabel+"、AD "+v.ad+"cm、BC "+v.bc+"cm、DE "+deLabel;
+ }else if(t==="area-ratio"){
+  const x=38,y=196,w=344,split=x+w*v.p/(v.p+v.q),top=split*.75+210*.25;
+  poly([[top,35],[x,y],[split,y]],"#dbe9fa");poly([[top,35],[split,y],[x+w,y]],"#f5d69d");if(reveal){line(top,35,top,y,green,1.5,"5 3");text(top+9,116,"高さ "+2*v.k+"cm",11,"start",green)}
+  text(top,25,"A");text(x-9,y+12,"B");text(split,y+13,"D");text(x+w+9,y+12,"C");text((x+split)/2,228,v.p+"cm");text((split+x+w)/2,228,v.q+"cm");
+  const left=reveal||v.mode===1?v.s1+"cm²":"？",right=reveal||v.mode===2?v.s2+"cm²":"？";text((x+split+top)/3,148,left,12);text((split+x+w+top)/3,148,right,12);label="三角形ABC、辺BC上のD、BD "+v.p+"cm、DC "+v.q+"cm。"+(reveal?"面積 "+v.s1+"と"+v.s2+"平方cm。":"共通の高さ。");
+ }else if(t==="auxiliary"){
+  const scale=Math.min(310/v.W,160/v.H),x=42,y=36,w=v.W*scale,h=v.H*scale,l=v.w*scale,low=v.h*scale;
+  poly([[x,y],[x+l,y],[x+l,y+h-low],[x+w,y+h-low],[x+w,y+h],[x,y+h]],"#dbe9fa");
+  if(reveal){line(x+l,y+h-low,x+l,y+h,accent,2,"5 3");line(x+l,y,x+w,y,green,1,"4 3");line(x+w,y,x+w,y+h-low,green,1,"4 3");text(x+l/2,y+h*.55,v.w+"×"+v.H,12);text(x+(l+w)/2,y+h-low/2,(v.W-v.w)+"×"+v.h,12)}
+  text(x+w/2,y+h+21,"全体 "+v.W+"cm");text(x-5,y+h/2,v.H+"cm",11,"end");if(v.mode!==0||reveal)text(x+l/2,y-9,v.w+"cm");if(v.mode===0&&!reveal){text(x+(l+w)/2,y+h-low-9,v.mw+"cm",11);text(x+l+8,y+(h-low)/2,v.mh+"cm",11,"start")}else text(x+w+5,y+h-low/2,v.mode===2&&!reveal?"？":v.h+"cm",11,"start");
+  label="L字形、全体横"+v.W+"cm縦"+v.H+"cm。"+(reveal?"補助線で左右2つの長方形に分割。":"与えられた辺は問題文参照。");
+ }else if(!reveal){return false}
+ else if(["sumdiff","ratio","times"].includes(t)){
+  const a=v.a,b=v.b,scale=285/Math.max(a,b),x=36;
+  for(const [key,n,y,col] of [["A",a,67,"#dbe9fa"],["B",b,130,"#e0f4e9"]]){text(14,y+15,key);rect(x,y,n*scale,26,col);text(x+n*scale/2,y+18,n+" "+q.unit);if(t!=="sumdiff"){const units=key==="A"?v.p:v.q;for(let i=1;i<units;i++)line(x+n*scale*i/units,y,x+n*scale*i/units,y+26,ink,1)}}
+  if(t==="sumdiff"){line(x+b*scale,53,x+a*scale,53,accent,2);line(x+b*scale,46,x+b*scale,61,accent);line(x+a*scale,46,x+a*scale,61,accent);text(x+(a+b)*scale/2,43,"差 "+v.d+"枚",11);line(x+b*scale,95,x+b*scale,130,accent,1,"4 3")}
+  else text(210,35,"A：B＝"+v.p+"："+v.q,14);
+  const ex=x+Math.max(a,b)*scale+12;line(ex,80,ex+9,80);line(ex+9,80,ex+9,143);line(ex,143,ex+9,143);text(210,199,"合計 "+v.total+" "+q.unit,14);label="解答例の線分図。A "+a+"、B "+b+"、合計 "+v.total+"。";
+ }else if(t==="crane"){
+  const x=34,w=342,y=186,dx=w/v.n,dy=30;for(let i=0;i<v.n;i++){for(let j=0;j<2;j++)rect(x+i*dx,y-(j+1)*dy,dx,dy,"#dbe9fa");if(i<v.turtles)for(let j=0;j<2;j++)rect(x+i*dx,y-(3+j)*dy,dx,dy,"#f5d69d")}text(210,29,"足の合計 "+v.legs+"本",14);text(x+dx*v.turtles/2,57,"差の部分",11);text(210,212,"全体 "+v.n+"匹");text(210,232,"上に足した幅＝かめ "+v.turtles+"匹");label="面積図。全体"+v.n+"匹に足2本、かめ"+v.turtles+"匹分にさらに足2本。";
+ }else if(t==="travel"){
+  const x=45,y=196,w=318,h=155,T=v.t*1.25,px=t=>x+w*t/T,py=d=>y-h*d/v.d;
+  line(x,y,x+w,y);line(x,y,x,y-h);text(x,27,"位置(m)",11);text(x+w,232,"時間(分)",11);text(x-8,y-h+4,v.d,10,"end");text(x-8,y+4,"0",10,"end");
+  const aEnd=Math.min(T,v.d/v.a),bEnd=Math.min(T,v.d/v.b);line(x,y,px(aEnd),py(v.a*aEnd),ink,3);line(x,y-h,px(bEnd),py(v.d-v.b*bEnd),accent,3);const meetX=px(v.t),meetY=py(v.a*v.t);line(meetX,y,meetX,meetY,green,1.8,"4 3");s.append(svg("circle",{cx:meetX,cy:meetY,r:5,fill:green}));text(meetX,y+18,v.t+"分",12);text(meetX+9,meetY-10,"出会い",12,"start",green);text(x+12,y-9,"A",12);text(x+12,y-h+13,"B",12);label="時間と位置のグラフ。2人が"+v.t+"分に同じ位置で出会う。";
+ }else if(t==="cases"){
+  const xs=n=>Array.from({length:n},(_,i)=>32+(i+.5)*356/n),a=xs(v.a),b=xs(v.b),c=xs(v.c),ys=[25,82,145,207];const node=(x,y,name)=>{s.append(svg("circle",{cx:x,cy:y,r:11,fill:"#dbe9fa",stroke:ink}));text(x,y+4,name,10)};
+  node(210,ys[0],"始");for(const [i,x] of a.entries()){line(210,ys[0]+11,x,ys[1]-11,ink,1.2);node(x,ys[1],"A"+(i+1))}
+  for(const [i,x] of b.entries()){line(a[0],ys[1]+11,x,ys[2]-11,green,1.2);node(x,ys[2],"B"+(i+1))}
+  for(const [i,x] of c.entries()){line(b[0],ys[2]+11,x,ys[3]-11,accent,1.2);node(x,ys[3],"C"+(i+1))}
+  text(210,240,"代表の枝を展開："+v.a+"×"+v.b+"×"+v.c+"＝"+q.answer+"通り",12);label="代表の枝を展開した樹形図。各段の数 "+v.a+"、"+v.b+"、"+v.c+"。";
+ }else return false;
+ s.setAttribute("aria-label",label);root.append(s);root.append(E("p",reveal?"解法の図。辺や面積の寸法は模式図として示す場合があります。":"問題の図。分かっていない量は表示しません。","micro"));return true;
+}
+function supplementary(root,q){const d=S.detail(q);root.replaceChildren();root.append(E("h4","この考え方のポイント"),E("p",d.method));const figure=E("div",undefined,"answer-figure");if(diagram(figure,q,true)){root.append(E("h4","図を使った解答例"),figure)}root.append(E("h4","別解・別の考え方"));const ol=E("ol");for(const step of d.alternate)ol.append(E("li",step));root.append(ol,E("h4","答えの確かめ"),E("p",d.check,"answer-check"))}
+globalThis.MathAdmissionSolutionUI={diagram,supplementary};
+})();
