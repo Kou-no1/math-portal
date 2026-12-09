@@ -4,6 +4,7 @@
  {id:"ratio",title:"比で分ける",preview:"A 2：B 3",grades:[5,6],tool:"線分図",desc:"比に対応する等しい長さを作る"},
  {id:"times",title:"何倍と合計（倍数算）",preview:"A 3倍：B 1倍",grades:[3,4,5,6],tool:"線分図",desc:"1つ分の長さをそろえて倍を表す"}
  ];
+ techniques.push(...[{"id":"crane","title":"つるかめ算の面積図","preview":"▥ ＋ ▥","grades":[4,5,6],"tool":"面積図","desc":"全体の匹数と足の数を長方形で表す"},{"id":"travel","title":"速さのダイヤグラム","preview":"↗ × ↘","grades":[5,6],"tool":"ダイヤグラム","desc":"時間と位置のグラフに2人の動きを描く"},{"id":"cases","title":"場合の数の樹形図","preview":"枝 → 枝 → 枝","grades":[4,5,6],"tool":"樹形図","desc":"選択肢を枝にして、重複や抜けを防ぐ"}]);
  const examTopics=[
  {id:"sumdiff",title:"和差算",preview:"合計と差",tool:"線分図"},
  {id:"ratio",title:"比・比例配分",preview:"2：3",tool:"線分図"},
@@ -15,12 +16,35 @@
  {id:"cases",title:"場合の数",preview:"3×4×2",tool:"樹形図・積"},
  {id:"salt",title:"食塩水の濃度",preview:"200g × 8%",tool:"割合・保存量"}
  ];
+ examTopics.push(...[{"id":"passage","title":"通過算","preview":"列車の長さ＋橋の長さ","tool":"距離・速さ・時間"},{"id":"age","title":"年齢算","preview":"年齢差は一定","tool":"線分図・表"},{"id":"equivalent","title":"相当算","preview":"残りは全体の何分のいくつ","tool":"割合・逆算"}]);
  const levels=["basic","standard","advanced"];
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
  function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
  const fmt=x=>String(Math.round(x*1000)/1000);
+ function additionalQuestion(id,i,level){
+ const l=["basic","standard","advanced"].indexOf(level);let prompt,answer,unit,hints,steps,values;
+ if(id==="passage"){
+  const speed=15+5*(i%4)+5*l,t=8+i+l*3,dist=speed*t;
+  if(l===0){prompt="長さ"+dist+"mの列車が秒速"+speed+"mで電柱の前を通過します。先頭が電柱に着いてから最後尾が通り過ぎるまで何秒？";answer=t;hints=["電柱は点として考える。","先頭が進む距離は列車1本分。"];steps=["進む距離は列車の長さ "+dist+"m。",dist+"÷"+speed+"＝"+t+"秒。"];values={mode:"pole",speed,t,train:dist,bridge:0}}
+  else if(l===1){const train=60+10*(i%4),bridge=dist-train;prompt="長さ"+train+"mの列車が秒速"+speed+"mで長さ"+bridge+"mの橋を通過します。先頭が橋に入ってから最後尾が出るまで何秒？";answer=t;hints=["最後尾まで橋を出る必要がある。","列車の長さと橋の長さを足そう。"];steps=[train+"＋"+bridge+"＝"+dist+"m。",dist+"÷"+speed+"＝"+t+"秒。"];values={mode:"bridge",speed,t,train,bridge}}
+  else{const otherSpeed=10+5*(i%3),sum=speed+otherSpeed,tt=6+i,all=sum*tt,train=100+10*(i%5),other=all-train;prompt="長さ"+train+"m・秒速"+speed+"mの列車と、長さ"+other+"m・秒速"+otherSpeed+"mの列車が反対方向に走っています。先頭同士がすれ違ってから最後尾同士がすれ違うまで何秒？";answer=tt;hints=["2つの列車の長さを足す。","反対方向なので速さも足す。"];steps=[train+"＋"+other+"＝"+all+"m。",speed+"＋"+otherSpeed+"＝"+sum+"m/秒。",all+"÷"+sum+"＝"+tt+"秒。"];values={mode:"opposite",speed,otherSpeed,train,other}}
+  unit="秒";
+ }else if(id==="age"){
+  const child=7+i%5,k=l===0?3:2;
+  if(l!==1){const t=3+i%6,parent=k*(child+t)-t;prompt="今、子は"+child+"歳、親は"+parent+"歳です。何年後に親の年齢が子の"+k+"倍になりますか？";answer=t;hints=["何年たっても2人の年齢差は同じ。","差を"+(k-1)+"でわると、そのときの子の年齢。"];steps=["年齢差："+parent+"−"+child+"＝"+(parent-child)+"歳。","そのときの子："+(parent-child)+"÷"+(k-1)+"＝"+(child+t)+"歳。",(child+t)+"−"+child+"＝"+t+"年後。"];values={mode:"future",child,parent,k}}
+  else{const t=2+i%4,childNow=12+i%4,ratio=4,parent=ratio*(childNow-t)+t;prompt="今、子は"+childNow+"歳、親は"+parent+"歳です。何年前に親の年齢が子の"+ratio+"倍でしたか？";answer=t;hints=["年齢差は昔も今も同じ。","差を"+(ratio-1)+"でわると、そのときの子の年齢。"];steps=["年齢差："+parent+"−"+childNow+"＝"+(parent-child)+"歳。","当時の子："+(parent-child)+"÷"+(ratio-1)+"＝"+(childNow-t)+"歳。",childNow+"−"+(childNow-t)+"＝"+t+"年前。"];values={mode:"past",child:childNow,parent,k:ratio}}
+  unit="年";
+ }else if(id==="equivalent"){
+  const d=3+i%5,a=1+i%(d-1),k=6+i+l*4;
+  if(l===0){const total=d*k,remaining=(d-a)*k;prompt="本の全体の"+a+"/"+d+"を読み、残りが"+remaining+"ページです。本は全部で何ページ？";answer=total;hints=["残りは全体の"+(d-a)+"/"+d+"。","残りを残りの割合でわろう。"];steps=["残りの割合：1−"+a+"/"+d+"＝"+(d-a)+"/"+d+"。",remaining+"÷"+(d-a)+"/"+d+"（分数でわる）＝"+total+"ページ。"];values={mode:"one",d,a,remaining}}
+  else{const e=2+i%3,b=1,total=d*e*k,remaining=(d-a)*(e-b)*k;prompt="本の全体の"+a+"/"+d+"を読み、次に残りの"+b+"/"+e+"を読みました。まだ"+remaining+"ページ残っています。全部で何ページ？";answer=total;hints=["2回目は全体ではなく、1回目の残りを基準にする。","残りの割合は "+(d-a)+"/"+d+" × "+(e-b)+"/"+e+"。"];steps=["1回目の残り："+(d-a)+"/"+d+"。","最後の残り："+(d-a)+"/"+d+" × "+(e-b)+"/"+e+"。",remaining+"÷（"+(d-a)+"/"+d+" × "+(e-b)+"/"+e+"）＝"+total+"ページ。"];values={mode:"two",d,a,e,b,remaining}}
+  unit="ページ";
+ }else throw RangeError("topic");
+ return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
+}
  function question(id,i,level="basic"){
   if(!examTopics.some(t=>t.id===id)||!integer(i,0,9)||!levels.includes(level))throw RangeError("question");
+  if(["passage","age","equivalent"].includes(id))return additionalQuestion(id,i,level);
   const l=levels.indexOf(level);let prompt,answer,unit,hints,steps,values,diagram=null;
   if(id==="sumdiff"){
    const b=12+(i+1)*3+l*10,d=4+i+l*3,a=b+d,total=a+b;
@@ -76,5 +100,6 @@
  {id:"electric",title:"消費電力と利用時間を考える",domain:"電気・数量モデル",intro:"同じ明るさの照明を比較します。この問題では、消費電力量(Wh)＝消費電力(W)×利用時間(時間)とします。表は計算用の仮想条件です。",headers:["照明","消費電力 (W)","1日の利用時間 (時間)"],rows:[["A",40,5],["B",10,5],["C",8,5]],questions:[{prompt:"Aを1日に使うと何Wh？",answer:"200",explanation:"40×5＝200Wh。"},{"prompt":"AからCに交換すると、1日あたり何Wh減る？",answer:"160",explanation:"Aは200Wh、Cは8×5＝40Wh。差は160Wh。"},{"prompt":"電力量を減らす方法を、器具を交換する方法と交換しない方法の2つで提案し、式を使って説明しよう。",sample:"同じ明るさで消費電力の小さい照明に替える。また、必要のないとき消して利用時間を短くする。電力量は消費電力×利用時間なので、どちらかを減らせば小さくなる。",rubric:["消費電力の小さい器具への交換を示す","利用時間を減らす工夫を示す","電力量＝消費電力×利用時間と関連づける"]}]},
  {id:"rain",title:"雨水タンクの使い方を計画する",domain:"算数・環境・資料活用",intro:"学校の花だんに使う雨水を、容量100Lのタンクにためます。初めに20L入っています。各日の朝に表の量が流入し、満水を超える分はあふれます。その日の午後に表の量を使う計画です。雨以外の増減はありません。",headers:["日","流入 (L)","使用予定 (L)"],rows:[["月",35,15],["火",50,20],["水",40,30]],questions:[{prompt:"月曜日の使用後、タンクに何L残る？",answer:"40",explanation:"20＋35−15＝40L。"},{"prompt":"水曜日の朝、流入時に何Lあふれる？",answer:"10",explanation:"火曜終了は40＋50−20＝70L、水曜朝は70＋40＝110L。容量100Lなので10Lあふれる。"},{"prompt":"木曜日に60L流入する予報が出た。あふれを減らすには水曜の使用後、木曜の流入前にどのような工夫ができるか。必要な空き容量を計算して説明しよう。",sample:"水曜の流入後は満水の100Lなので、使用後は100−30＝70L。空きは30Lで60L入れるには30L足りない。木曜朝までに30L以上を別容器に移すか、必要な用途で使い、空きを60L以上にする。",rubric:["水曜終了70L、空き30Lを算出","不足する空き30Lを算出","30L以上を有効利用または安全に別容器へ移す提案"]}]}
  ];
+ cases.push(...[{"id":"pendulum","title":"振り子の長さと周期","domain":"物理・実験と比例でない関係","intro":"おもりを同じにし、振れ幅を小さくして、振り子の長さを変えました。表は20往復にかかった時間の仮想データです。同じ位置から同じ振れ幅で離したとします。","headers":["振り子の長さ (cm)","20往復の時間 (秒)"],"rows":[[25,20],[50,28.4],[100,40]],"chart":{"kind":"bar","xLabel":"長さ (cm)","yLabel":"20往復の時間 (秒)","series":[{"label":"時間","column":1}],"max":50},"questions":[{"prompt":"100cmの振り子は1往復に何秒かかる？","answer":"2","explanation":"40÷20＝2秒。"},{"prompt":"長さを25cmから100cmにすると、1往復の時間は何倍？","answer":"2","explanation":"20往復の時間の比は40÷20＝2。長さは4倍でも周期は2倍。"},{"prompt":"長さだけを変えたときの結果を、具体的な数値を使って説明しよう。さらに、比較を公平にするためにそろえる条件を1つ挙げよう。","sample":"25cmで20秒、100cmで40秒なので、長さを4倍にすると20往復の時間は2倍になった。振れ幅をそろえる。","rubric":["25cmと100cmなど長さの数値を示す","対応する時間を比較して長さと時間の関係を説明","振れ幅・おもりなど長さ以外の条件をそろえる"]}]},{"id":"shadow","title":"太陽の高さと影の長さ","domain":"地学・時系列のグラフ","intro":"晴れた日の同じ場所で、垂直に立てた高さ100cmの棒の影を測りました。表は仮想の観測値です。棒の傾きや地面の傾きはないものとします。","headers":["観測時刻 (時)","影の長さ (cm)"],"rows":[[9,125],[11,75],[13,65],[15,100]],"chart":{"kind":"line","xLabel":"観測時刻 (時)","yLabel":"影の長さ (cm)","series":[{"label":"影","column":1}],"max":150},"questions":[{"prompt":"観測した4時刻のうち、影が最も短い時の長さは何cm？","answer":"65","explanation":"表・グラフで最小の値は13時の65cm。"},{"prompt":"9時から13時までに影の長さは何cm短くなった？","answer":"60","explanation":"125−65＝60cm。"},{"prompt":"観測した時刻の中では、太陽が最も高かったと考えられるのは何時か。根拠を示し、実際に最も高くなる時刻をより細かく調べる方法を説明しよう。","sample":"13時。棒の影が65cmで観測した中で最も短いから。真の最短時刻は4回だけの観測では分からないので、11〜15時の間を例えば10分間隔で同じ棒を測る。","rubric":["観測した4時刻では13時と述べる","65cmが最短で、太陽が高いと影が短い関係を説明","より短い間隔で同じ条件の測定を提案する"]}]},{"id":"sediment","title":"流水の速さと粒の移動","domain":"地学・流水・実験条件","intro":"同じ水路に、れき50g、砂100g、細かい泥50gを置き、水を同じ時間流す実験を想定します。毎回新しい同量の試料に取り替え、流速だけを変えます。表は流された粒の重さの仮想測定値です。","headers":["流速 (cm/秒)","れき (g)","砂 (g)","泥 (g)"],"rows":[[2,0,5,20],[5,0,25,40],[10,5,60,45]],"chart":{"kind":"bar","xLabel":"流速 (cm/秒)","yLabel":"流された重さ (g)","series":[{"label":"れき","column":1},{"label":"砂","column":2},{"label":"泥","column":3}],"max":100},"questions":[{"prompt":"流速5cm/秒では合計何gの粒が流された？","answer":"65","explanation":"0＋25＋40＝65g。"},{"prompt":"流速10cm/秒で流された合計は、2cm/秒の場合より何g多い？","answer":"85","explanation":"10cm/秒では5＋60＋45＝110g。2cm/秒では25g。110−25＝85g。"},{"prompt":"流速5cm/秒で砂と泥の流されやすさを比べよう。最初の試料の量が異なることに気を付け、割合を示して説明しよう。","sample":"砂は25/100＝25%、泥は40/50＝80%流された。同じ流速のこの条件では泥の方が流された割合が高い。","rubric":["砂の割合25%を求める","泥の割合80%を求める","元の量が異なるので割合で比較し、この実験条件内で結論を述べる"]}]},{"id":"germination","title":"発芽の条件を比較する","domain":"生物・条件制御・割合","intro":"同じ種類の種40粒ずつを用い、光などその他の条件をそろえて1週間観察したとします。表は説明用の仮想結果です。「空気が少ない」は酸素が十分に届かない条件を意味します。","headers":["条件","水","空気","温度 (℃)","発芽数 (粒)"],"rows":[["A","あり","十分",20,36],["B","なし","十分",20,0],["C","あり","少ない",20,4],["D","あり","十分",5,8]],"chart":{"kind":"bar","xLabel":"条件","yLabel":"発芽数 (粒)","series":[{"label":"発芽数","column":4}],"max":40},"questions":[{"prompt":"条件Aの発芽率は何%？","answer":"90","explanation":"36÷40×100＝90%。"},{"prompt":"条件AとDでは発芽数に何粒の差がある？","answer":"28","explanation":"36−8＝28粒。"},{"prompt":"水が発芽に関係しているかを調べるには、どの2条件を比べるとよいか。条件と測定結果を根拠に説明しよう。","sample":"AとBを比べる。どちらも空気が十分で20℃、水の有無だけが違う。Aは36粒、Bは0粒発芽したので、この条件では水が発芽に関係すると考えられる。","rubric":["AとBを選ぶ","水以外の条件が同じと述べる","36粒と0粒を根拠に水との関係を説明"]}]}]);
  return {techniques,examTopics,levels,question,emptyDrawing,setLength,toggleMark,checkDrawing,drawingGeometry,parseAnswer,correct,cases};
 });

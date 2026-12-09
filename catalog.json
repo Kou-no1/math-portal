@@ -2518,9 +2518,44 @@
           ],
           "tool": "線分図",
           "desc": "1つ分の長さをそろえて倍を表す"
+        },
+        {
+          "id": "crane",
+          "title": "つるかめ算の面積図",
+          "preview": "▥ ＋ ▥",
+          "grades": [
+            4,
+            5,
+            6
+          ],
+          "tool": "面積図",
+          "desc": "全体の匹数と足の数を長方形で表す"
+        },
+        {
+          "id": "travel",
+          "title": "速さのダイヤグラム",
+          "preview": "↗ × ↘",
+          "grades": [
+            5,
+            6
+          ],
+          "tool": "ダイヤグラム",
+          "desc": "時間と位置のグラフに2人の動きを描く"
+        },
+        {
+          "id": "cases",
+          "title": "場合の数の樹形図",
+          "preview": "枝 → 枝 → 枝",
+          "grades": [
+            4,
+            5,
+            6
+          ],
+          "tool": "樹形図",
+          "desc": "選択肢を枝にして、重複や抜けを防ぐ"
         }
       ],
-      "conditions": 90
+      "conditions": 180
     },
     "exam": {
       "url": "./admissions/#exam",
@@ -2578,9 +2613,27 @@
           "title": "食塩水の濃度",
           "preview": "200g × 8%",
           "tool": "割合・保存量"
+        },
+        {
+          "id": "passage",
+          "title": "通過算",
+          "preview": "列車の長さ＋橋の長さ",
+          "tool": "距離・速さ・時間"
+        },
+        {
+          "id": "age",
+          "title": "年齢算",
+          "preview": "年齢差は一定",
+          "tool": "線分図・表"
+        },
+        {
+          "id": "equivalent",
+          "title": "相当算",
+          "preview": "残りは全体の何分のいくつ",
+          "tool": "割合・逆算"
         }
       ],
-      "conditions": 270,
+      "conditions": 360,
       "levels": [
         "basic",
         "standard",
@@ -2608,7 +2661,7 @@
         },
         {
           "id": "cooling",
-          "title": "保冷方法を比べて提案する",
+          "title": "保温方法を比べて提案する",
           "domain": "熱・データ比較",
           "questionCount": 3,
           "dataStatus": "original-simulated",
@@ -2637,6 +2690,42 @@
           "questionCount": 3,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "pendulum",
+          "title": "振り子の長さと周期",
+          "domain": "物理・実験と比例でない関係",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "bar"
+        },
+        {
+          "id": "shadow",
+          "title": "太陽の高さと影の長さ",
+          "domain": "地学・時系列のグラフ",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "line"
+        },
+        {
+          "id": "sediment",
+          "title": "流水の速さと粒の移動",
+          "domain": "地学・流水・実験条件",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "bar"
+        },
+        {
+          "id": "germination",
+          "title": "発芽の条件を比較する",
+          "domain": "生物・条件制御・割合",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "bar"
         }
       ],
       "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
