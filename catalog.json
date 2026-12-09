@@ -2937,6 +2937,26 @@
           "materialCount": 2,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "insect-survey",
+          "title": "校庭の昆虫観察を公平に比べる",
+          "domain": "生物・観察・割合・比較条件",
+          "category": "biology",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "school-shade-plan",
+          "title": "校庭の地面の温度を下げる計画",
+          "domain": "数理・環境・熱・条件の比較",
+          "category": "environment",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
         }
       ],
       "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
@@ -2977,8 +2997,8 @@
         }
       ],
       "solutionBook": "./admissions/answers.html?mode=science",
-      "writtenAnswerNotes": 19,
-      "multiSourceSets": 9,
+      "writtenAnswerNotes": 21,
+      "multiSourceSets": 11,
       "categories": [
         {
           "id": "physics",
