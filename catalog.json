@@ -3228,6 +3228,37 @@
       "record": "session-only, no existing science record update",
       "normReferenced": false,
       "reviewStatus": "teacher-review-pending"
+    },
+    "learningPacks": {
+      "version": "P1",
+      "url": "./admissions/learning-pack.html",
+      "packs": [
+        {
+          "id": "diagram",
+          "units": 8,
+          "questions": 24
+        },
+        {
+          "id": "special",
+          "units": 5,
+          "questions": 15
+        },
+        {
+          "id": "science",
+          "units": 5,
+          "questions": 20
+        }
+      ],
+      "parts": [
+        "questions",
+        "solutions",
+        "guide"
+      ],
+      "originalSource": "existing-original-problems",
+      "recording": "none",
+      "publication": "draft",
+      "reviewStatus": "teacher-review-pending",
+      "sales": "not-approved"
     }
   }
 }
