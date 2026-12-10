@@ -86,7 +86,7 @@ function route(focus=false){
  $("grade-guide-root").hidden=type!=="grade";for(const g of document.querySelectorAll("[data-grade-guide]"))g.hidden=type!=="grade"||g.dataset.gradeGuide!==value;
  showPreferredGrade();
  refreshMarks();
- if(isHome){showRecent();if(focus)moveFocus($("home-heading"));return}
+ if(isHome){showRecent();if(value){const section=$(value),heading=section?.querySelector("h2");if(focus&&heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true})}section?.scrollIntoView({block:"start"})}else if(focus)moveFocus($("home-heading"));return}
  if(type==="map"){if(focus)moveFocus($("map-heading"));return}
  if(type==="path"){
   const panel=panels.find(p=>p.dataset.pathPanel===value);const share=new URL(location.href);share.search="";share.hash="path-"+value;$("share-url").value=share.href;$("copy-status").textContent="";

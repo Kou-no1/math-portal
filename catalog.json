@@ -3540,7 +3540,8 @@
         "parts": [
           "questions",
           "hints",
-          "answers"
+          "answers",
+          "guide"
         ]
       },
       "science": {
@@ -3592,5 +3593,76 @@
         }
       }
     }
+  },
+  "homePurpose": {
+    "version": "V3",
+    "groups": [
+      {
+        "id": "home-find",
+        "title": "単元名・内容から探す",
+        "links": []
+      },
+      {
+        "id": "home-basics",
+        "title": "基礎から学び直す",
+        "links": [
+          "./ability/",
+          "./foundation/",
+          "#map",
+          "./lab/",
+          "./review/",
+          "./story/",
+          "./progress/"
+        ]
+      },
+      {
+        "id": "home-geometry",
+        "title": "図形を強くする",
+        "links": [
+          "./admissions/geometry-route.html",
+          "./admissions/geometry-builder.html",
+          "./admissions/solid-thinking.html",
+          "./admissions/spatial-advanced.html",
+          "./admissions/geometry-check.html"
+        ]
+      },
+      {
+        "id": "home-reasoning",
+        "title": "数・規則・論理",
+        "links": [
+          "./admissions/number-route.html",
+          "./admissions/reasoning.html",
+          "./admissions/reasoning.html?mode=review"
+        ]
+      },
+      {
+        "id": "home-exams",
+        "title": "受験に挑戦する",
+        "links": [
+          "./admissions/#technique",
+          "./admissions/strategy.html",
+          "./admissions/#exam",
+          "./admissions/#science",
+          "./admissions/reasoning.html?mode=science",
+          "./admissions/plan.html",
+          "./admissions/challenge.html",
+          "./admissions/mock.html",
+          "./admissions/science-exam.html"
+        ]
+      },
+      {
+        "id": "home-paper",
+        "title": "プリントで練習する",
+        "links": [
+          "./print/",
+          "./admissions/reasoning.html?mode=print&pack=review",
+          "./admissions/learning-pack.html"
+        ]
+      }
+    ],
+    "legacyDirectEntries": 24,
+    "newDirectEntries": 3,
+    "gradeFirst": true,
+    "status": "development-candidate"
   }
 }

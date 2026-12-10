@@ -24,6 +24,7 @@ function reviewFigure(q){const v=M.reviewVisual(q);if(!v)return null;
  if(v.type==="grid"){const g=v.grid;return diagram({kind:g.x===undefined?"path":"via",values:g.x===undefined?{a:g.w,k:g.h-1}:g})}
  const d=E("figure",undefined,"nrx-diagram nrx-review-figure");d.dataset.visualType=v.type;d.append(E("figcaption",v.caption));
  if(v.type==="table")d.append(table(v.rows));
+ else if(v.type==="regions"){const x=E("div",undefined,"nrx-paper-regions");for(const item of v.items)x.append(E("span",item,"nrx-paper-segment"));d.append(x)}
  else if(v.type==="strip"){const x=E("div",undefined,"nrx-paper-strip");v.items.forEach((item,i)=>{if(i)x.append(E("span","→","nrx-paper-arrow"));x.append(E("span",item,"nrx-paper-segment"))});d.append(x)}
  else if(v.type==="frame"||v.type==="pattern"){const x=E("div",undefined,v.type==="frame"?"nrx-paper-frame":"nrx-pattern");for(const c of v.cells){const n=E("span",String(c));if(c!=="")n.classList.add("filled");x.append(n)}d.append(x)}
  else if(v.type==="ratio"){for(const row of v.rows){const line=E("div",undefined,"nrx-paper-ratio"),blocks=E("div",undefined,"nrx-blocks");line.append(E("strong",row.label));for(let i=0;i<row.count;i++)blocks.append(E("span","", "filled"));line.append(blocks);d.append(line)}}

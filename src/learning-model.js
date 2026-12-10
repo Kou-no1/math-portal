@@ -4,6 +4,7 @@
   if(/^grade-[1-6]$/.test(h))return {type:"grade",value:h.slice(6)};
   if(h.startsWith("topic-")&&topicIds.includes(h.slice(6)))return {type:"topic",value:h.slice(6)};
   if(h==="map")return {type:"map",value:""};
+  if(["home-find","home-basics","home-geometry","home-reasoning","home-exams","home-paper"].includes(h))return {type:"home",value:h};
   if(h.startsWith("path-")&&pathIds.includes(h.slice(5)))return {type:"path",value:h.slice(5)};
   if(h.startsWith("search=")){try{const value=decodeURIComponent(h.slice(7)).trim().slice(0,80);if(value)return {type:"search",value}}catch{}}
   return {type:"home",value:""};

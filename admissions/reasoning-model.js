@@ -136,10 +136,10 @@ function reviewVisual(q){
  case "sumdiff":{const d=fixed?(t?v.c:v.d):v.b,total=fixed?(t?v.n:v.a):2*v.n+v.b;return {type:"bars",caption:"同じ部分と差（模式図・縮尺なし）",delta:d,total}}
  case "divisor":{const n=fixed?(t?v.d:v.n):v.x;if(!fixed){let a=0,x=n;while(x%2===0){a++;x/=2}return table("素因数分解 "+n+"＝2の"+a+"乗×3",[["素因数","指数を選ぶ範囲","選び方の数"],["2","0〜"+a,"□"],["3","0〜1","□"]])}return table("余りなく分けられる候補を調べる",[["1段／1班の個数",...((t?seq(8).slice(1):seq(4)).map(String))],["割り切れる？",...(t?seq(7):seq(4)).map(()=>"□")]])}
  case "lcm":{const a=fixed?(t?v.x:v.a):v.a,b=fixed?(t?v.y:v.c):v.b;return table("倍数を順に並べる",[["数","1倍","2倍","3倍","4倍","…"],[a,a,a*2,"□","□","…"],[b,b,b*2,"□","□","…"]])}
- case "sequence":{const a=fixed?(t?v.c:v.a):v.a,d=fixed?v.d:v.b;return table("隣り合う項の関係",[["番号","1","2","3",t?v.n:fixed?"次":v.k+5],["数",a,a+d,a+2*d,"□"]])}
+ case "sequence":{const a=fixed?(t?v.c:v.a):v.a,d=fixed?v.d:v.b;if(fixed&&!t)return table("隣り合う数の差を考える",[["番号","1","2","3"],["数",a,a+d,a+2*d]]);return table("隣り合う項の関係",[["番号","1","2","3",t?v.n:v.k+5],["数",a,a+d,a+2*d,"□"]])}
  case "cycle":{const n=t?v.m:v.a,start=t?v.start:1;return {type:"pattern",caption:"繰り返す1周期（左から順）",cells:seq(n).map(i=>(start+i-2)%n+1)}}
  case "pair":{const a=t?v.x:v.a,b=t?v.y:fixed?v.c:v.b;return table("組合せを表で数える（×は選べない）",[["A＼B",...seq(b).map(String)],...seq(a).map(i=>[String.fromCharCode(64+i),...seq(b).map(j=>t&&i===1&&j===1?"×":"□")])])}
- case "union":return fixed?(t?table("全体と重なりを区別する",[["音楽全体","科学全体","少なくとも一方"],[v.x,v.y,v.n],["両方","□",""]]):strip("重ならない3つの領域",["Aだけ "+v.a,"両方 "+v.d,"Bだけ "+v.c])):table("2つの集まりと共通部分",[["A全体","B全体","両方"],[v.n,v.n+v.b,v.a]]);
+ case "union":return fixed?(t?table("全体と重なりを区別する",[["音楽全体","科学全体","少なくとも一方"],[v.x,v.y,v.n],["両方","□",""]]):{type:"regions",caption:"重ならない3つの領域",items:["Aだけ "+v.a,"両方 "+v.d,"Bだけ "+v.c]}):table("2つの集まりと共通部分",[["A全体","B全体","両方"],[v.n,v.n+v.b,v.a]]);
  case "order":return fixed?(t?strip("同じ本人を両側から数える",["前から "+v.x+"番目","本人","後ろから "+v.y+"番目"]):strip("前と後ろの人数",[v.a+"人","A（1人）",v.c+"人"])):strip("列を5つの部分に分ける",[v.a+"人","A",v.b+"人","B",v.k+"人"]);
  case "path":return {type:"grid",caption:"右と上だけに進む格子",grid:fixed?q.reviewGrid:{w:v.a,h:v.k+1}};
  default:return null;
