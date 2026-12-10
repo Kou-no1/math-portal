@@ -3351,6 +3351,30 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending",
       "normReferenced": false
+    },
+    "geometryBuilder": {
+      "version": "G1",
+      "url": "./admissions/geometry-builder.html",
+      "topics": [
+        "l-three",
+        "same-height",
+        "parallel-bands",
+        "trapezoid-diagonals"
+      ],
+      "conditions": 80,
+      "numericFields": 300,
+      "construction": "two-endpoint-segments",
+      "ranges": [
+        "small",
+        "large"
+      ],
+      "support": [
+        "guide",
+        "independent"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
     }
   }
 }
