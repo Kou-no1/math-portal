@@ -3375,6 +3375,47 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending",
       "normReferenced": false
+    },
+    "solidThinking": {
+      "version": "V1",
+      "url": "./admissions/solid-thinking.html",
+      "topics": [
+        "stacks",
+        "three-views",
+        "cross-holes",
+        "sections"
+      ],
+      "conditions": 80,
+      "numericFields": 260,
+      "constructionConditions": 20,
+      "views": [
+        "iso",
+        "top",
+        "front",
+        "right"
+      ],
+      "rotationAngles": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "sectionAxes": [
+        "z",
+        "x",
+        "y"
+      ],
+      "ranges": [
+        "small",
+        "large"
+      ],
+      "support": [
+        "guide",
+        "predict"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
     }
   }
 }
