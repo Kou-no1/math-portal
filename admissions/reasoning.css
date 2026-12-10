@@ -41,3 +41,17 @@
  .nrx-paper-page .nrx-paper-footer{break-before:avoid;margin:4px 0 0}
  .nrx-paper-page-guide .nrx-paper-guide{font-size:11pt;line-height:1.5}
 }
+
+/* NRP1.1 page fit fix: keep the full grid and writing space, use horizontal room. */
+.nrx-paper-path-work{display:grid;gap:8px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+.nrx-paper-path-work .nrx-paper-response{min-width:0}
+.nrx-paper-path-work .nrx-diagram{min-width:0}
+@media screen and (max-width:550px){.nrx-paper-path-work{grid-template-columns:1fr}}
+@media print{
+ .nrx-paper-path-work{grid-template-columns:58mm minmax(0,1fr);gap:4mm;align-items:start}
+ .nrx-paper-path-work .nrx-diagram{margin:3px 0;padding:3px}
+ .nrx-paper-path-work .nrx-diagram svg{width:100%;max-width:52mm;max-height:60mm;height:auto}
+ .nrx-paper-path-work .nrx-paper-response{min-width:0}
+ .nrx-paper-path-work .nrx-writing-label{margin-top:4px}
+ .nrx-paper-page[data-paper-kind="path"][data-paper-page-index="1"]:not(.nrx-paper-page-questions) .nrx-diagram svg{width:100%;max-width:52mm;max-height:36mm;height:auto}
+}

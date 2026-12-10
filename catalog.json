@@ -3600,7 +3600,15 @@
             "completeSetPages": 84,
             "totalPagesBothSets": 168,
             "physicalPageCheck": "pdftotext-page-marker-and-question-ids",
-            "visualReview": "pending"
+            "visualReview": "pending",
+            "pathLayout": "side-by-side-diagram-and-workspace-for-base-and-variant",
+            "lastFailedAudit": {
+              "run": 48551521270,
+              "book": "A-questions",
+              "expected": 24,
+              "actual": 25,
+              "cause": "path-first-page-split"
+            }
           }
         }
       }
