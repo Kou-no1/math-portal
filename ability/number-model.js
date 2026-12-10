@@ -2,7 +2,7 @@
 "use strict";
 const specs={"N02":["多い方と差を見つける","同じ数ずつペアを作ろう"],"N03":["並べ替えて数を確かめる","広げても、ものの数は変わるかな？"],"N08":["移動の前後で全部の数と差を比べる","片方からもう片方へ移そう"],"N16":["移動したあとの両方の数を考える","移すと、どちらが増えてどちらが減る？"],"N17":["2つの皿を同じ数にする","全部の数を変えずに、同じ数にしよう"]},ids=Object.keys(specs),levels=["small","large"],modes=["guide","predict"];
 const range=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
-function random(seed){let x=seed>>>0;return n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*n)}}
+function random(seed){let x=seed>>>0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);x=(x^(x>>>16))>>>0;return n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*n)}}
 function make(id,level,seed){
  if(!ids.includes(id)||!levels.includes(level)||!range(seed,1,4294967295))throw RangeError("number lab settings");
  const r=random(seed),large=level==="large",min=large?5:1,max=large?12:6,draw=()=>min+r(max-min+1);
@@ -13,6 +13,8 @@ function make(id,level,seed){
  const target={a:a-dir*k,b:b+dir*k};
  return {id,level,seed,a,b,k,dir,target,total:a+b};
 }
+function signature(q){return [q.id,q.level,q.a,q.b,q.k,q.dir].join(":")}
+function nextSeed(id,level,seed,previous){if(!ids.includes(id)||!levels.includes(level)||!range(seed,1,4294967295))throw RangeError("number lab settings");let n=seed;for(let i=0;i<128;i++){n=n===4294967295?1:n+1;if(!previous||signature(make(id,level,n))!==signature(previous))return n}return n}
 const side=(a,b)=>a===b?"same":a>b?"left":"right";
 const sideChoices=[["left","左"],["right","右"],["same","同じ"]];
 const dirChoices=[["right","左から右へ"],["left","右から左へ"]];
@@ -39,5 +41,5 @@ function result(q,answers){const fs=fields(q),details=fs.map(f=>({key:f.key,answ
 function explanation(q){const {a,b,k,dir,target,total}=q;switch(q.id){case "N02":return a+"こ と "+b+"こを 1つずつ ペアにすると、ちがいは "+Math.abs(a-b)+"こ。";case "N03":return "ならべ方だけを 変えたよ。増やしたり 減らしたり していないから、"+a+"このまま。";case "N08":return a+"＋"+b+"＝"+total+"。移したあとも "+target.a+"＋"+target.b+"＝"+total+"。ちがいは "+Math.abs(target.a-target.b)+"こ。";case "N16":return (dir===1?"左から右":"右から左")+"へ "+k+"こ 移したので、左は "+target.a+"こ、右は "+target.b+"こ。";case "N17":return "ちがいは "+Math.abs(a-b)+"こ。1こ 移すたびに ちがいが 2こ 小さくなるから、"+k+"こ 移すと "+target.a+"こずつになる。"}}
 function prompt(q){if(q.id==="N08"||q.id==="N16")return (q.dir===1?"左から右":"右から左")+"へ "+q.k+"こ 移すよ。";return specs[q.id][1]}
 const supports={N02:"1つずつ ペアにすると、ペアに なれないものが ちがいだよ。",N03:"ならべ方を変えても、1つも 増やしたり 減らしたり しないよ。",N08:"移す前と後の、両方の皿の数を 合わせてみよう。",N16:"移すと、出す皿は1こ減り、受け取る皿は1こ増えるよ。",N17:"多い方から 少ない方へ 1こずつ。ちがいは いくつ 小さくなるかな？"};
-return {ids,levels,modes,specs,make,fields,initial,act,result,explanation,prompt,supports};
+return {ids,levels,modes,specs,make,nextSeed,signature,fields,initial,act,result,explanation,prompt,supports};
 });
