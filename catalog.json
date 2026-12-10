@@ -3460,6 +3460,28 @@
       "recording": "none",
       "gating": false,
       "reviewStatus": "teacher-review-pending"
+    },
+    "geometryCheck": {
+      "version": "GC1",
+      "url": "./admissions/geometry-check.html",
+      "forms": [
+        "A",
+        "B"
+      ],
+      "perForm": 12,
+      "conditions": 24,
+      "newNumericConditions": 22,
+      "reusedNetConditions": 2,
+      "groups": 6,
+      "modes": {
+        "all": 12,
+        "plane": 7,
+        "solid": 5
+      },
+      "recording": "none",
+      "normReferenced": false,
+      "equated": false,
+      "reviewStatus": "teacher-review-pending"
     }
   }
 }
