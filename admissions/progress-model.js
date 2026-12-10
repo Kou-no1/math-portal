@@ -2,11 +2,11 @@
  const KEY="math-portal:v1:admissions-progress";
  const statuses=["independent","assisted","review","unanswered"];
  const groups=[
- {label:"数と規則・論理",ids:["divisors","remainders","sequence","cases","ordering","venn"]},
+ {label:"数と規則・論理",ids:["divisors","remainders","sequence","cases","ordering","venn","multiple-count","grouped-sequence","lattice-path"]},
  {label:"数量関係と特殊算",ids:["sumdiff","times","ratio","reverse-line","equivalent","crane","age","salt","profit","salt-mix"]},
  {label:"速さ・仕事",ids:["travel","passage","work","stream","clock-angle","newton"]},
- {label:"平面図形",ids:["auxiliary","similarity","area-ratio","sliding-area","rotation-path"]},
- {label:"立体・体積",ids:["painted-cube","prism-cut","water-level"]}
+ {label:"平面図形",ids:["auxiliary","similarity","area-ratio","sliding-area","rotation-path","similarity-area","trapezoid-cross"]},
+ {label:"立体・体積",ids:["painted-cube","prism-cut","water-level","tunnel-volume"]}
  ];
  const mathIds=new Set(M.examTopics.flatMap(t=>M.levels.flatMap(l=>Array.from({length:10},(_,i)=>t.id+":"+l+":"+i))));
  const techIds=new Set(M.techniques.flatMap(t=>M.levels.flatMap(l=>Array.from({length:10},(_,i)=>t.id+":"+l+":"+i))));

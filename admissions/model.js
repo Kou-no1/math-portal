@@ -23,6 +23,7 @@
  techniques.push({"id":"reverse-line","title":"二重数直線をつくる","preview":"量と割合をそろえる","grades":[5,6],"tool":"数直線","desc":"1の位置と分かっている量の位置を設定して全体を逆算"});
  examTopics.push(...[{"id":"reverse-line","title":"数直線で割合を逆算","preview":"0 ━●━ 1","tool":"二重数直線"},{"id":"sliding-area","title":"図形の移動と重なり","preview":"▭ → ▭","tool":"共通部分・面積"},{"id":"rotation-path","title":"回転する点の道のり","preview":"● ↻","tool":"円・中心角"},{"id":"prism-cut","title":"立体の切断と体積","preview":"直方体 → 三角柱","tool":"断面・底面積"},{"id":"water-level","title":"水そうの水位変化","preview":"水位 ↑","tool":"体積保存・底面積"}]);
  examTopics.push(...[{"id":"stream","title":"流水算","preview":"船の速さ ± 流れ","tool":"速さ・和差算"},{"id":"clock-angle","title":"時計算","preview":"長針6°・短針0.5°","tool":"角度・相対速度"},{"id":"newton","title":"ニュートン算","preview":"増える量と減る量","tool":"差・仕事算"},{"id":"profit","title":"損益算","preview":"原価 → 定価 → 売価","tool":"割合・逆算"},{"id":"salt-mix","title":"食塩水の混合・濃縮","preview":"食塩の量を保つ","tool":"割合・質量保存"}]);
+ examTopics.push(...[{"id":"multiple-count","title":"倍数の個数と重なり","preview":"共通の倍数を一度だけ","tool":"最小公倍数・集合"},{"id":"grouped-sequence","title":"群数列と積み上げ","preview":"1｜1,2｜1,2,3…","tool":"三角数・累計・逆算"},{"id":"lattice-path","title":"格子の最短経路","preview":"→ ↑　経由・通行不可","tool":"場合の数・表"},{"id":"similarity-area","title":"相似の面積比・逆算","preview":"長さ比 p:q → 面積比 p²:q²","tool":"相似・面積差"},{"id":"trapezoid-cross","title":"台形の対角線と面積比","preview":"4つの三角形を比較","tool":"相似・共通の高さ"},{"id":"tunnel-volume","title":"立体の交差する穴と体積","preview":"2方向の穴・重複","tool":"体積・重なり・逆算"}]);
  const levels=["basic","standard","advanced"];
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
  function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
@@ -189,8 +190,60 @@
  }else throw RangeError("special topic");
  return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
  }
+ function advancedQuestion(id,i,level){
+ const l=levels.indexOf(level),fraction=(a,b)=>{const g=gcd(Math.abs(a),b);return b/g===1?String(a/g):a/g+"/"+b/g},tri=n=>n*(n+1)/2;
+ let prompt,answer,unit,hints,steps,values;
+ if(id==="multiple-count"){
+  const [a,b]=[[3,5],[4,6],[5,7],[6,8],[4,9],[6,10],[7,9],[8,12],[9,10],[10,15]][i],lo=l===0?1:11+3*i,hi=120+17*i+l*23,m=a*b/gcd(a,b),cnt=d=>Math.floor(hi/d)-Math.floor((lo-1)/d),A=cnt(a),B=cnt(b),C=cnt(m),N=hi-lo+1,union=A+B-C;
+  const common=lo+"以上"+hi+"以下の整数について考えます。";
+  if(l===0){prompt=common+a+"の倍数または"+b+"の倍数（両方の倍数も含む）は何個ありますか。";answer=union;hints=["両方の倍数は2回数えられる。","最小公倍数を求め、重複を1回分引こう。"];steps=[a+"の倍数："+hi+"÷"+a+"の商で"+A+"個。"+b+"の倍数は"+B+"個。","最小公倍数は"+m+"。両方の倍数は"+C+"個。",A+"＋"+B+"−"+C+"＝"+answer+"個。"]}
+  else if(l===1){prompt=common+a+"の倍数・"+b+"の倍数のうち、どちらか一方だけに当てはまる整数は何個ですか。";answer=A+B-2*C;hints=["下限より小さい倍数を除く。","両方の倍数は、どちらの個数からも除く。"];steps=[hi+"以下の倍数の個数から"+(lo-1)+"以下の倍数の個数を引く。",a+"の倍数"+A+"個、"+b+"の倍数"+B+"個、共通の"+m+"の倍数"+C+"個。","一方だけ："+A+"＋"+B+"−2×"+C+"＝"+answer+"個。"]}
+  else{prompt=common+a+"でも"+b+"でも割り切れない整数は何個ありますか。";answer=N-union;hints=["どちらかの倍数の個数を求めよう。","範囲全体の個数は最大−最小＋1。"];steps=["範囲の個数："+hi+"−"+lo+"＋1＝"+N+"個。",a+"の倍数"+A+"個、"+b+"の倍数"+B+"個、共通の倍数"+C+"個。","どちらかの倍数："+A+"＋"+B+"−"+C+"＝"+union+"個。",N+"−"+union+"＝"+answer+"個。"]}
+  unit="個";values={mode:l,a,b,lo,hi,m,A,B,C,N,union};
+ }else if(id==="grouped-sequence"){
+  const k=5+i,r=2+i%3,previous=tri(k-1),end=tri(k),n=previous+r,groupSum=tri(k);
+  const base="第1組は「1」、第2組は「1, 2」、第3組は「1, 2, 3」のように、第k組には1からkまでの整数を小さい順に並べます。組を順番につないで1本の数列を作ります。";
+  if(l===0){prompt=base+" 第"+k+"組の最後の数は、数列全体の何番目ですか（最初を1番目とする）。";answer=end;unit="番目";hints=["各組に入っている数の個数に注目。","1＋2＋…＋"+k+"を求める。"];steps=["第"+k+"組までの個数は1＋2＋…＋"+k+"。","最初と最後を組にすると、全体は"+k+"×"+(k+1)+"÷2＝"+end+"個。"]}
+  else if(l===1){prompt=base+" 数列全体の第"+n+"番目の数は何ですか。";answer=r;unit="";hints=["各組の最後までの個数を順に調べる。","前の組の最後の番号を引けば、その組の何番目か分かる。"];steps=["第"+(k-1)+"組まで："+(k-1)+"×"+k+"÷2＝"+previous+"個。","第"+k+"組まで："+k+"×"+(k+1)+"÷2＝"+end+"個。",previous+"＜"+n+"≦"+end+"なので第"+k+"組の"+(n-previous)+"番目。","第"+k+"組は1から順に並ぶので答えは"+r+"。"]}
+  else{prompt=base+" 数列の最初から第"+n+"番目までの数をすべて足すといくつですか。";const sums=Array.from({length:k-1},(_,j)=>tri(j+1)),full=sums.reduce((a,b)=>a+b,0);answer=full+tri(r);unit="";hints=["個数の累計から、最後まで含む組と途中までの組を区別する。","各組の中の数の合計を求めてから、組の合計を足す。"];steps=["第"+(k-1)+"組まで"+previous+"個、第"+k+"組の"+r+"個目までで"+n+"個。","各組の和："+sums.join("＋")+"＝"+full+"。","最後の組からは1〜"+r+"の和 "+tri(r)+"を加える。",full+"＋"+tri(r)+"＝"+answer+"。"]}
+  values={mode:l,k,r,previous,end,n,groupSum};
+ }else if(id==="lattice-path"){
+  const w=4+i%5,h=3+Math.floor(i/5),px=1+i%3,py=1+i%2;
+  const choose=(n,r)=>{let x=1;for(let j=1;j<=r;j++)x=x*(n-j+1)/j;return Math.round(x)};
+  const full=choose(w+h,w),before=choose(px+py,px),after=choose(w-px+h-py,w-px),through=before*after;
+  const base="横"+w+"マス、縦"+h+"マスの長方形の方眼があります。左下の点Sから右上の点Gまで、格子線に沿って最短で進みます。右か上に1マスずつ進むものとします。";
+  if(l===0){prompt=base+" 経路は全部で何通りありますか。";answer=full;hints=["右へ進む回数と上へ進む回数は決まっている。","全部の移動のうち、上へ進む位置を選ぶ。"];steps=["右"+w+"回、上"+h+"回、計"+(w+h)+"回。","上へ進む"+h+"回の位置を選ぶと、残りは右への移動。",Array.from({length:h},(_,j)=>w+h-j).join("×")+"÷("+Array.from({length:h},(_,j)=>j+1).join("×")+")＝"+full+"通り。"]}
+  else{const common=base+" Sから右へ"+px+"マス、上へ"+py+"マスの位置に点Pがあります。";if(l===1){prompt=common+" Pを通る最短経路は何通りありますか。";answer=through;hints=["SからP、PからGを別々に考える。","2つの区間の経路数をかける。"];steps=["SからP：右"+px+"回、上"+py+"回なので"+before+"通り。","PからG：右"+(w-px)+"回、上"+(h-py)+"回なので"+after+"通り。",before+"×"+after+"＝"+through+"通り。"]}
+   else{prompt=common+" Pを通らない最短経路は何通りありますか。";answer=full-through;hints=["すべての経路数と、Pを通る経路数に分ける。","Pを通る経路は2区間の経路数の積。"];steps=["制限なしの最短経路は、右"+w+"回、上"+h+"回の並べ方で"+full+"通り。","SからPは"+before+"通り、PからGは"+after+"通り。","Pを通る経路は"+through+"通り。",full+"−"+through+"＝"+answer+"通り。"]}}
+  unit="通り";values={mode:l,w,h,px,py,full,before,after,through};
+ }else if(id==="similarity-area"){
+  const p=2+i%4,q=p+2+Math.floor(i/4),k=3+i,s=p*p*k,L=q*q*k,d=L-s;
+  const base="大小2つの相似な図形の対応する辺の長さの比は、小：大＝"+p+"："+q+"です。";
+  if(l===0){prompt=base+" 小さい図形の面積は"+s+"cm²です。大きい図形の面積は何cm²ですか。";answer=L;hints=["面積は長さ×長さで変化する。","面積比は"+p+"²："+q+"²。"];steps=["面積比："+p*p+"："+q*q+"。","面積比の1つ分："+s+"÷"+p*p+"＝"+k+"。","大きい図形："+q*q+"×"+k+"＝"+L+"cm²。"]}
+  else if(l===1){prompt=base+" 大きい図形の面積は"+L+"cm²です。大小の面積の差は何cm²ですか。";answer=d;hints=["長さの比の2乗が面積比。","大きい面積から小さい面積を引く。"];steps=["面積比："+p*p+"："+q*q+"。","面積比の1つ分："+L+"÷"+q*q+"＝"+k+"。","差の比："+q*q+"−"+p*p+"＝"+(q*q-p*p)+"。",(q*q-p*p)+"×"+k+"＝"+d+"cm²。"]}
+  else{prompt=base+" 大小の面積の差が"+d+"cm²です。小さい図形の面積は何cm²ですか。";answer=s;hints=["面積の差は、面積比の差に対応する。","差の面積から比の1つ分を求める。"];steps=["面積比："+p*p+"："+q*q+"。","差の比："+q*q+"−"+p*p+"＝"+(q*q-p*p)+"。","比の1つ分："+d+"÷"+(q*q-p*p)+"＝"+k+"。","小さい面積："+p*p+"×"+k+"＝"+s+"cm²。"]}
+  unit="cm²";values={mode:l,p,q,k,s,L,d};
+ }else if(id==="trapezoid-cross"){
+  const p=2+i%4,q=p+2+Math.floor(i/4),k=2+i,H=2*(p+q)*k,top=p*p*k,bottom=q*q*k,side=p*q*k,total=(p+q)*(p+q)*k;
+  const base="台形ABCDでABとDCは平行、ABが短い底辺です。対角線ACとBDの交点をOとします。";
+  if(l===0){prompt=base+" AB＝"+p+"cm、DC＝"+q+"cm、高さ"+H+"cmです。三角形ABOの面積は何cm²ですか。";answer=top;hints=["△ABOと△CDOは相似。","2つの三角形の高さの比もAB：DC。"];steps=["AB：DC＝"+p+"："+q+"なので、OからABまでの高さは"+H+"×"+p+"÷"+(p+q)+"＝"+(2*p*k)+"cm。","△ABO："+p+"×"+(2*p*k)+"÷2＝"+top+"cm²。"]}
+  else if(l===1){prompt=base+" AB：DC＝"+p+"："+q+"、台形全体の面積は"+total+"cm²です。三角形AODの面積は何cm²ですか。";answer=side;hints=["対角線でできる4つの三角形の面積比を考える。","△ABO：△AOD：△CDO：△BOC＝p²：pq：q²：pq。"];steps=["△ABOと△CDOは相似。面積比は"+p*p+"："+q*q+"。","△ABOと△AODはAOに対する高さの比がBO：DO＝"+p+"："+q+"なので、面積比は"+p+"："+q+"。","4つの面積比は"+p*p+"："+p*q+"："+q*q+"："+p*q+"、比の合計は"+(p+q)*(p+q)+"。","1つ分："+total+"÷"+(p+q)*(p+q)+"＝"+k+"。△AOD："+p*q+"×"+k+"＝"+side+"cm²。"]}
+  else{prompt=base+" AB：DC＝"+p+"："+q+"、三角形CDOの面積は三角形ABOより"+(bottom-top)+"cm²大きいです。台形ABCD全体の面積は何cm²ですか。";answer=total;hints=["相似な上下の三角形の面積比の差を使う。","左右の三角形も含む4つの面積比を求めよう。"];steps=["△ABO：△CDO＝"+p*p+"："+q*q+"。","比の差"+(q*q-p*p)+"が"+(bottom-top)+"cm²なので比の1つ分は"+k+"cm²。","左右の三角形はそれぞれ"+p*q+"つ分。上下と合わせて"+(p+q)*(p+q)+"つ分。",k+"×"+(p+q)*(p+q)+"＝"+total+"cm²。"]}
+  unit="cm²";values={mode:l,p,q,k,H,top,bottom,side,total};
+ }else if(id==="tunnel-volume"){
+  const W=8+i,D=6+i%4,H=5+i%3,a=2+i%3,b=2+i%2,c=2+i%2,full=W*D*H,hole1=W*b*c,hole2=D*a*c,overlap=a*b*c,removed=l===0?hole1:hole1+hole2-overlap,left=full-removed;
+  const base="横"+W+"cm、奥行き"+D+"cm、高さ"+H+"cmの直方体があります。左右に貫通する直方体の穴Aは、前から1cmの位置を起点に奥行き方向へ幅"+b+"cmあり、底から1cm上に下端があります。";
+  if(l===0){prompt=base+" 穴の高さは"+c+"cmです。穴をあけた後の体積は何cm³ですか。";answer=left;hints=["穴Aは横方向に端から端まで貫通する。","全体から穴の体積を引く。"];steps=["全体："+W+"×"+D+"×"+H+"＝"+full+"cm³。","穴A："+W+"×"+b+"×"+c+"＝"+hole1+"cm³。",full+"−"+hole1+"＝"+left+"cm³。"]}
+  else{const common=base+" さらに、前後に貫通する直方体の穴Bを、左から1cmの位置を起点に横方向へ幅"+a+"cmで、穴Aと同じ下端・高さになるようにあけます。";
+   if(l===1){prompt=common+" 2つの穴の高さは"+c+"cmです。残った立体の体積は何cm³ですか。";answer=left;hints=["穴Aと穴Bの重なる直方体を考える。","2つの穴の体積の和から重なりを引く。"];steps=["穴A："+W+"×"+b+"×"+c+"＝"+hole1+"cm³、穴B："+D+"×"+a+"×"+c+"＝"+hole2+"cm³。","共通部分："+a+"×"+b+"×"+c+"＝"+overlap+"cm³。","除いた体積："+hole1+"＋"+hole2+"−"+overlap+"＝"+removed+"cm³。",full+"−"+removed+"＝"+left+"cm³。"]}
+   else{prompt=common+" 2つの穴をあけた後に残った体積は"+left+"cm³です。穴の共通の高さは何cmですか。";answer=c;hints=["全体から残った体積を引いて、穴全体の体積を求める。","上から見た穴の重なりを含まない面積で割る。"];steps=["除いた体積："+full+"−"+left+"＝"+removed+"cm³。","上から見た穴全体："+W+"×"+b+"＋"+D+"×"+a+"−"+a+"×"+b+"＝"+(W*b+D*a-a*b)+"cm²。",removed+"÷"+(W*b+D*a-a*b)+"＝"+c+"cm。"]}}
+  unit=l===2?"cm":"cm³";values={mode:l,W,D,H,a,b,c,full,hole1,hole2,overlap,removed,left};
+ }else throw RangeError("advanced topic");
+ return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
+ }
  function question(id,i,level="basic"){
   if(!examTopics.some(t=>t.id===id)||!integer(i,0,9)||!levels.includes(level))throw RangeError("question");
+  if(["multiple-count","grouped-sequence","lattice-path","similarity-area","trapezoid-cross","tunnel-volume"].includes(id))return advancedQuestion(id,i,level);
   if(["stream","clock-angle","newton","profit","salt-mix"].includes(id))return specialQuestion(id,i,level);
   if(["reverse-line","sliding-area","rotation-path","prism-cut","water-level"].includes(id))return spatialQuestion(id,i,level);
   if(["divisors","remainders","painted-cube","ordering","venn"].includes(id))return newQuestion(id,i,level);

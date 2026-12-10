@@ -2762,9 +2762,45 @@
           "title": "食塩水の混合・濃縮",
           "preview": "食塩の量を保つ",
           "tool": "割合・質量保存"
+        },
+        {
+          "id": "multiple-count",
+          "title": "倍数の個数と重なり",
+          "preview": "共通の倍数を一度だけ",
+          "tool": "最小公倍数・集合"
+        },
+        {
+          "id": "grouped-sequence",
+          "title": "群数列と積み上げ",
+          "preview": "1｜1,2｜1,2,3…",
+          "tool": "三角数・累計・逆算"
+        },
+        {
+          "id": "lattice-path",
+          "title": "格子の最短経路",
+          "preview": "→ ↑　経由・通行不可",
+          "tool": "場合の数・表"
+        },
+        {
+          "id": "similarity-area",
+          "title": "相似の面積比・逆算",
+          "preview": "長さ比 p:q → 面積比 p²:q²",
+          "tool": "相似・面積差"
+        },
+        {
+          "id": "trapezoid-cross",
+          "title": "台形の対角線と面積比",
+          "preview": "4つの三角形を比較",
+          "tool": "相似・共通の高さ"
+        },
+        {
+          "id": "tunnel-volume",
+          "title": "立体の交差する穴と体積",
+          "preview": "2方向の穴・重複",
+          "tool": "体積・重なり・逆算"
         }
       ],
-      "conditions": 900,
+      "conditions": 1080,
       "levels": [
         "basic",
         "standard",
@@ -2772,13 +2808,13 @@
       ],
       "solutionBook": "./admissions/answers.html",
       "explanationCoverage": {
-        "answer": 900,
-        "steps": 900,
-        "alternativeOrViewpoint": 900,
-        "verification": 900,
-        "diagramTopics": 17,
+        "answer": 1080,
+        "steps": 1080,
+        "alternativeOrViewpoint": 1080,
+        "verification": 1080,
+        "diagramTopics": 21,
         "reviewStatus": "teacher-review-pending",
-        "tableTopics": 5
+        "tableTopics": 8
       }
     },
     "science": {
@@ -3106,8 +3142,8 @@
     "normReferenced": false,
     "challenge": {
       "url": "./admissions/challenge.html",
-      "mixedTopics": 30,
-      "mixedConditions": 900,
+      "mixedTopics": 36,
+      "mixedConditions": 1080,
       "originalCompoundQuestions": 18,
       "counts": {
         "mixed": [
@@ -3130,7 +3166,7 @@
       "storageKey": "math-portal:v1:admissions-progress",
       "optIn": true,
       "stores": "latest-category-only",
-      "mathTopics": 30,
+      "mathTopics": 36,
       "techniques": 8,
       "scienceSets": 26,
       "compoundQuestions": 18,

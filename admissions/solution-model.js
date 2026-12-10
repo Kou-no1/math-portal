@@ -57,6 +57,33 @@
     else if(v.mode===1){const lowParts=v.q-v.target,highParts=v.target-v.p,high=v.total*highParts/(lowParts+highParts),low=v.total-high;set("濃度の差の比を利用する（てんびんの考え方）。",["目標より薄い差は"+highParts+"、濃い差は"+lowParts+"。差と重さの積がつり合う。","薄い方：濃い方＝"+lowParts+"："+highParts+"。濃い方は "+v.total+"×"+highParts+"÷"+(lowParts+highParts)+"＝"+high+"g。"],"食塩 "+(low*v.p+high*v.q)/100+"g ÷ "+v.total+"g ×100＝"+v.target+"%。",high);table={headers:["食塩水","全体(g)","食塩(g)"],rows:[["薄い方",low,low*v.p/100],["濃い方",high,high*v.q/100],["混合後",v.total,v.total*v.target/100]]}}
     else{const initialPct=(v.p+v.q)/2,remain=2*v.m*initialPct/v.target,r=2*v.m-remain;set("食塩の質量が一定なら、濃度と全体の重さは反比例する。",["混合したときの濃度は "+initialPct+"%。濃度を"+v.target+"%にするので全体の重さは"+frac(2*(v.p+v.q),4*v.target)+"倍（混合前ではなく混合後を基準）。","残る重さ："+2*v.m+"×"+initialPct+"÷"+v.target+"＝"+remain+"g。蒸発する量："+2*v.m+"−"+remain+"＝"+r+"g。"],"残った食塩 "+v.salt+"g ÷ "+remain+"g ×100＝"+v.target+"%。",r);table={headers:["状態","食塩水(g)","食塩(g)"],rows:[["混合直後",2*v.m,v.salt],["濃縮後",remain,v.salt],["変化",(-r),0]]}}
     break}
+   case "multiple-count":{
+    let onlyA=0,onlyB=0,both=0,neither=0;for(let n=v.lo;n<=v.hi;n++){const a=n%v.a===0,b=n%v.b===0;if(a&&b)both++;else if(a)onlyA++;else if(b)onlyB++;else neither++}
+    const r=v.mode===0?onlyA+onlyB+both:v.mode===1?onlyA+onlyB:neither;
+    set("範囲を4つの重ならない集合に分ける。",["各整数を"+v.a+"だけ、"+v.b+"だけ、両方、どちらでもないに分類する。","分類した個数は順に"+onlyA+"、"+onlyB+"、"+both+"、"+neither+"。指定された区分を合わせると"+r+"個。"],[onlyA,onlyB,both,neither].join("＋")+"＝"+v.N+"個。範囲全体と一致する。",r);
+    table={headers:["区分","個数"],rows:[[v.a+"だけ",onlyA],[v.b+"だけ",onlyB],["両方",both],["どちらでもない",neither]]};break}
+   case "grouped-sequence":{
+    const arr=[],rows=[];for(let g=1;g<=v.k;g++){const before=arr.length;for(let x=1;x<=g;x++)arr.push(x);rows.push([g,g,before+1,arr.length,g*(g+1)/2])}
+    const r=v.mode===0?arr.length:v.mode===1?arr[v.n-1]:arr.slice(0,v.n).reduce((a,b)=>a+b,0);
+    const alt=v.mode===0?["1組ずつ並べた個数を順に加える。","累計は"+rows.map(x=>x[3]).join("、")+"。第"+v.k+"組の最後は"+r+"番目。"]:v.mode===1?["組ごとの最後の番号を表にする。",v.n+"は"+(v.previous+1)+"〜"+v.end+"の範囲にある。","その組の初めから数えると"+r+"番目なので、書かれた数も"+r+"。"]:["数を実際に並べる代わりに、各数が何回現れるか数える。","完全な"+(v.k-1)+"組に数jは"+v.k+"−j回現れ、最後の途中の組で1〜"+v.r+"が1回ずつ増える。","出現回数×その数を足すと"+r+"。"];
+    set("組の個数、番号、組の中の数の和を区別する。",alt,"第"+v.k+"組の番号は"+(v.previous+1)+"〜"+v.end+"。"+(v.mode===2?"最初の"+v.n+"個の数を順に足しても"+r+"になる。":"累計と組の範囲が一致する。"),r);
+    table={headers:["組","個数","初めの番号","最後の番号","組の和"],rows};break}
+   case "lattice-path":{
+    const count=(block,required)=>{const ways=Array.from({length:v.h+1},()=>Array(v.w+1).fill(0));for(let y=0;y<=v.h;y++)for(let x=0;x<=v.w;x++){if(block&&x===v.px&&y===v.py)continue;if(x===0&&y===0)ways[y][x]=1;else ways[y][x]=(x?ways[y][x-1]:0)+(y?ways[y-1][x]:0)}return ways};
+    const all=count(false),avoid=count(true),r=v.mode===0?all[v.h][v.w]:v.mode===1?all[v.h][v.w]-avoid[v.h][v.w]:avoid[v.h][v.w];
+    set("各格子点へ来る方法は、左と下から来る経路数の和になる。",["Sに1と書き、左と下の数を足しながら格子点を埋める。",v.mode===0?"Gの数は"+r+"通り。":"Pを通れない場合はPを0として同様に数えると"+avoid[v.h][v.w]+"通り。",v.mode===1?"全体"+all[v.h][v.w]+"−Pを通らない"+avoid[v.h][v.w]+"＝"+r+"通り。":"求める経路数は"+r+"通り。"],"制限なし"+all[v.h][v.w]+"通り＝P経由"+(all[v.h][v.w]-avoid[v.h][v.w])+"通り＋Pを通らない"+avoid[v.h][v.w]+"通り。",r);
+    table={headers:["条件","経路数"],rows:[["すべて",all[v.h][v.w]],["Pを通る",all[v.h][v.w]-avoid[v.h][v.w]],["Pを通らない",avoid[v.h][v.w]]]};break}
+   case "similarity-area":{
+    const pp=v.p*v.p,qq=v.q*v.q,ratio=qq/pp,s=v.mode===0?v.s:v.mode===1?v.L/ratio:v.d/(ratio-1),L=s*ratio,r=v.mode===0?L:v.mode===1?L-s:s;
+    set("長さの倍率を2回かけると面積の倍率になる。",["大きい図形は小さい図形の長さの"+frac(v.q,v.p)+"倍。面積では"+frac(qq,pp)+"倍になる。",v.mode===0?v.s+"×"+frac(qq,pp)+"＝"+fmt(r)+"cm²。":v.mode===1?"小さい図形は"+v.L+"×"+frac(pp,qq)+"＝"+fmt(s)+"cm²。差は"+fmt(r)+"cm²。":"差は小さい面積の"+frac(qq-pp,pp)+"倍。"+v.d+"÷("+frac(qq-pp,pp)+")＝"+fmt(r)+"cm²。"],"小さい面積"+fmt(s)+"、大きい面積"+fmt(L)+"、差"+fmt(L-s)+"cm²。比は"+pp+"："+qq+"。",fmt(r));break}
+   case "trapezoid-cross":{
+    const {p,q}=v,pp=p*p,qq=q*q;
+    if(v.mode===0){const distance=v.H*q/(p+q),total=(p+q)*v.H/2,bottom=q*distance/2,side=p*distance/2,r=total-bottom-2*side;set("全体から下側と左右の三角形を引く。",["OからDCまでの高さは"+v.H+"×"+q+"÷"+(p+q)+"＝"+distance+"cm。","△CDOは"+bottom+"cm²。△AODと△BOCはそれぞれ"+side+"cm²。","台形全体"+total+"−"+bottom+"−2×"+side+"＝"+r+"cm²。"],r+"＋"+bottom+"＋"+side+"＋"+side+"＝"+total+"cm²。",r)}
+    else{const k=v.mode===1?v.total/((p+q)*(p+q)):(v.bottom-v.top)/(qq-pp),top=pp*k,bottom=qq*k,side=p*q*k,total=top+bottom+2*side,r=v.mode===1?side:total;set("面積比を台形全体の面積の分配として考える。",v.mode===1?["△ABDは台形全体の"+frac(p,p+q)+"なので"+v.total+"×"+p+"÷"+(p+q)+"＝"+(top+side)+"cm²。","△ABOと△AODの比は"+p+"："+q+"。△AODは"+(top+side)+"×"+q+"÷"+(p+q)+"＝"+side+"cm²。"]:["上下の面積の差から△ABOは"+top+"cm²、△CDOは"+bottom+"cm²。","△AODはAOを共通の底辺として△ABOの"+frac(q,p)+"倍、"+top+"×"+q+"÷"+p+"＝"+side+"cm²。","4つの面積を足すと"+total+"cm²。"],"上"+top+"＋下"+bottom+"＋左"+side+"＋右"+side+"＝"+total+"cm²。上下の面積比と一致する。",r)}
+    break}
+   case "tunnel-volume":{
+    const {W,D,H,a,b,c}=v,base=v.mode===0?W*b:W*b+(D-b)*a,solidLayer=W*D,unremoved=solidLayer-base,removed=base*c,left=solidLayer*(H-c)+unremoved*c,r=v.mode===2?(v.full-v.left)/base:left;
+    set("穴のある高さの層と穴のない高さの層に分ける。",["穴を含む層の上から見た面積は"+(W*b)+"cm²"+(v.mode===0?"。":"に、重なりを除いた穴Bの"+(D-b)*a+"cm²を足して"+base+"cm²。"),v.mode===2?"全体と残りの差"+(v.full-v.left)+"cm³を穴の面積"+base+"cm²で割ると高さ"+r+"cm。":"穴のない層は"+solidLayer+"×"+(H-c)+"＝"+solidLayer*(H-c)+"cm³、穴のある層の残りは"+unremoved+"×"+c+"＝"+unremoved*c+"cm³。","全体の体積は"+v.full+"cm³、残り"+left+"cm³。"],"除いた"+removed+"cm³＋残った"+left+"cm³＝"+v.full+"cm³。",r);break}
    default:throw RangeError("missing solution "+t);
   }
   return {method,alternate,check,result,...(table?{table}:{})};

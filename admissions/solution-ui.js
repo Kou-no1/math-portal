@@ -25,6 +25,37 @@ function diagram(root,q,reveal){
   if(reveal){line(x+l,y+h-low,x+l,y+h,accent,2,"5 3");line(x+l,y,x+w,y,green,1,"4 3");line(x+w,y,x+w,y+h-low,green,1,"4 3");text(x+l/2,y+h*.55,v.w+"×"+v.H,12);text(x+(l+w)/2,y+h-low/2,(v.W-v.w)+"×"+v.h,12)}
   text(x+w/2,y+h+21,"全体 "+v.W+"cm");text(x-5,y+h/2,v.H+"cm",11,"end");if(v.mode!==0||reveal)text(x+l/2,y-9,v.w+"cm");if(v.mode===0&&!reveal){text(x+(l+w)/2,y+h-low-9,v.mw+"cm",11);text(x+l+8,y+(h-low)/2,v.mh+"cm",11,"start")}else text(x+w+5,y+h-low/2,v.mode===2&&!reveal?"？":v.h+"cm",11,"start");
   label="L字形、全体横"+v.W+"cm縦"+v.H+"cm。"+(reveal?"補助線で左右2つの長方形に分割。":"与えられた辺は問題文参照。");
+ }else if(t==="lattice-path"){
+  const k=Math.min(325/v.w,155/v.h),x=45,y=200,X=n=>x+n*k,Y=n=>y-n*k;
+  for(let i=0;i<=v.w;i++)line(X(i),Y(0),X(i),Y(v.h),"#7892ad",1);
+  for(let j=0;j<=v.h;j++)line(X(0),Y(j),X(v.w),Y(j),"#7892ad",1);
+  for(const [a,b,name] of [[0,0,"S"],[v.w,v.h,"G"],...(v.mode?[[v.px,v.py,"P"]]:[])]){s.append(svg("circle",{cx:X(a),cy:Y(b),r:4,fill:name==="P"?accent:ink}));text(X(a)+(name==="S"?-14:11),Y(b)-9,name,13)}
+  if(reveal){const ways=Array.from({length:v.h+1},()=>Array(v.w+1).fill(0));for(let j=0;j<=v.h;j++)for(let i=0;i<=v.w;i++){if(v.mode===2&&i===v.px&&j===v.py)continue;ways[j][i]=i===0&&j===0?1:(i?ways[j][i-1]:0)+(j?ways[j-1][i]:0)}if(v.mode!==1)for(let j=0;j<=v.h;j++)for(let i=0;i<=v.w;i++){if((i===0&&j===0)||(i===v.w&&j===v.h)||(v.mode&&i===v.px&&j===v.py))continue;text(X(i)+6,Y(j)-6,ways[j][i],9,"start")}text(210,232,"答え "+q.answer+"通り",13)}
+  else text(210,232,"右・上に1マスずつ",12);
+  label="横"+v.w+"マス、縦"+v.h+"マス。左下S、右上G。"+(v.mode?"点Pは右"+v.px+"、上"+v.py+"。":"")+(reveal?"答え"+q.answer+"通り。":"");
+ }else if(t==="similarity-area"){
+  const max=155,k=max/v.q,small=v.p*k;
+  rect(70,196-small,small,small,"#dbe9fa");rect(215,196-max,max,max,"#e8f0ff");
+  text(70+small/2,210,"小 "+v.p+"（比）",12);text(215+max/2,210,"大 "+v.q+"（比）",12);
+  const sl=reveal||v.mode===0?v.s+"cm²":"？",ll=reveal||v.mode===1?v.L+"cm²":"？";
+  text(70+small/2,196-small/2,sl,12);text(215+max/2,196-max/2,ll,12);if(reveal||v.mode===2)text(210,233,"面積差 "+v.d+"cm²",12);
+  label="面積比を示す正方形モデル。辺の比"+v.p+"："+v.q+"。実際の図形の形は指定されていない。"+(reveal?"小"+v.s+"、大"+v.L+"平方cm。":"");
+ }else if(t==="trapezoid-cross"){
+  const w=304,hh=150,baseX=58,y=191,topW=w*v.p/v.q,x1=baseX+(w-topW)/2,x2=x1+topW,topY=y-hh,ox=baseX+w/2,oy=topY+hh*v.p/(v.p+v.q);
+  if(reveal){poly([[x1,topY],[x2,topY],[ox,oy]],"#dbe9fa");poly([[baseX,y],[baseX+w,y],[ox,oy]],"#f5d69d");poly([[x1,topY],[baseX,y],[ox,oy]],"#e0f4e9");poly([[x2,topY],[baseX+w,y],[ox,oy]],"#e0f4e9")}else poly([[x1,topY],[x2,topY],[baseX+w,y],[baseX,y]],"#f6f9fc");
+  line(x1,topY,baseX+w,y);line(x2,topY,baseX,y);
+  for(const [x0,y0,n] of [[x1-8,topY-8,"A"],[x2+8,topY-8,"B"],[baseX+w+10,y+12,"C"],[baseX-10,y+12,"D"],[ox+11,oy-8,"O"]])text(x0,y0,n,12);
+  text(ox,25,v.mode===0?"AB "+v.p+"cm":"AB "+v.p+"（比）",12);text(ox,230,v.mode===0?"DC "+v.q+"cm":"DC "+v.q+"（比）",12);
+  if(reveal){text(ox,(topY*2+oy)/3,v.top,11);text(ox,(y*2+oy)/3,v.bottom,11);text((x1+baseX+ox)/3,(topY+y+oy)/3,v.side,11);text((x2+baseX+w+ox)/3,(topY+y+oy)/3,v.side,11)}
+  label="台形ABCD。ABとDCは平行。対角線の交点O。底辺比"+v.p+"："+v.q+"。"+(reveal?"上"+v.top+"、下"+v.bottom+"、左右各"+v.side+"平方cm。":"");
+ }else if(t==="tunnel-volume"){
+  const k=Math.min(290/v.W,145/v.D),x=65,y=44,W=v.W*k,D=v.D*k;
+  rect(x,y,W,D,"#f1f5f9");rect(x,y+D-(1+v.b)*k,W,v.b*k,"#dbe9fa");
+  if(v.mode){rect(x+k,y,v.a*k,D,"#f5d69d");rect(x+k,y+D-(1+v.b)*k,v.a*k,v.b*k,"#b9c5d4")}
+  text(x+W/2,25,"横 "+v.W+"cm",12);text(x+W+9,y+D/2,"奥行 "+v.D+"cm",11,"start");text(x+W/2,y+D-(1+v.b/2)*k+4,"A 幅"+v.b+"cm",11);
+  if(v.mode)text(x+k+v.a*k/2,y+13,"B",11);text(x+W/2,y+D+18,"上から見た図（穴のある高さの層）",12);
+  text(210,234,"高さ "+(v.mode===2&&!reveal?"？":v.c+"cm")+(reveal?" ／ 答え "+q.answer+q.unit:""),12);
+  label="直方体の穴のある層の平面図。穴Aは横方向に貫通、幅"+v.b+"cm。"+(v.mode?"穴Bは奥行き方向に貫通、幅"+v.a+"cm、交差部分あり。":"")+(reveal?"穴の高さ"+v.c+"cm。":"");
  }else if(!reveal){return false}
  else if(["sumdiff","ratio","times"].includes(t)){
   const a=v.a,b=v.b,scale=285/Math.max(a,b),x=36;
