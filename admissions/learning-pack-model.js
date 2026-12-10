@@ -15,5 +15,7 @@ return {code,title,topic,guide,items:levels.map((level,i)=>{const q=M.question(t
 });
 return {...p,version,units}
 }
-return {version,parts,packs,parsePack,parsePart,getPack};
+function normalizePaper(raw){if(typeof raw!=="string"||raw.length>32)return null;const s=raw.normalize("NFKC").trim().toUpperCase();return /^P1-[DAS]\d{2}(?:-[1-4])?$/.test(s)?s:null}
+function findPaper(raw){const id=normalizePaper(raw);if(!id)return null;for(const def of packs){const p=getPack(def.id);for(const u of p.units){const item=u.items.find(q=>q.id===id);if(u.code!==id&&!item)continue;const result={id,unit:u.code,pack:p.id,title:u.title,kind:p.kind,base:u.guide.base,sourceId:item?.sourceId||u.caseId||null};if(p.kind==="science")return {...result,href:u.href,item:item?{number:u.items.indexOf(item)+1}:null};return {...result,item:item?{number:u.items.indexOf(item)+1}:null,items:(item?[item]:u.items).map(q=>({id:q.id,sourceId:q.sourceId,levelLabel:q.levelLabel,href:q.href}))}}}return null}
+return {version,parts,packs,parsePack,parsePart,getPack,normalizePaper,findPaper};
 });

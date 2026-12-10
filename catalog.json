@@ -3258,7 +3258,16 @@
       "recording": "none",
       "publication": "draft",
       "reviewStatus": "teacher-review-pending",
-      "sales": "not-approved"
+      "sales": "not-approved",
+      "paperLookup": {
+        "url": "./admissions/paper.html",
+        "unitIds": 18,
+        "itemIds": 59,
+        "qr": "local-v5-L-preview",
+        "productionUrlApproved": false,
+        "sales": "not-approved",
+        "privacy": "no-recording"
+      }
     }
   }
 }
