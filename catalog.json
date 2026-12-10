@@ -3416,6 +3416,28 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending",
       "normReferenced": false
+    },
+    "spatialAdvanced": {
+      "version": "V2",
+      "url": "./admissions/spatial-advanced.html",
+      "cutTopics": [
+        "corner-cut",
+        "vertical-cut"
+      ],
+      "cutConditions": 40,
+      "cutNumericFields": 100,
+      "netTypes": 11,
+      "oppositeFaceConditions": 66,
+      "cornerFaceConditions": 264,
+      "conditions": 370,
+      "netSource": "existing-11-net-model",
+      "cutPlaneFamilies": [
+        "x+y+z=t",
+        "x+y=t"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
     }
   }
 }
