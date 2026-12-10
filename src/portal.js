@@ -111,6 +111,7 @@ $("copy-url").addEventListener("click",async()=>{
 });
 $("search-form").addEventListener("submit",e=>{e.preventDefault();const q=$("search-input").value.trim();const next=q?"#search="+encodeURIComponent(q):"#home";if(location.hash===next)route(true);else location.hash=next});
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"})});
+document.querySelectorAll("a[data-purpose]").forEach(a=>a.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const hash=a.getAttribute("href");if(location.hash===hash){e.preventDefault();route(true)}}));
 window.addEventListener("hashchange",()=>route(true));
 window.addEventListener("pageshow",()=>{if(!storageWarning){try{marks=M.parseMarks(localStorage.getItem(marksKey),validIds)}catch{storageWarning=true}}route()});
 window.addEventListener("storage",e=>{if(e.key===gradeKey||e.key===null){try{preferredGrade=M.parseGrade(localStorage.getItem(gradeKey))}catch{}showPreferredGrade()}if(e.key===marksKey||e.key===null){try{marks=M.parseMarks(localStorage.getItem(marksKey),validIds);storageWarning=false}catch{storageWarning=true}refreshMarks()}});
