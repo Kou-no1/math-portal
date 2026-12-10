@@ -145,5 +145,10 @@ function reviewVisual(q){
  default:return null;
  }
 }
-return {checkKinds,compoundKinds,groups,topics,question,check,compound,grade,lab,pathState,labCorrect,science,study,practiceSeeds,labFeedback,reviewPlan,reviewCandidates,reviewStatus,reviewGuide,reviewBook,reviewPaperLookup,reviewVisual};
+function reviewPrintPlan(sheet,part){
+ if(!sheet||!Array.isArray(sheet.entries)||sheet.entries.length!==3||!["questions","hints","answers","guide"].includes(part))throw RangeError("review print plan");
+ const pages=part==="guide"?[sheet.entries]:[sheet.entries.slice(0,2),sheet.entries.slice(2)];
+ return pages.map((entries,i)=>({id:sheet.id+"-P"+(i+1),sheetId:sheet.id,index:i+1,total:pages.length,part,entries}));
+}
+return {checkKinds,compoundKinds,groups,topics,question,check,compound,grade,lab,pathState,labCorrect,science,study,practiceSeeds,labFeedback,reviewPlan,reviewCandidates,reviewStatus,reviewGuide,reviewBook,reviewPaperLookup,reviewVisual,reviewPrintPlan};
 });

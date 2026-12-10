@@ -54,7 +54,7 @@ function print(){if(pack==="review"){printReview();return}if(pack==="compound")s
 const reviewNames={ten:"10のまとまり",reverse:"逆思考",ratio:"比",sumdiff:"和差算",divisor:"約数",lcm:"公倍数",sequence:"等差数列",cycle:"周期",pair:"組合せ",union:"集合",order:"順序",path:"最短経路"};
 
 function paperLink(sheet,entry){const a=E("a","この問題をアプリで開く","secondary");a.href="./reasoning.html?mode=review&reviewForm="+sheet.form+"&reviewKind="+sheet.kind+"&reviewStage="+entry.stage;return a}
-function paperHeader(sheet){const d=E("header",undefined,"nrx-paper-header");d.append(E("p","算数アタック！｜家庭学習パック・試作","nrx-paper-eyebrow"),E("h2",sheet.guide.title+" ／ セット"+sheet.form),E("p",sheet.id+"　・　"+({questions:"問題冊子",hints:"別冊ヒント",answers:"別冊解答",guide:"家庭用ガイド"}[part]),"nrx-paper-code"),E("p",sheet.guide.goal));return d}
+function paperHeader(sheet,layout){const d=E("header",undefined,"nrx-paper-header");d.append(E("p","算数アタック！｜家庭学習パック・試作","nrx-paper-eyebrow"),E("h2",sheet.guide.title+" ／ セット"+sheet.form),E("p",layout.id+"　・　"+({questions:"問題冊子",hints:"別冊ヒント",answers:"別冊解答",guide:"家庭用ガイド"}[part])+"　"+layout.index+"/"+layout.total,"nrx-paper-code"),E("p",sheet.guide.goal,"nrx-paper-goal"));return d}
 function paperGuide(sheet){const g=sheet.guide,d=E("section",undefined,"nrx-paper-guide");const path=E("div",undefined,"nrx-paper-flow");["基礎","類題","場面を変える"].forEach((x,i)=>{if(i)path.append(E("span","→"));path.append(E("strong",x))});d.append(E("h3","今日の学びの流れ"),path,E("p","最初は自分で考える時間を取り、必要なら別冊ヒントを1つずつ見せます。正誤だけでなく考え方を聞き、解答はあとで確認します。"),E("h3","家庭で試せる活動"),E("p",g.home),E("h3","声かけの例"),E("p","「"+g.prompt+"」"),E("h3","見ておきたいこと"),E("p",g.observe),E("h3","紙からアプリに戻る"),E("p","数・規則・論理 探究センター → 学び直し・定着確認 → セット"+sheet.form+" → "+g.title+"。問題IDで照合できます。"));for(const e of sheet.entries)d.append(E("p",e.label+"："+e.question.id));d.append(E("p","学習結果を能力・合否・長期定着の判定に使わないでください。支援が必要なときは、数や言葉を減らした具体物の活動に戻れます。"));return d}
 function printReview(){
  title("図解家庭学習パック","学び直しの3段階を、家庭・学校で使えるプリントに。問題・ヒント・解答・声かけガイドを別々に印刷できます。");
@@ -63,12 +63,14 @@ function printReview(){
  if(paperScope!=="all")controls.append(select(paperScope==="group"?M.groups.map((g,i)=>[M.checkKinds[i*2],g]):M.checkKinds.map(k=>[k,reviewNames[k]]),paperScope==="group"?M.checkKinds[Math.floor(M.checkKinds.indexOf(paperKind)/2)*2]:paperKind,x=>paperKind=x));
  controls.append(select([["questions","問題冊子"],["hints","別冊ヒント"],["answers","別冊解答"],["guide","家庭用ガイド"]],part,x=>part=x),B("印刷する",()=>window.print()));
  root.append(controls);const sheets=M.reviewBook(paperForm,paperScope,paperKind),book=E("section",undefined,"nrx-book nrx-review-book");book.id="nrx-book";book.append(E("p",sheets.length+"分野・"+sheets.length*3+"問｜"+(part==="guide"?"声かけ・具体物活動の案内":"同じ問題IDで照合"),"nrx-paper-summary"));
- for(const sheet of sheets){const page=E("section",undefined,"nrx-review-sheet");page.dataset.worksheetId=sheet.id;page.append(paperHeader(sheet));
+ for(const sheet of sheets){const section=E("section",undefined,"nrx-review-sheet");section.dataset.worksheetId=sheet.id;
+ for(const layout of M.reviewPrintPlan(sheet,part)){const page=E("section",undefined,"nrx-paper-page nrx-paper-page-"+part);page.dataset.paperPage=layout.id;page.dataset.paperPageIndex=String(layout.index);page.dataset.paperPart=part;page.append(paperHeader(sheet,layout));
  if(part==="guide")page.append(paperGuide(sheet));
- else for(const entry of sheet.entries){const q=entry.question,d=card(q);d.dataset.paperQuestion=q.id;d.dataset.paperStage=entry.stage;d.prepend(E("p",entry.label,"nrx-paper-stage"));if(part==="questions"){d.append(E("p","図・式・考え方を書こう","nrx-writing-label"));const field=E("div",undefined,"nrx-writing nrx-paper-write "+entry.stage);field.setAttribute("aria-label","考え方の記入方眼");d.append(field,E("p","答え：　　　　　　　　　"+(q.unit||"")))}
+ else for(const entry of layout.entries){const q=entry.question,d=card(q);d.dataset.paperQuestion=q.id;d.dataset.paperStage=entry.stage;d.prepend(E("p",entry.label,"nrx-paper-stage"));if(part==="questions"){d.append(E("p","図・式・考え方を書こう","nrx-writing-label"));const field=E("div",undefined,"nrx-writing nrx-paper-write "+entry.stage);field.setAttribute("aria-label","考え方の記入方眼");d.append(field,E("p","答え：　　　　　　　　　"+(q.unit||"")))}
  else if(part==="hints")M.study(q).hints.forEach((h,i)=>d.append(E("p","ヒント"+(i+1)+"："+h,"nrx-hint")));else d.append(explain(q));d.append(paperLink(sheet,entry));page.append(d)}
- if(part==="questions"){const reflection=E("div",undefined,"nrx-paper-reflect");reflection.append(E("strong","ふり返り"),E("p","□ 自分の言葉で説明した　□ ヒントを使った　□ もう一度試したい"),E("p","次に使えそうな考え方：　　　　　　　　　　　　　　　"));page.append(reflection)}
- page.append(E("p","セット"+sheet.form+"｜学び直し・定着確認 → "+sheet.guide.title+"｜問題IDで照合。販売・公開前の試作。","nrx-paper-footer"));book.append(page)}
+ if(part==="questions"&&layout.index===layout.total){const reflection=E("div",undefined,"nrx-paper-reflect");reflection.append(E("strong","ふり返り"),E("p","□ 自分の言葉で説明した　□ ヒントを使った　□ もう一度試したい"),E("p","次に使えそうな考え方："),E("div",undefined,"nrx-paper-reflect-lines"));page.append(reflection)}
+ page.append(E("p",layout.id+"｜セット"+sheet.form+"・"+sheet.guide.title+"｜問題IDで照合。販売・公開前の試作。","nrx-paper-footer"));section.append(page)}
+ book.append(section)}
  root.append(book)
 }
 function review(){

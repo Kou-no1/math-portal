@@ -65,5 +65,19 @@ jobs:
         run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
       - name: Install Chromium
         run: ./node_modules/.bin/playwright install --with-deps chromium
-      - name: Render all eight full review print books
+      - name: Install PDF tools and Japanese print fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils fonts-noto-cjk
+      - name: Render and inspect all eight full review print books
+        env:
+          NRP1_ARTIFACT_DIR: ${{ runner.temp }}/nrp1-print-review
         run: node --test tests/review-print-browser.mjs
+      - name: Keep PDF and grayscale visual-review assets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nrp1-print-review
+          path: ${{ runner.temp }}/nrp1-print-review
+          retention-days: 7
+          if-no-files-found: warn

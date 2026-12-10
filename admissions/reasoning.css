@@ -11,3 +11,33 @@
 @media print{.nrx-paper-summary{display:none}.nrx-review-sheet{border:none;border-radius:0;margin:0;padding:0;break-before:page}.nrx-review-sheet:first-of-type{break-before:auto}.nrx-review-sheet .nrx-card{break-inside:avoid;margin:6px 0;padding:7px}.nrx-paper-header{break-after:avoid;padding-bottom:4px}.nrx-paper-header h2{font-size:16pt;margin:2px 0}.nrx-paper-header p,.nrx-paper-footer{margin:4px 0;color:#111}.nrx-paper-stage{color:#111}.nrx-paper-segment,.nrx-paper-equal,.nrx-paper-difference,.nrx-paper-frame span,.nrx-paper-flow strong{color:#111;background:white;border-color:#555}.nrx-paper-frame{max-width:45mm}.nrx-paper-frame span.filled{background:white;color:#111}.nrx-paper-arrow{color:#111}.nrx-review-sheet .nrx-diagram{padding:5px;margin:5px 0}.nrx-review-sheet .nrx-diagram figcaption{font-size:10pt;margin-bottom:4px}.nrx-review-sheet .nrx-diagram svg{max-width:62mm}.nrx-review-sheet .nrx-table{overflow:visible}.nrx-review-sheet .nrx-table table{font-size:9.5pt}.nrx-review-sheet .nrx-table th,.nrx-review-sheet .nrx-table td{padding:3px}.nrx-paper-write{print-color-adjust:exact;-webkit-print-color-adjust:exact}.nrx-paper-reflect{break-inside:avoid;color:#111}.nrx-paper-guide{font-size:11pt}.nrx-paper-guide h3{break-after:avoid;margin:10px 0 5px}.nrx-paper-footer{font-size:9pt}}
 
 .nrx-paper-regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.nrx-paper-regions .nrx-paper-segment{min-width:0;padding:6px 3px}.nrx-paper-regions .nrx-paper-segment:nth-child(2){border-style:double;border-width:3px}.nrx .skip{z-index:20}@media print{.skip{display:none!important}.nrx-paper-regions .nrx-paper-segment{color:#111;background:white}}
+
+/* NRP1 print edition 1.1: explicit page units, generous final-stage space. */
+.nrx-paper-page+.nrx-paper-page{margin-top:24px;padding-top:12px;border-top:2px dashed #a7bacd}.nrx-paper-reflect-lines{min-height:12mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(6mm - 1px),#aab8c5 calc(6mm - 1px),#aab8c5 6mm)}.nrx-paper-page-questions .nrx-paper-write.transfer{height:68mm}.nrx-paper-page-questions .nrx-paper-reflect p{margin:5px 0}
+@media print{
+ :root{font-family:"BIZ UDPGothic","UD デジタル 教科書体 N-R","Hiragino Sans",Meiryo,"Noto Sans CJK JP","Noto Sans JP",sans-serif}
+ body{background:white}
+ .nrx-review-book{margin:0}
+ .nrx-review-sheet,.nrx-review-sheet:first-of-type{break-before:auto}
+ .nrx-paper-page,.nrx-paper-page+.nrx-paper-page{margin:0;padding:0;border:0;break-before:page}
+ .nrx-review-sheet:first-of-type>.nrx-paper-page:first-child{break-before:auto}
+ .nrx-paper-page{font-size:11pt;line-height:1.45}
+ .nrx-paper-page .nrx-card{margin:5px 0;padding:6px 7px}
+ .nrx-paper-page .nrx-card h3{font-size:11pt;line-height:1.45;margin:4px 0}
+ .nrx-paper-page .nrx-card p{margin:4px 0}
+ .nrx-paper-page .nrx-paper-header p{margin:3px 0}
+ .nrx-paper-page .nrx-paper-header .nrx-paper-goal{font-size:10pt}
+ .nrx-paper-page .nrx-id{font-size:8.5pt}
+ .nrx-paper-page .nrx-diagram{margin:4px 0;padding:4px}
+ .nrx-paper-page .nrx-diagram svg{max-width:52mm}
+ .nrx-paper-page .nrx-diagram figcaption{font-size:10pt;margin-bottom:3px}
+ .nrx-paper-page .nrx-hint,.nrx-paper-page .nrx-explain{padding:5px 7px;margin:5px 0}
+ .nrx-paper-page .nrx-explain p{margin:3px 0}
+ .nrx-paper-page .nrx-verify{font-size:10pt;padding-top:4px}
+ .nrx-paper-page .nrx-paper-write.base{height:24mm}
+ .nrx-paper-page .nrx-paper-write.variant{height:30mm}
+ .nrx-paper-page .nrx-paper-write.transfer{height:68mm}
+ .nrx-paper-reflect-lines{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .nrx-paper-page .nrx-paper-footer{break-before:avoid;margin:4px 0 0}
+ .nrx-paper-page-guide .nrx-paper-guide{font-size:11pt;line-height:1.5}
+}
