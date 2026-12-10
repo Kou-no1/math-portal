@@ -3058,7 +3058,7 @@
       "url": "./admissions/challenge.html",
       "mixedTopics": 30,
       "mixedConditions": 900,
-      "originalCompoundQuestions": 12,
+      "originalCompoundQuestions": 18,
       "counts": {
         "mixed": [
           10,
@@ -3066,12 +3066,14 @@
         ],
         "compound": [
           6,
-          12
+          12,
+          18
         ]
       },
       "answers": "all",
       "normReferenced": false,
-      "reviewStatus": "teacher-review-pending"
+      "reviewStatus": "teacher-review-pending",
+      "compoundBook": "./admissions/compound-book.html"
     },
     "studyPlan": {
       "url": "./admissions/plan.html",
@@ -3081,7 +3083,7 @@
       "mathTopics": 30,
       "techniques": 8,
       "scienceSets": 21,
-      "compoundQuestions": 12,
+      "compoundQuestions": 18,
       "sessionOptions": [
         3,
         4,

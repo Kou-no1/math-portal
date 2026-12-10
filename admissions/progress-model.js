@@ -10,7 +10,7 @@
  ];
  const mathIds=new Set(M.examTopics.flatMap(t=>M.levels.flatMap(l=>Array.from({length:10},(_,i)=>t.id+":"+l+":"+i))));
  const techIds=new Set(M.techniques.flatMap(t=>M.levels.flatMap(l=>Array.from({length:10},(_,i)=>t.id+":"+l+":"+i))));
- const compIds=new Set(Array.from({length:12},(_,i)=>"C"+String(i+1).padStart(2,"0")));
+ const compoundCount=18,compIds=new Set(Array.from({length:compoundCount},(_,i)=>"C"+String(i+1).padStart(2,"0")));
  const sci=new Map(M.cases.map(c=>[c.id,{numeric:c.questions.filter(q=>!q.rubric).length,rubric:c.questions.filter(q=>q.rubric).reduce((n,q)=>n+q.rubric.length,0)}]));
  const empty=()=>({schemaVersion:1,enabled:false,math:{},technique:{},compound:{},science:{}});
  const kinds=["math","technique","compound","science"];
@@ -73,5 +73,5 @@
   }
   return result;
  }
- return {KEY,groups,empty,parse,valid,record,read,write,save,summary,mathTask,mathTasks,scienceTasks,plan};
+ return {KEY,compoundCount,groups,empty,parse,valid,record,read,write,save,summary,mathTask,mathTasks,scienceTasks,plan};
 });

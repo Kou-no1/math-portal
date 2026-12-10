@@ -8,7 +8,7 @@ function controls(){
  for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
  $("focus-settings").hidden=mode!=="focus";$("challenge-levels").hidden=mode!=="mixed"&&!(mode==="focus"&&focusStrategy==="manual");
  for(const b of document.querySelectorAll("[data-ch-level]"))b.setAttribute("aria-pressed",String(b.dataset.chLevel===level));
- const choices=mode==="mixed"?[10,15]:mode==="focus"?F.counts:[6,12];if(!choices.includes(count))count=choices[0];
+ const choices=mode==="mixed"?[10,15]:mode==="focus"?F.counts:[6,12,18];if(!choices.includes(count))count=choices[0];
  $("challenge-counts").replaceChildren(...choices.map(n=>{const b=btn(n+"問",()=>{count=n;controls();$("challenge-counts").querySelector('[data-ch-count="'+n+'"]').focus()});b.dataset.chCount=n;b.setAttribute("aria-pressed",String(count===n));return b}));
  $("challenge-start-message").textContent="";$("challenge-start").disabled=false;
  if(mode==="focus"){

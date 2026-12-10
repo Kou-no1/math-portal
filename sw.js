@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="3d-20261210-2";
+const VERSION="3d-20261210-3";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "ability/index.html",
@@ -29,6 +29,9 @@ const ASSETS=[
   "admissions/challenge.js",
   "admissions/challenge-model.js",
   "admissions/challenge.css",
+  "admissions/compound-book.html",
+  "admissions/compound-book.js",
+  "admissions/compound-book.css",
   "admissions/progress-model.js",
   "admissions/record-ui.js",
   "admissions/plan.html",
