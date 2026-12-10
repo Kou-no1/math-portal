@@ -2732,9 +2732,39 @@
           "title": "水そうの水位変化",
           "preview": "水位 ↑",
           "tool": "体積保存・底面積"
+        },
+        {
+          "id": "stream",
+          "title": "流水算",
+          "preview": "船の速さ ± 流れ",
+          "tool": "速さ・和差算"
+        },
+        {
+          "id": "clock-angle",
+          "title": "時計算",
+          "preview": "長針6°・短針0.5°",
+          "tool": "角度・相対速度"
+        },
+        {
+          "id": "newton",
+          "title": "ニュートン算",
+          "preview": "増える量と減る量",
+          "tool": "差・仕事算"
+        },
+        {
+          "id": "profit",
+          "title": "損益算",
+          "preview": "原価 → 定価 → 売価",
+          "tool": "割合・逆算"
+        },
+        {
+          "id": "salt-mix",
+          "title": "食塩水の混合・濃縮",
+          "preview": "食塩の量を保つ",
+          "tool": "割合・質量保存"
         }
       ],
-      "conditions": 750,
+      "conditions": 900,
       "levels": [
         "basic",
         "standard",
@@ -2742,12 +2772,13 @@
       ],
       "solutionBook": "./admissions/answers.html",
       "explanationCoverage": {
-        "answer": 750,
-        "steps": 750,
-        "alternativeOrViewpoint": 750,
-        "verification": 750,
+        "answer": 900,
+        "steps": 900,
+        "alternativeOrViewpoint": 900,
+        "verification": 900,
         "diagramTopics": 17,
-        "reviewStatus": "teacher-review-pending"
+        "reviewStatus": "teacher-review-pending",
+        "tableTopics": 5
       }
     },
     "science": {
@@ -3025,8 +3056,8 @@
     "normReferenced": false,
     "challenge": {
       "url": "./admissions/challenge.html",
-      "mixedTopics": 25,
-      "mixedConditions": 750,
+      "mixedTopics": 30,
+      "mixedConditions": 900,
       "originalCompoundQuestions": 12,
       "counts": {
         "mixed": [
@@ -3047,9 +3078,9 @@
       "storageKey": "math-portal:v1:admissions-progress",
       "optIn": true,
       "stores": "latest-category-only",
-      "mathTopics": 25,
+      "mathTopics": 30,
       "techniques": 8,
-      "scienceSets": 19,
+      "scienceSets": 21,
       "compoundQuestions": 12,
       "sessionOptions": [
         3,

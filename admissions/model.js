@@ -22,6 +22,7 @@
  examTopics.push(...[{"id":"divisors","title":"約数の個数・公約数","preview":"2×2×3×5","tool":"素因数分解"},{"id":"remainders","title":"余りと周期","preview":"□÷4 余り2","tool":"周期・最小公倍数"},{"id":"painted-cube","title":"色を塗った立方体","preview":"立体→小立方体","tool":"面・辺・頂点"},{"id":"ordering","title":"論理的推理・順序","preview":"A→□→C","tool":"条件整理"},{"id":"venn","title":"集合と重なり","preview":"○∩○","tool":"ベン図"}]);
  techniques.push({"id":"reverse-line","title":"二重数直線をつくる","preview":"量と割合をそろえる","grades":[5,6],"tool":"数直線","desc":"1の位置と分かっている量の位置を設定して全体を逆算"});
  examTopics.push(...[{"id":"reverse-line","title":"数直線で割合を逆算","preview":"0 ━●━ 1","tool":"二重数直線"},{"id":"sliding-area","title":"図形の移動と重なり","preview":"▭ → ▭","tool":"共通部分・面積"},{"id":"rotation-path","title":"回転する点の道のり","preview":"● ↻","tool":"円・中心角"},{"id":"prism-cut","title":"立体の切断と体積","preview":"直方体 → 三角柱","tool":"断面・底面積"},{"id":"water-level","title":"水そうの水位変化","preview":"水位 ↑","tool":"体積保存・底面積"}]);
+ examTopics.push(...[{"id":"stream","title":"流水算","preview":"船の速さ ± 流れ","tool":"速さ・和差算"},{"id":"clock-angle","title":"時計算","preview":"長針6°・短針0.5°","tool":"角度・相対速度"},{"id":"newton","title":"ニュートン算","preview":"増える量と減る量","tool":"差・仕事算"},{"id":"profit","title":"損益算","preview":"原価 → 定価 → 売価","tool":"割合・逆算"},{"id":"salt-mix","title":"食塩水の混合・濃縮","preview":"食塩の量を保つ","tool":"割合・質量保存"}]);
  const levels=["basic","standard","advanced"];
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
  function integer(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
@@ -152,8 +153,45 @@
  }else throw RangeError("topic");
  return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
 }
+ function specialQuestion(id,i,level){
+ const l=levels.indexOf(level);let prompt,answer,unit,hints,steps,values;
+ const fraction=(a,b)=>{const g=gcd(Math.abs(a),b);return b/g===1?String(a/g):a/g+"/"+b/g};
+ if(id==="stream"){
+  const still=50+10*i,c=10+10*(i%3),down=still+c,up=still-c;
+  unit="m/分";
+  if(l===0){const downstream=i%2===0,speed=downstream?down:up,t=6+i,d=speed*t;prompt="流れのない水で分速"+still+"mの船が、分速"+c+"mの川を"+(downstream?"下ります":"上ります")+"。"+d+"m進むのに何分かかりますか。船と流れの速さは一定とします。";answer=t;unit="分";hints=["船の速さと川の流れの向きに注目。","川を下るときは速さを足し、上るときは引く。"];steps=["地面から見た船の速さ："+still+(downstream?"＋":"−")+c+"＝"+speed+"m/分。",d+"÷"+speed+"＝"+t+"分。"];values={mode:l,still,c,down,up,downstream,d,t}}
+  else if(l===1){prompt="川を下る船の速さは分速"+down+"m、同じ船で上る速さは分速"+up+"mです。静水での船の速さと流れの速さが一定のとき、川の流れは分速何mですか。";answer=c;hints=["下りと上りの違いは流れ2つ分。","下りの速さから上りの速さを引いて2で割ろう。"];steps=["速さの差："+down+"−"+up+"＝"+2*c+"m/分。",2*c+"÷2＝"+c+"m/分。"];values={mode:l,still,c,down,up}}
+  else{const d=down*up/gcd(down,up)*2,td=d/down,tu=d/up;prompt="同じ川の"+d+"mの区間を、ある船が下ると"+td+"分、上ると"+tu+"分かかります。船の静水での速さと川の流れが一定のとき、静水での船の速さは分速何mですか。";answer=still;hints=["同じ距離でも時間が違う。まず上下の速さを求める。","下りと上りの速さを足すと静水での速さ2つ分。"];steps=["下り："+d+"÷"+td+"＝"+down+"m/分。","上り："+d+"÷"+tu+"＝"+up+"m/分。","("+down+"＋"+up+")÷2＝"+still+"m/分。"];values={mode:l,still,c,down,up,d,td,tu}}
+ }else if(id==="clock-angle"){
+  unit="分";
+  if(l===0){const h=i+1,m=5*(1+i%7),long2=12*m,short2=60*h+m,diff2=Math.abs(long2-short2)%720,small2=Math.min(diff2,720-diff2);prompt=h+"時"+m+"分の時計の長針と短針がつくる小さい方の角は何度ですか。針は一定の速さで動くものとします。";answer=fraction(small2,2);unit="度";hints=["短針も1分に0.5度動く。","長針と短針の角度の差を求め、180度より大きければ360度から引く。"];steps=["12時の方向から長針は "+6*m+"度。","短針は "+30*h+"＋"+m+"×0.5＝"+short2/2+"度。","角度の差は "+diff2/2+"度。小さい方は "+small2/2+"度。"];values={mode:l,h,m,long2,short2}}
+  else if(l===1){const h=i+1,n=60*h,d=11;prompt=h+"時ちょうどから何分後に、長針と短針が初めて重なりますか。分数でも答えられます。";answer=fraction(n,d);hints=["はじめの短針と長針の差は30度×時。","長針は1分に6度、短針は0.5度。差は毎分5.5度縮まる。"];steps=["はじめの差："+30*h+"度。","1分あたりの差の変化：6−0.5＝5.5度。",30*h+"÷5.5＝"+answer+"分。"];values={mode:l,h,m:0,n,d}}
+  else{const h=1+i%4,m=1+3*Math.floor(i/4)+i%2,n=360+60*h-11*m,d=11;prompt=h+"時"+m+"分から何分後に、長針と短針が初めて反対向き（180度）になりますか。分数でも答えられます。";answer=fraction(n,d);hints=["開始時点で短針は長針より何度先にあるか考えよう。","長針が短針に追いつき、さらに180度先へ進む。相対的な速さは毎分5.5度。"];steps=["はじめの差："+30*h+"−"+m+"×5.5＝"+(60*h-11*m)/2+"度（短針が先）。","長針が相対的に進む角度："+(60*h-11*m)/2+"＋180＝"+n/2+"度。",n/2+"÷5.5＝"+answer+"分。"];values={mode:l,h,m,n,d}}
+ }else if(id==="newton"){
+  const r=3+i%5,net=2*(2+i%4),u=6+2*i,t1=2*u,t2=u,p1=r+net,p2=r+2*net,initial=net*t1;
+  if(l===0){prompt="水そうに"+initial+"Lの水があり、毎分"+r+"Lずつ水が入ります。同時にポンプで毎分"+p1+"Lくみ出すと、何分後に空になりますか。水が空になるまで流入・排出の速さは一定とします。";answer=t1;unit="分";hints=["水は入ると同時に出ている。","1分に実際に減る量＝くみ出す量−入る量。"];steps=["1分に減る量："+p1+"−"+r+"＝"+net+"L。",initial+"÷"+net+"＝"+t1+"分。"];values={mode:l,r,initial,p1,t1}}
+  else{const base="同じ初期水量の水そうに、水が一定の割合で流れ込み続けます。毎分"+p1+"Lくみ出すと"+t1+"分で空になり、毎分"+p2+"Lくみ出すと"+t2+"分で空になります。各試行で初期水量と流入速度は同じで、空になるまで流入・排出の速度は一定です。";
+   const removed1=p1*t1,removed2=p2*t2;
+   if(l===1){prompt=base+" 流れ込む水は毎分何Lですか。";answer=r;unit="L/分";hints=["両方の試行でくみ出した水の総量を求めよう。","総量の差は、試行時間の差だけ余分に流れ込んだ水。"];steps=["くみ出す量："+p1+"×"+t1+"＝"+removed1+"L、"+p2+"×"+t2+"＝"+removed2+"L。","総量の差："+removed1+"−"+removed2+"＝"+(removed1-removed2)+"L。","時間の差："+t1+"−"+t2+"＝"+(t1-t2)+"分。",(removed1-removed2)+"÷"+(t1-t2)+"＝"+r+"L/分。"];values={mode:l,r,initial,p1,p2,t1,t2}}
+   else{const t3=u/2,p3=r+initial/t3;prompt=base+" "+t3+"分で空にするには毎分何Lくみ出せばよいですか。";answer=p3;unit="L/分";hints=["2つの試行の排出量の差から流入速度を求める。","初期水量を求め、指定時間で減らす量に流入量を足そう。"];steps=["流入量：("+removed1+"−"+removed2+")÷("+t1+"−"+t2+")＝"+r+"L/分。","初期水量：("+p1+"−"+r+")×"+t1+"＝"+initial+"L。","毎分減らす量："+initial+"÷"+t3+"＝"+initial/t3+"L。","必要な排出速度："+initial/t3+"＋"+r+"＝"+p3+"L/分。"];values={mode:l,r,initial,p1,p2,t1,t2,t3,p3}}
+  }
+ }else if(id==="profit"){
+  const cost=1000+200*i,markup=40+10*(i%3),discount=10+10*(i%2),list=cost*(100+markup)/100,sale=list*(100-discount)/100,profit=sale-cost,mult=(100+markup)*(100-discount);
+  unit="円";
+  if(l===0){prompt="原価"+cost+"円の商品に、原価の"+markup+"%の利益を見込んで定価をつけます。定価は何円ですか。";answer=list;hints=["基準は原価。","定価は原価の(100＋利益率)%になる。"];steps=["見込む利益："+cost+"×"+markup+"÷100＝"+(list-cost)+"円。",cost+"＋"+(list-cost)+"＝"+list+"円。"];values={mode:l,cost,markup,list}}
+  else if(l===1){prompt="原価"+cost+"円の商品に、原価の"+markup+"%の利益を見込んで定価をつけ、定価の"+discount+"%引きで売りました。実際の利益は何円ですか。";answer=profit;hints=["利益率の基準は原価、値引き率の基準は定価。","定価を求めてから売価を求め、原価を引く。"];steps=["定価："+cost+"×"+(100+markup)+"÷100＝"+list+"円。","売価："+list+"×"+(100-discount)+"÷100＝"+sale+"円。","利益："+sale+"−"+cost+"＝"+profit+"円。"];values={mode:l,cost,markup,discount,list,sale,profit}}
+  else{prompt="ある商品に原価の"+markup+"%の利益を見込んで定価をつけ、定価の"+discount+"%引きで売ると、利益は"+profit+"円になりました。原価は何円ですか。";answer=cost;hints=["原価を100として定価、売価を表す。","売価が原価の何倍か分かれば、利益が原価の何倍か求められる。"];steps=["原価を1とすると、定価は"+(100+markup)/100+"。","売価は "+(100+markup)/100+"×"+(100-discount)/100+"＝"+fmt(mult/10000)+"。","利益の割合は売価の倍率−1＝"+fmt((mult-10000)/10000)+"。",profit+"÷"+fmt((mult-10000)/10000)+"＝"+cost+"円。"];values={mode:l,cost,markup,discount,list,sale,profit}}
+ }else if(id==="salt-mix"){
+  unit="%";
+  if(l===0){const p=4+i%4,q=p+4,m=100+100*i,s1=m*p/100,s2=m*q/100;answer=(p+q)/2;prompt=p+"%の食塩水"+m+"gと"+q+"%の食塩水"+m+"gを混ぜます。濃度は何%ですか。食塩や水は失われないものとします。";hints=["食塩の量をそれぞれ求めよう。","全体の食塩の重さ÷全体の食塩水の重さ×100。"];steps=["食塩："+s1+"g＋"+s2+"g＝"+(s1+s2)+"g。","食塩水："+m+"＋"+m+"＝"+2*m+"g。",(s1+s2)+"÷"+2*m+"×100＝"+answer+"%。"];values={mode:l,p,q,m,s1,s2}}
+  else if(l===1){const p=3+i%3,q=p+6,target=p+2+2*(i%2),total=300+150*i,high=total*(target-p)/(q-p),low=total-high;answer=high;unit="g";prompt=p+"%と"+q+"%の食塩水を混ぜて"+target+"%の食塩水を"+total+"g作ります。"+q+"%の食塩水は何g必要ですか。混合で食塩や水は失われないものとします。";hints=["すべて薄い方だと仮定してみよう。","濃い方に1g置き換えると、食塩が何g増えるか考える。"];steps=["必要な食塩："+total+"×"+target+"÷100＝"+total*target/100+"g。","全部が薄い方なら "+total*p/100+"g。差は "+total*(target-p)/100+"g。","1g置き換えると "+(q-p)+"/100g増える。",total*(target-p)/100+"÷"+(q-p)/100+"＝"+high+"g。"];values={mode:l,p,q,target,total,high,low}}
+  else{const p=4+i%3,q=2*p,m=100+100*i,target=q,salt=m*(p+q)/100,final=m*3/2,evaporated=2*m-final;answer=evaporated;unit="g";prompt=p+"%の食塩水"+m+"gと"+q+"%の食塩水"+m+"gを混ぜた後、水だけを蒸発させて"+target+"%にします。水を何g蒸発させればよいですか。食塩は失われず、全て溶けたままとします。";hints=["混合後の食塩量は、蒸発させても一定。","目標濃度から残る食塩水の重さを逆算する。"];steps=["食塩の合計："+m*p/100+"＋"+m*q/100+"＝"+salt+"g。","目標濃度の食塩水："+salt+"÷("+target+"/100)＝"+final+"g。","蒸発させる水："+2*m+"−"+final+"＝"+evaporated+"g。"];values={mode:l,p,q,m,target,salt,final,evaporated}}
+ }else throw RangeError("special topic");
+ return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
+ }
  function question(id,i,level="basic"){
   if(!examTopics.some(t=>t.id===id)||!integer(i,0,9)||!levels.includes(level))throw RangeError("question");
+  if(["stream","clock-angle","newton","profit","salt-mix"].includes(id))return specialQuestion(id,i,level);
   if(["reverse-line","sliding-area","rotation-path","prism-cut","water-level"].includes(id))return spatialQuestion(id,i,level);
   if(["divisors","remainders","painted-cube","ordering","venn"].includes(id))return newQuestion(id,i,level);
   if(["similarity","area-ratio","auxiliary"].includes(id))return geometryQuestion(id,i,level);

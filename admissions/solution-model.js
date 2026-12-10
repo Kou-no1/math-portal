@@ -1,7 +1,7 @@
 (function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.MathAdmissionSolutions=m;})(globalThis,function solutionFactory(){
  const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a||1},frac=(a,b)=>{const g=gcd(a,b);return b/g===1?String(a/g):a/g+"/"+b/g},fmt=n=>String(Math.round(n*1000000)/1000000);
  function detail(q){
-  const v=q.values,t=q.topic;let method,alternate,check,result;
+  const v=q.values,t=q.topic;let method,alternate,check,result,table;
   const set=(m,a,c,r)=>{method=m;alternate=a;check=c;result=String(r)};
   switch(t){
    case "sumdiff":{const a=(v.total+v.d)/2,b=v.total-a;set("合計から余分な差を取り除き、等しい部分にする。",["先に多いAを求める。合計＋差＝Aの2人分。","("+v.total+"＋"+v.d+")÷2＝"+a+"枚。","Bは "+v.total+"−"+a+"＝"+b+"枚。"],a+"＋"+b+"＝"+v.total+"枚、"+a+"−"+b+"＝"+v.d+"枚。両方の条件を満たす。",b);break}
@@ -30,9 +30,36 @@
    case "rotation-path":{const radius=v.mode===2?v.R-v.r:v.r,r=radius*v.angle*314/18000;set("同じ中心角では弧の長さは半径に比例する。",["中心角"+v.angle+"°は円1周の"+v.angle+"/360。",v.mode===2?"半径の差："+v.R+"−"+v.r+"＝"+radius+"cm。":"回転半径は"+radius+"cm。","半径"+radius+"×3.14×"+v.angle+"÷180＝"+fmt(r)+"cm。"],"1周に相当する長さは"+fmt(r*360/v.angle)+"cm。2×3.14×"+radius+"と一致する。",fmt(r));break}
    case "prism-cut":{const area=v.W*v.D-v.a*v.b/2,r=v.mode===0?v.full-v.left:v.mode===1?area*v.H:(v.W*v.D-v.left/v.H)*2/v.a;set("同じ高さの立体は、底面積の差や比から体積を比較できる。",["全体の底面積は"+v.W*v.D+"cm²。",v.mode===2?"残る底面積は"+v.left+"÷"+v.H+"＝"+area+"cm²。":"切断後に残る底面積は"+v.W*v.D+"−"+v.a*v.b/2+"＝"+area+"cm²。",v.mode===0?"残りの体積を全体から引くと"+r+"cm³。":v.mode===1?"残る底面積×高さ＝"+r+"cm³。":"取り除いた底面積は"+v.a*v.b/2+"cm²。2倍して横の長さ"+v.a+"で割ると"+r+"cm。"],"三角柱"+v.removed+"cm³＋残り"+v.left+"cm³＝"+v.full+"cm³。切断前の体積と一致する。",r);break}
    case "water-level":{const B=v.W*v.D,volume=B*v.h0+v.waterAdded+v.stone,r=v.mode===1?B*v.final-B*v.h0:(volume/B);set("水面より下の容積は、水の体積と沈んだ石の体積の合計。",["底面積："+B+"cm²、はじめの水の体積："+B*v.h0+"cm³。",v.mode===1?"最後の水面までの容積："+B*v.final+"cm³。差は"+r+"cm³。":"石と追加した水を合わせると増加は"+(v.stone+v.waterAdded)+"cm³。水位の上昇は"+(v.stone+v.waterAdded)+"÷"+B+"＝"+(v.final-v.h0)+"cm。","求める値は"+r+q.unit+"。"],B+"×"+v.final+"＝"+B*v.h0+"＋"+v.waterAdded+"＋"+v.stone+"＝"+volume+"cm³。水面は水そうの高さ"+v.H+"cm以下。",r);break}
+   case "stream":{
+    const {mode,down,up}=v,still=(down+up)/2,current=(down-up)/2;
+    if(mode===0){const speed=v.downstream?still+current:still-current,r=v.d/speed;set("流れを含む速さと船自体の速さを区別する。",["1分進んだとき、船は水に対して"+still+"m、流れは"+current+"m移動する。","毎分の進みは"+speed+"m。"+v.d+"mを進むのに"+r+"分。"],speed+"×"+r+"＝"+v.d+"m。",r)}
+    else if(mode===1){const s=(down+up)/2,r=down-s;set("下りと上りを和差算として整理する。",["両方の速さの平均は静水での船の速さ。("+down+"＋"+up+")÷2＝"+s+"m/分。","下りの速さから静水での速さを引く："+down+"−"+s+"＝"+r+"m/分。"],s+"＋"+r+"＝"+down+"、"+s+"−"+r+"＝"+up+"。",r)}
+    else{const r=v.d*(v.tu+v.td)/(2*v.td*v.tu);set("時間からそれぞれの速さを復元して和差算にする。",["下り："+v.d+"÷"+v.td+"＝"+down+"、上り："+v.d+"÷"+v.tu+"＝"+up+"m/分。","流れは差の半分："+current+"m/分。上りの速さに流れを足す："+up+"＋"+current+"＝"+r+"m/分。"],(r+current)+"×"+v.td+"＝"+v.d+"、"+(r-current)+"×"+v.tu+"＝"+v.d+"m。",r)}
+    table={headers:["速さの種類","m/分"],rows:[["静水での船",still],["川の流れ",current],["下り",down],["上り",up]]};break}
+   case "clock-angle":{
+    const h=v.h,m=v.m;
+    if(v.mode===0){const diff=((12*m-(60*h+m))%720+720)%720,small=Math.min(diff,720-diff);set("針の向きを12時の方向を基準として測る。",["短針は"+h+"時の位置から"+m/2+"度進み、長針は"+6*m+"度の位置。","時計回りの向きの差は"+diff/2+"度。もう一方は"+(360-diff/2)+"度。小さい方は"+small/2+"度。"],"2つの角の和は360度。小さい方は180度以下。",frac(small,2));table={headers:["針","12時方向からの角度"],rows:[["長針",6*m+"°"],["短針",(30*h+m/2)+"°"],["小さい角",small/2+"°"]]}}
+    else{const needed=v.mode===1?60*h:360+60*h-11*m,r=frac(needed,11);set("長針が短針を追いかける問題として考える。",["1分で長針は短針より5.5度多く進む。2倍の角度で表すと毎分11。","必要な相対移動は2倍の角度で"+needed+"。"+needed+"÷11＝"+r+"分。"],"相対移動は 5.5×("+r+")＝"+needed/2+"度。"+(v.mode===1?"開始時の差をちょうど埋める。":"開始時の差を埋めてさらに180度進む。"),r);table={headers:["数量","値"],rows:[["長針の速さ","6°/分"],["短針の速さ","0.5°/分"],["相対的な速さ","5.5°/分"],["必要な相対移動",needed/2+"°"],["時間",r+"分"]]}}
+    break}
+   case "newton":{
+    const r=v.mode===0?v.r:(v.p1*v.t1-v.p2*v.t2)/(v.t1-v.t2),initial=(v.p1-r)*v.t1;
+    if(v.mode===0){const t=initial/(v.p1-r);set("入る量と出る量を同じ時間の単位で比較する。",["毎分の排出量のうち"+r+"Lは新しく入る水に相当する。","残り"+(v.p1-r)+"Lずつ初期水量を減らす。"+initial+"÷"+(v.p1-r)+"＝"+t+"分。"],initial+"＋"+r+"×"+t+"＝"+v.p1+"×"+t+"＝"+v.p1*t+"L。",t)}
+    else{const ratio=v.t1/v.t2,net=(v.p2-v.p1)/(ratio-1),inflow=v.p1-net,start=net*v.t1,result=v.mode===1?inflow:inflow+start/v.t3;set("同じ初期水量を、毎分の純減少量×時間で表す。",["1回目の時間は2回目の"+ratio+"倍。初期水量は同じだから2回目の純減少速度は1回目の"+ratio+"倍。","排出速度の差は "+(v.p2-v.p1)+"L/分。1回目の純減少速度は"+net+"L/分、流入速度は"+v.p1+"−"+net+"＝"+inflow+"L/分。",v.mode===2?"初期水量："+net+"×"+v.t1+"＝"+start+"L。指定時間では"+start+"÷"+v.t3+"＋"+inflow+"＝"+result+"L/分。":"流入速度は "+result+"L/分。"],"初期水量 "+start+"L。("+v.p1+"−"+inflow+")×"+v.t1+"＝("+v.p2+"−"+inflow+")×"+v.t2+"＝"+start+(v.mode===2?"。("+result+"−"+inflow+")×"+v.t3+"＝"+start:"")+"。",result)}
+    table={headers:["条件","排出量/分","流入量/分","純減少量/分","時間"],rows:[["試行1",v.p1+"L",r+"L",(v.p1-r)+"L",v.t1+"分"],...(v.mode>0?[["試行2",v.p2+"L",r+"L",(v.p2-r)+"L",v.t2+"分"]]:[]),...(v.mode===2?[["試行3",v.p3+"L",r+"L",(v.p3-r)+"L",v.t3+"分"]]:[])]};break}
+   case "profit":{
+    const p=v.markup,d=v.discount||0,mult=(100+p)*(100-d),cost=v.mode===2?v.profit*10000/(mult-10000):v.cost,list=cost*(100+p)/100,sale=cost*mult/10000,profit=sale-cost;
+    if(v.mode===0){set("原価を100とした比で考える。",["原価：定価＝100："+(100+p)+"。","原価を100等分した1つ分は"+cost/100+"円。"+(100+p)+"つ分は"+list+"円。"],list+"−"+cost+"＝"+(list-cost)+"円。原価の"+p+"%。",list)}
+    else if(v.mode===1){set("値引きの基準は原価でなく定価。",["見込んだ利益："+cost*p/100+"円。定価からの値引き："+list*d/100+"円。","見込んだ利益−値引き＝"+cost*p/100+"−"+list*d/100+"＝"+profit+"円。"],"売価 "+sale+"円−原価 "+cost+"円＝"+profit+"円。",profit)}
+    else{set("原価100円の仮の商品で割合を整理し、実際の利益へ比例させる。",["原価100円なら定価"+(100+p)+"円、売価"+mult/100+"円、利益"+(mult-10000)/100+"円。","実際の利益"+v.profit+"円に合わせて原価も同じ倍率にする："+v.profit+"×100÷"+(mult-10000)/100+"＝"+cost+"円。"],"定価 "+list+"円、売価 "+sale+"円、差 "+profit+"円。",cost)}
+    table={headers:["項目","金額","基準"],rows:[["原価",cost+"円","100%"],["定価",list+"円","原価の"+(100+p)+"%"],["売価",sale+"円","定価の"+(100-d)+"%"],["利益",profit+"円","売価−原価"]]};break}
+   case "salt-mix":{
+    if(v.mode===0){const r=v.p+(v.q-v.p)/2;set("同じ重さを混ぜるときは濃度の真ん中になる。",["薄い方と濃い方の濃度の差は"+(v.q-v.p)+"ポイント。","同じ量ずつなので薄い方にその半分を足す："+v.p+"＋"+(v.q-v.p)/2+"＝"+r+"%。"],(v.s1+v.s2)+"g ÷ "+2*v.m+"g ×100＝"+r+"%。",r);table={headers:["食塩水","全体(g)","食塩(g)"],rows:[["薄い方",v.m,v.s1],["濃い方",v.m,v.s2],["混合後",2*v.m,v.s1+v.s2]]}}
+    else if(v.mode===1){const lowParts=v.q-v.target,highParts=v.target-v.p,high=v.total*highParts/(lowParts+highParts),low=v.total-high;set("濃度の差の比を利用する（てんびんの考え方）。",["目標より薄い差は"+highParts+"、濃い差は"+lowParts+"。差と重さの積がつり合う。","薄い方：濃い方＝"+lowParts+"："+highParts+"。濃い方は "+v.total+"×"+highParts+"÷"+(lowParts+highParts)+"＝"+high+"g。"],"食塩 "+(low*v.p+high*v.q)/100+"g ÷ "+v.total+"g ×100＝"+v.target+"%。",high);table={headers:["食塩水","全体(g)","食塩(g)"],rows:[["薄い方",low,low*v.p/100],["濃い方",high,high*v.q/100],["混合後",v.total,v.total*v.target/100]]}}
+    else{const initialPct=(v.p+v.q)/2,remain=2*v.m*initialPct/v.target,r=2*v.m-remain;set("食塩の質量が一定なら、濃度と全体の重さは反比例する。",["混合したときの濃度は "+initialPct+"%。濃度を"+v.target+"%にするので全体の重さは"+frac(2*(v.p+v.q),4*v.target)+"倍（混合前ではなく混合後を基準）。","残る重さ："+2*v.m+"×"+initialPct+"÷"+v.target+"＝"+remain+"g。蒸発する量："+2*v.m+"−"+remain+"＝"+r+"g。"],"残った食塩 "+v.salt+"g ÷ "+remain+"g ×100＝"+v.target+"%。",r);table={headers:["状態","食塩水(g)","食塩(g)"],rows:[["混合直後",2*v.m,v.salt],["濃縮後",remain,v.salt],["変化",(-r),0]]}}
+    break}
    default:throw RangeError("missing solution "+t);
   }
-  return {method,alternate,check,result};
+  return {method,alternate,check,result,...(table?{table}:{})};
  }
  const scienceNotes={
  lever:["重さだけでなく支点からの距離も用いる。左・右の積が同じという関係を表の複数行から説明できればよい。","例えば60g・8cmと120g・4cmを比べる説明も可。"],
