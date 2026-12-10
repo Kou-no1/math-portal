@@ -3276,7 +3276,19 @@
         "separate": true
       },
       "visualTopics": 5,
-      "observationGuides": 18
+      "observationGuides": 18,
+      "transfer": {
+        "version": "T1",
+        "url": "./admissions/transfer.html",
+        "pairs": 18,
+        "tasks": 36,
+        "numeric": 36,
+        "written": 10,
+        "original": "fixed-new-contexts",
+        "recording": "none",
+        "reviewStatus": "teacher-review-pending",
+        "transferValidated": false
+      }
     }
   }
 }
