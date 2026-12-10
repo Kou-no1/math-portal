@@ -65,14 +65,14 @@
    case "grouped-sequence":{
     const arr=[],rows=[];for(let g=1;g<=v.k;g++){const before=arr.length;for(let x=1;x<=g;x++)arr.push(x);rows.push([g,g,before+1,arr.length,g*(g+1)/2])}
     const r=v.mode===0?arr.length:v.mode===1?arr[v.n-1]:arr.slice(0,v.n).reduce((a,b)=>a+b,0);
-    const alt=v.mode===0?["1組ずつ並べた個数を順に加える。","累計は"+rows.map(x=>x[3]).join("、")+"。第"+v.k+"組の最後は"+r+"番目。"]:v.mode===1?["組ごとの最後の番号を表にする。",v.n+"は"+(v.previous+1)+"〜"+v.end+"の範囲にある。","その組の初めから数えると"+r+"番目なので、書かれた数も"+r+"。"]:["数を実際に並べる代わりに、各数が何回現れるか数える。","完全な"+(v.k-1)+"組に数jは"+v.k+"−j回現れ、最後の途中の組で1〜"+v.r+"が1回ずつ増える。","出現回数×その数を足すと"+r+"。"];
+    const alt=v.mode===0?["1組ずつ並べた個数を順に加える。","累計は"+rows.map(x=>x[3]).join("、")+"。第"+v.k+"組の最後は"+r+"番目。"]:v.mode===1?["組ごとの最後の番号を表にする。",v.n+"は"+(v.previous+1)+"〜"+v.end+"の範囲にある。","その組の初めから数えると"+r+"番目なので、書かれた数も"+r+"。"]:["数を実際に並べる代わりに、各数が何回現れるか数える。","完全な"+(v.k-1)+"組に数jは"+v.k+"−j回現れ、最後の途中の組で1〜"+v.r+"が1回ずつ増える。","各数×出現回数を足す："+Array.from({length:v.k-1},(_,j)=>(j+1)+"×"+(v.k-j-1+Number(j+1<=v.r))).join("＋")+"＝"+r+"。"];
     set("組の個数、番号、組の中の数の和を区別する。",alt,"第"+v.k+"組の番号は"+(v.previous+1)+"〜"+v.end+"。"+(v.mode===2?"最初の"+v.n+"個の数を順に足しても"+r+"になる。":"累計と組の範囲が一致する。"),r);
     table={headers:["組","個数","初めの番号","最後の番号","組の和"],rows};break}
    case "lattice-path":{
-    const count=(block,required)=>{const ways=Array.from({length:v.h+1},()=>Array(v.w+1).fill(0));for(let y=0;y<=v.h;y++)for(let x=0;x<=v.w;x++){if(block&&x===v.px&&y===v.py)continue;if(x===0&&y===0)ways[y][x]=1;else ways[y][x]=(x?ways[y][x-1]:0)+(y?ways[y-1][x]:0)}return ways};
+    const count=block=>{const ways=Array.from({length:v.h+1},()=>Array(v.w+1).fill(0));for(let y=0;y<=v.h;y++)for(let x=0;x<=v.w;x++){if(block&&x===v.px&&y===v.py)continue;if(x===0&&y===0)ways[y][x]=1;else ways[y][x]=(x?ways[y][x-1]:0)+(y?ways[y-1][x]:0)}return ways};
     const all=count(false),avoid=count(true),r=v.mode===0?all[v.h][v.w]:v.mode===1?all[v.h][v.w]-avoid[v.h][v.w]:avoid[v.h][v.w];
-    set("各格子点へ来る方法は、左と下から来る経路数の和になる。",["Sに1と書き、左と下の数を足しながら格子点を埋める。",v.mode===0?"Gの数は"+r+"通り。":"Pを通れない場合はPを0として同様に数えると"+avoid[v.h][v.w]+"通り。",v.mode===1?"全体"+all[v.h][v.w]+"−Pを通らない"+avoid[v.h][v.w]+"＝"+r+"通り。":"求める経路数は"+r+"通り。"],"制限なし"+all[v.h][v.w]+"通り＝P経由"+(all[v.h][v.w]-avoid[v.h][v.w])+"通り＋Pを通らない"+avoid[v.h][v.w]+"通り。",r);
-    table={headers:["条件","経路数"],rows:[["すべて",all[v.h][v.w]],["Pを通る",all[v.h][v.w]-avoid[v.h][v.w]],["Pを通らない",avoid[v.h][v.w]]]};break}
+    set("各格子点へ来る方法は、左と下から来る経路数の和になる。",["Sに1と書き、左と下の数を足しながら格子点を埋める。",v.mode===0?"Gの数は"+r+"通り。":"Pを通れない場合はPを0として同様に数えると"+avoid[v.h][v.w]+"通り。",v.mode===1?"全体"+all[v.h][v.w]+"−Pを通らない"+avoid[v.h][v.w]+"＝"+r+"通り。":"求める経路数は"+r+"通り。"],v.mode===0?"Gの左の格子点の"+all[v.h][v.w-1]+"通りと下の"+all[v.h-1][v.w]+"通りを足すと"+r+"通り。":"制限なし"+all[v.h][v.w]+"通り＝P経由"+(all[v.h][v.w]-avoid[v.h][v.w])+"通り＋Pを通らない"+avoid[v.h][v.w]+"通り。",r);
+    table={headers:["条件","経路数"],rows:v.mode===0?[["Gの左まで",all[v.h][v.w-1]],["Gの下まで",all[v.h-1][v.w]],["Gまで",all[v.h][v.w]]]:[["すべて",all[v.h][v.w]],["Pを通る",all[v.h][v.w]-avoid[v.h][v.w]],["Pを通らない",avoid[v.h][v.w]]]};break}
    case "similarity-area":{
     const pp=v.p*v.p,qq=v.q*v.q,ratio=qq/pp,s=v.mode===0?v.s:v.mode===1?v.L/ratio:v.d/(ratio-1),L=s*ratio,r=v.mode===0?L:v.mode===1?L-s:s;
     set("長さの倍率を2回かけると面積の倍率になる。",["大きい図形は小さい図形の長さの"+frac(v.q,v.p)+"倍。面積では"+frac(qq,pp)+"倍になる。",v.mode===0?v.s+"×"+frac(qq,pp)+"＝"+fmt(r)+"cm²。":v.mode===1?"小さい図形は"+v.L+"×"+frac(pp,qq)+"＝"+fmt(s)+"cm²。差は"+fmt(r)+"cm²。":"差は小さい面積の"+frac(qq-pp,pp)+"倍。"+v.d+"÷("+frac(qq-pp,pp)+")＝"+fmt(r)+"cm²。"],"小さい面積"+fmt(s)+"、大きい面積"+fmt(L)+"、差"+fmt(L-s)+"cm²。比は"+pp+"："+qq+"。",fmt(r));break}

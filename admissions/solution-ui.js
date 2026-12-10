@@ -49,7 +49,7 @@ function diagram(root,q,reveal){
   if(reveal){text(ox,(topY*2+oy)/3,v.top,11);text(ox,(y*2+oy)/3,v.bottom,11);text((x1+baseX+ox)/3,(topY+y+oy)/3,v.side,11);text((x2+baseX+w+ox)/3,(topY+y+oy)/3,v.side,11)}
   label="台形ABCD。ABとDCは平行。対角線の交点O。底辺比"+v.p+"："+v.q+"。"+(reveal?"上"+v.top+"、下"+v.bottom+"、左右各"+v.side+"平方cm。":"");
  }else if(t==="tunnel-volume"){
-  const k=Math.min(290/v.W,145/v.D),x=65,y=44,W=v.W*k,D=v.D*k;
+  const k=Math.min(268/v.W,145/v.D),x=52,y=44,W=v.W*k,D=v.D*k;
   rect(x,y,W,D,"#f1f5f9");rect(x,y+D-(1+v.b)*k,W,v.b*k,"#dbe9fa");
   if(v.mode){rect(x+k,y,v.a*k,D,"#f5d69d");rect(x+k,y+D-(1+v.b)*k,v.a*k,v.b*k,"#b9c5d4")}
   text(x+W/2,25,"横 "+v.W+"cm",12);text(x+W+9,y+D/2,"奥行 "+v.D+"cm",11,"start");text(x+W/2,y+D-(1+v.b/2)*k+4,"A 幅"+v.b+"cm",11);

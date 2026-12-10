@@ -191,7 +191,7 @@
  return {id:id+":"+level+":"+i,topic:id,prompt,answer:String(answer),unit,hints,steps,values,diagram:null};
  }
  function advancedQuestion(id,i,level){
- const l=levels.indexOf(level),fraction=(a,b)=>{const g=gcd(Math.abs(a),b);return b/g===1?String(a/g):a/g+"/"+b/g},tri=n=>n*(n+1)/2;
+ const l=levels.indexOf(level),tri=n=>n*(n+1)/2;
  let prompt,answer,unit,hints,steps,values;
  if(id==="multiple-count"){
   const [a,b]=[[3,5],[4,6],[5,7],[6,8],[4,9],[6,10],[7,9],[8,12],[9,10],[10,15]][i],lo=l===0?1:11+3*i,hi=120+17*i+l*23,m=a*b/gcd(a,b),cnt=d=>Math.floor(hi/d)-Math.floor((lo-1)/d),A=cnt(a),B=cnt(b),C=cnt(m),N=hi-lo+1,union=A+B-C;
@@ -227,7 +227,7 @@
   const p=2+i%4,q=p+2+Math.floor(i/4),k=2+i,H=2*(p+q)*k,top=p*p*k,bottom=q*q*k,side=p*q*k,total=(p+q)*(p+q)*k;
   const base="台形ABCDでABとDCは平行、ABが短い底辺です。対角線ACとBDの交点をOとします。";
   if(l===0){prompt=base+" AB＝"+p+"cm、DC＝"+q+"cm、高さ"+H+"cmです。三角形ABOの面積は何cm²ですか。";answer=top;hints=["△ABOと△CDOは相似。","2つの三角形の高さの比もAB：DC。"];steps=["AB：DC＝"+p+"："+q+"なので、OからABまでの高さは"+H+"×"+p+"÷"+(p+q)+"＝"+(2*p*k)+"cm。","△ABO："+p+"×"+(2*p*k)+"÷2＝"+top+"cm²。"]}
-  else if(l===1){prompt=base+" AB：DC＝"+p+"："+q+"、台形全体の面積は"+total+"cm²です。三角形AODの面積は何cm²ですか。";answer=side;hints=["対角線でできる4つの三角形の面積比を考える。","△ABO：△AOD：△CDO：△BOC＝p²：pq：q²：pq。"];steps=["△ABOと△CDOは相似。面積比は"+p*p+"："+q*q+"。","△ABOと△AODはAOに対する高さの比がBO：DO＝"+p+"："+q+"なので、面積比は"+p+"："+q+"。","4つの面積比は"+p*p+"："+p*q+"："+q*q+"："+p*q+"、比の合計は"+(p+q)*(p+q)+"。","1つ分："+total+"÷"+(p+q)*(p+q)+"＝"+k+"。△AOD："+p*q+"×"+k+"＝"+side+"cm²。"]}
+  else if(l===1){prompt=base+" AB：DC＝"+p+"："+q+"、台形全体の面積は"+total+"cm²です。三角形AODの面積は何cm²ですか。";answer=side;hints=["対角線でできる4つの三角形の面積比を考える。","△ABO：△AOD：△CDO：△BOC＝p²：pq：q²：pq。"];steps=["△ABOと△CDOは相似。面積比は"+p*p+"："+q*q+"。","△ABOと△AODは、BD上のBOとDOを底辺とすると高さが共通。BO：DO＝"+p+"："+q+"なので、面積比も"+p+"："+q+"。","4つの面積比は"+p*p+"："+p*q+"："+q*q+"："+p*q+"、比の合計は"+(p+q)*(p+q)+"。","1つ分："+total+"÷"+(p+q)*(p+q)+"＝"+k+"。△AOD："+p*q+"×"+k+"＝"+side+"cm²。"]}
   else{prompt=base+" AB：DC＝"+p+"："+q+"、三角形CDOの面積は三角形ABOより"+(bottom-top)+"cm²大きいです。台形ABCD全体の面積は何cm²ですか。";answer=total;hints=["相似な上下の三角形の面積比の差を使う。","左右の三角形も含む4つの面積比を求めよう。"];steps=["△ABO：△CDO＝"+p*p+"："+q*q+"。","比の差"+(q*q-p*p)+"が"+(bottom-top)+"cm²なので比の1つ分は"+k+"cm²。","左右の三角形はそれぞれ"+p*q+"つ分。上下と合わせて"+(p+q)*(p+q)+"つ分。",k+"×"+(p+q)*(p+q)+"＝"+total+"cm²。"]}
   unit="cm²";values={mode:l,p,q,k,H,top,bottom,side,total};
  }else if(id==="tunnel-volume"){
