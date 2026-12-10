@@ -214,12 +214,12 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
    const touchContext=await browser.newContext({viewport:{width:320,height:740},hasTouch:true,isMobile:true,deviceScaleFactor:2});
    try{
     const touchPage=await touchContext.newPage();touchPage.setDefaultTimeout(5000);touchPage.on("pageerror",e=>errors.push(e.message));
-    async function tapPoint(p,id,touch){
+    async function tapPoint(p,id,touch,dx=0,dy=0){
      const hit=p.locator('#geometry-board [data-geometry-point="'+id+'"] circle').first();
      await hit.scrollIntoViewIfNeeded();
      const rect=await hit.boundingBox();
      assert.ok(rect&&rect.width>0&&rect.height>0,"SVG hit target missing: "+id);
-     const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+     const x=rect.x+rect.width/2+dx,y=rect.y+rect.height/2+dy;
      if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y);
     }
     for(const [p,touch] of [[page,false],[touchPage,true]]){
@@ -229,6 +229,18 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
       await p.locator("#geometry-start").click();await visible(p,"#geometry-board svg");
       const before=await p.evaluate(()=>JSON.stringify({...localStorage}));
       const q=await p.evaluate(({topic,n})=>MathGeometryBuilder.make(topic,"large",n),{topic,n});
+      if(topic==="l-three"){
+       // Offset beyond the old scaled hit circle, but within the 22 CSS px tolerance.
+       const delta=touch?16:21,button=p.locator('#geometry-points [data-point="C"]');
+       const original=await p.locator('#geometry-board [data-geometry-point="C"] circle').first().boundingBox();
+       assert.ok(original&&delta>original.width/2);
+       await tapPoint(p,"C",touch,delta,0);assert.equal(await button.getAttribute("aria-pressed"),"true","near miss selects C");
+       const svg=p.locator("#geometry-board svg");await svg.scrollIntoViewIfNeeded();const box=await svg.boundingBox();
+       assert.ok(box);
+       if(touch)await p.touchscreen.tap(box.x+3,box.y+3);else await p.mouse.click(box.x+3,box.y+3);
+       assert.equal(await button.getAttribute("aria-pressed"),"true","empty background must not change selection");
+       await tapPoint(p,"C",touch);assert.equal(await button.getAttribute("aria-pressed"),"false");
+      }
       for(const {id} of q.points){
        const button=p.locator('#geometry-points [data-point="'+id+'"]');
        await tapPoint(p,id,touch);
@@ -246,6 +258,12 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
       assert.equal(await p.locator("#geometry-board [data-drawn-line]").count(),2);
       await p.locator("#geometry-undo").click();assert.equal(await p.locator("#geometry-board [data-drawn-line]").count(),1);
       await p.locator("#geometry-clear").click();assert.equal(await p.locator("#geometry-board [data-drawn-line]").count(),0);
+      if(topic==="l-three"){
+       await p.locator("#geometry-check").click();await visible(p,"#geometry-result");
+       await tapPoint(p,"C",touch);assert.equal(await p.locator('#geometry-points [data-point="C"]').getAttribute("aria-pressed"),"false");
+       assert.equal(await p.locator("#geometry-board [data-drawn-line]").count(),0);
+       assert.equal(await p.locator('#geometry-points [data-point="C"]').isDisabled(),true);
+      }
       await noOverflow(p,"geometry pointer "+topic+" "+(touch?"touch 320":"desktop"));
       assert.equal(await p.evaluate(()=>JSON.stringify({...localStorage})),before);
      }
@@ -256,7 +274,7 @@ test("browser journeys: grade navigation, saved state, all lab quizzes, print ou
     await touchPage.locator("#geometry-start").click();await visible(touchPage,"#geometry-board svg");
     for(const id of ["G","J"]){await tapPoint(touchPage,"C",true);await tapPoint(touchPage,id,true);assert.equal(await touchPage.locator('#geometry-board [data-drawn-line="C-'+id+'"]').count(),1)}
     await noOverflow(touchPage,"geometry C touch 390");
-    console.log("Geometry pointer regression: all four shapes, each vertex, select/deselect, line creation, undo, clear, desktop mouse and 320/390px emulated touch verified.");
+    console.log("Geometry pointer regression: all four shapes, each vertex, near misses, ignored background, submission lock, select/deselect, line creation, undo, clear, desktop mouse and 320/390px emulated touch verified.");
    }finally{await touchContext.close()}
   }
   {const solidBefore=await page.evaluate(()=>JSON.stringify({...localStorage}));for(const topic of ["stacks","three-views","cross-holes","sections"]){await page.goto(base+"/admissions/solid-thinking.html?topic="+topic+"&range=large&support=predict&n=4");await visible(page,"#solid-start");await page.locator("#solid-start").click();await visible(page,"#solid-visual svg");assert.equal(await page.locator("#solid-result").isVisible(),false);const q=await page.evaluate(t=>MathSolidThinking.make(t,"large",4),topic);if(topic==="three-views"){assert.equal(await page.locator("#solid-clue-views .solid-projection").count(),3);assert.equal(await page.locator("#solid-candidate-views .solid-projection").count(),3);for(let y=0;y<q.D;y++)for(let x=0;x<q.W;x++){const n=q.extremes.minGrid[y][x];if(n>1){await page.locator('#solid-build-grid [data-x="'+x+'"][data-y="'+y+'"]').click();for(let k=1;k<n;k++)await page.locator("#solid-plus").click()}}}else{assert.equal(await page.locator("#solid-controls").isVisible(),false);await page.locator("#solid-unlock").click();await visible(page,"#solid-controls")}await page.locator("#solid-turn-right").click();assert.equal(await page.locator("#solid-angle").textContent(),"90°");await page.locator('#solid-views [data-value="front"]').click();await visible(page,"#solid-visual .solid-projection");await page.locator("#solid-section-toggle").click();await visible(page,"#solid-section-view .solid-projection");await visible(page,"#solid-section-3d svg");await page.locator('#solid-axes [data-value="x"]').click();await page.locator("#solid-layer-next").click();assert.ok((await page.locator("#solid-layer").textContent()).includes("2 /"));const sliceFaces=await page.evaluate(({topic,h})=>{const q=MathSolidThinking.make(topic,"large",4),c=topic==="three-views"?MathSolidThinking.fromHeights(h):q.cells,d=MathSolidThinking.slice(q,c,"x",1);return MathSolidThinking.faces(q,d.cells,1).length},{topic,h:q.extremes?.minGrid||null});assert.equal(await page.locator("#solid-section-3d [data-face]").count(),sliceFaces);await page.locator("#solid-hint").click();await visible(page,"#solid-hint-text");for(const f of q.fields)await page.locator('[data-field="'+f.id+'"]').fill(f.answer);await page.locator("#solid-check").click();await visible(page,"#solid-result");assert.ok((await page.locator("#solid-number-result").textContent()).includes(q.fields.length+" / "+q.fields.length+"問"));if(topic==="three-views"){assert.ok((await page.locator("#solid-construction-result").textContent()).includes("すべて満た"));assert.equal(await page.locator("#solid-example .solid-example-item").count(),2)}assert.ok((await page.locator("#solid-support-result").textContent()).includes("ヒントあり"));await page.setViewportSize({width:320,height:740});await noOverflow(page,"solid result "+topic+" 320");await page.locator("#solid-retry").click();assert.ok((await page.locator("#solid-condition").textContent()).includes("以前表示"));assert.equal(await page.locator("#solid-result").isVisible(),false);await page.locator("#solid-check").click();await visible(page,"#solid-result");assert.ok((await page.locator("#solid-number-result").textContent()).includes("0 /"));await page.locator("#solid-next").click();assert.ok((await page.locator("#solid-condition").textContent()).includes("6 / 10"));await noOverflow(page,"solid next "+topic+" 320");await page.setViewportSize({width:1024,height:768})}assert.equal(await page.evaluate(()=>JSON.stringify({...localStorage})),solidBefore);console.log("Solid viewing, rotations, sections, three-view construction, separate numeric answers and privacy verified.");}

@@ -66,6 +66,16 @@ function make(topic,range,index){
 }
 function addLine(q,lines,a,b){if(a===b||!q.points.some(p=>p.id===a)||!q.points.some(p=>p.id===b))return {lines:[...lines],status:"invalid"};const id=edge(a,b);if(q.blocked.includes(id))return {lines:[...lines],status:"boundary"};if(lines.includes(id))return {lines:[...lines],status:"duplicate"};if(lines.length>=6)return {lines:[...lines],status:"limit"};return {lines:[...lines,id],status:"added"}}
 function evaluate(q,lines,answers){const missing=q.required.filter(x=>!lines.includes(x)),extra=lines.filter(x=>!q.required.includes(x));const fields=q.fields.map(f=>{const raw=String(answers[f.id]??"").trim(),valid=!raw||!!M.parseAnswer(raw);return {id:f.id,answered:!!raw,valid,correct:!!raw&&valid&&M.correct(raw,f.answer)}});return {construction:!missing.length&&!extra.length,missing,extra,fields,numericCorrect:fields.filter(f=>f.correct).length,numericTotal:fields.length}}
+// Coordinates and radius are in CSS screen pixels, independent of the SVG viewBox.
+function nearestPoint(points,x,y,radius=22){
+ if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(radius)||radius<=0)return null;
+ const limit=radius*radius;let closest=null,best=limit,tie=false;
+ for(const p of points){const d=(p.x-x)**2+(p.y-y)**2;if(!Number.isFinite(d)||d>limit)continue;
+  if(closest===null||d<best-1e-6){closest=p.id;best=d;tie=false}
+  else if(Math.abs(d-best)<=1e-6)tie=true;
+ }
+ return tie?null:closest;
+}
 function nextIndex(index){return (index+1)%10}
-return {version,topics,ranges,supports,rangeLabels,make,edge,addLine,evaluate,nextIndex};
+return {version,topics,ranges,supports,rangeLabels,make,edge,addLine,evaluate,nearestPoint,nextIndex};
 });

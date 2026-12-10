@@ -5,3 +5,28 @@ test("eight thousand reproducible generation trials; segment state, boundary and
 test("large range scales only lengths by two and areas by four for matched conditions",()=>{for(const t of G.topics)for(let i=0;i<10;i++){const a=G.make(t.id,"small",i),b=G.make(t.id,"large",i);assert.deepEqual(a.required,b.required);assert.deepEqual(a.points.map(p=>[p.id,p.x*2,p.y*2]),b.points.map(p=>[p.id,p.x,p.y]));for(const [j,f] of a.fields.entries())assert.ok(close(Number(b.fields[j].answer),Number(f.answer)*(f.unit==="cm"?2:4)),a.id);assert.deepEqual(a.regions.map(r=>r.area*4),b.regions.map(r=>r.area))}});
 
 test("extra segments do not erase correctly calculated numerical results",()=>{for(const t of G.topics){const q=G.make(t.id,"small",0),candidate=q.points.flatMap((a,i)=>q.points.slice(i+1).map(b=>G.edge(a.id,b.id))).find(e=>!q.blocked.includes(e)&&!q.required.includes(e));if(candidate){const [a,b]=candidate.split("-"),newState=G.addLine(q,q.required,a,b);assert.equal(newState.status,"added");const answers=Object.fromEntries(q.fields.map(f=>[f.id,f.answer])),r=G.evaluate(q,newState.lines,answers);assert.equal(r.construction,false);assert.deepEqual(r.extra,[candidate]);assert.equal(r.missing.length,0);assert.equal(r.numericCorrect,q.fields.length)}}});
+
+test("vertex hit testing is CSS-pixel based, bounded, closest-first and rejects exact ties",()=>{
+ const ps=[{id:"A",x:50,y:50},{id:"B",x:80,y:50}];
+ assert.equal(G.nearestPoint(ps,50,50),"A");
+ assert.equal(G.nearestPoint(ps,61,50),"A");
+ assert.equal(G.nearestPoint(ps,69,50),"B");
+ assert.equal(G.nearestPoint([...ps].reverse(),69,50),"B");
+ assert.equal(G.nearestPoint(ps,65,50),null);
+ assert.equal(G.nearestPoint([...ps].reverse(),65,50),null);
+ assert.equal(G.nearestPoint(ps,50,72),"A");
+ assert.equal(G.nearestPoint(ps,50,72.01),null);
+ assert.equal(G.nearestPoint(ps,NaN,50),null);
+ assert.equal(G.nearestPoint(ps,50,50,-1),null);
+ assert.equal(G.nearestPoint([],50,50),null);
+ let tested=0;
+ for(const t of G.topics)for(const range of G.ranges)for(let i=0;i<10;i++){
+  const q=G.make(t.id,range,i),mx=Math.max(...q.points.map(p=>p.x)),my=Math.max(...q.points.map(p=>p.y)),s=Math.min(294/mx,208/my);
+  for(const w of [250,280,350,630]){
+   const k=w/420,screen=q.points.map(p=>({id:p.id,x:(210-mx*s/2+p.x*s)*k,y:(143-my*s/2+p.y*s)*k}));
+   for(const p of screen){assert.equal(G.nearestPoint(screen,p.x,p.y),p.id,q.id+" at "+w+"px");tested++}
+   assert.equal(G.nearestPoint(screen,0,0),null);
+  }
+ }
+ assert.equal(tested,1920);
+});
