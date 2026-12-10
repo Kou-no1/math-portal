@@ -3251,6 +3251,7 @@
       ],
       "parts": [
         "questions",
+        "hints",
         "solutions",
         "guide"
       ],
@@ -3267,7 +3268,15 @@
         "productionUrlApproved": false,
         "sales": "not-approved",
         "privacy": "no-recording"
-      }
+      },
+      "edition": "P1.1",
+      "hints": {
+        "items": 59,
+        "steps": 118,
+        "separate": true
+      },
+      "visualTopics": 5,
+      "observationGuides": 18
     }
   }
 }
