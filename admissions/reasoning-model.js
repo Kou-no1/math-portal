@@ -27,7 +27,7 @@ case "via":{const w=a+2,h=k+2,x=1+s%(w-1),y=1+s%(h-1);set(`(0,0)から(${w},${h}
 case "remainder":{a=3+s%4;b=a+1+k;k=1+s%(a-1);set(`1から${n}までで${a}で割っても${b}で割っても余り${k}となる数は何個？`,[`${a}で割る→余り${k}`,`${b}で割る→余り${k}`],1+Math.floor((n-k)/lcm(a,b)),`${k}から最小公倍数${lcm(a,b)}ずつ増える数を数える。`,"remainders",{a,b,k,n});break}
 case "budget":{const A=[20+a,35+a,50+a],B=[30+b,40+b,55+b,70+b],limit=65+s%51;set(`A・Bから1つずつ選び、合計${limit}円以下になる組合せは何通り？`,["A（円）："+A.join("・"),"B（円）："+B.join("・")],sum(A.map(x=>B.filter(y=>x+y<=limit).length)),"Aの価格ごとに選べるBを数えて足す。","cases",{A,B,limit});break}
 default:throw RangeError("kind")}
-return {id:"NRX-"+kind+"-"+s,kind,seed:s,prompt,visual,answer,steps,route,values,group:checkKinds.includes(kind)?groups[Math.floor(checkKinds.indexOf(kind)/2)]:"複合問題"}}
+return {id:"NRX-"+kind+"-"+s,kind,seed:s,prompt,visual,answer,unit:({"ten":"個","reverse":"","ratio":"cm","sumdiff":"枚","divisor":"個","lcm":"","sequence":"","cycle":"","pair":"通り","union":"人","order":"人","path":"通り","overlap":"個","group":"番目","repeat":"個","via":"通り","remainder":"個","budget":"通り"})[kind],steps,route,values,group:checkKinds.includes(kind)?groups[Math.floor(checkKinds.indexOf(kind)/2)]:"複合問題"}}
 function check(form){if(!["A","B"].includes(form))throw RangeError("form");return checkKinds.map((k,i)=>question(k,i+(form==="B"?111:10)))}
 function compound(seed){return compoundKinds.map(k=>question(k,seed))}
 function grade(q,raw){const x=String(raw??"").trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xff10));return !x?"blank":!/^\d+$/.test(x)?"invalid":Number(x)===q.answer?"correct":"incorrect"}
@@ -44,9 +44,29 @@ const science=[
 ["shadow","影の観測","同じ高さの棒の仮想観測値。影の長さだけでは方角は判断できない。",[["時刻","影(cm)"],["9時",120],["10時",90],["11時",70],["12時",60],["13時",65]],[["時刻","天気"],["9〜12時","晴"],["13時","薄曇り"]],[["9時から12時までに何cm短くなった？",60,"120−60"],["9時は12時の何倍？",2,"120÷60"],["10時から11時に何cm短くなった？",20,"90−70"]],"12時が一日で最短と断定できない理由と追加観測。","時刻の間や他の時間が未観測。細かい間隔で測り天気も記録する。",["観測範囲","測定間隔","条件記録"]],
 ["water","雨水の利用計画","容量100L、月曜朝の流入前30L。朝流入し上限を超える分はあふれ、午後に使用する仮想計画。",[["日","流入(L)","使用(L)"],["月",40,20],["火",60,30],["水",20,25]],[["追加用途","使用(L)"],["花壇A",10],["花壇B",20],["清掃",15]],[["月曜の使用後の残量は何L？",50,"30＋40−20"],["追加使用しない火曜朝は何Lあふれる？",10,"50＋60−100"],["追加使用しない水曜の使用後は何L？",65,"火曜100−30、水曜70＋20−25"]],"月曜の追加使用を1つ選び、あふれない理由を説明。","花壇Aに10L使うと40＋60＝100L。他の選択も100L以下なら可。",["10L以上","用途と量","100L以下の計算"]],
 ["energy","教室の電力量","同じ明るさの照明の仮想資料。電力量(Wh)＝電力(W)×時間(h)×台数。",[["照明","1台(W)","台数"],["旧",40,8],["新",15,8]],[["日","時間(h)"],["月",5],["火",4],["水",6]],[["旧照明の月曜の電力量は何Wh？",1600,"40×8×5"],["新照明の月曜の電力量は何Wh？",600,"15×8×5"],["3日で交換により何Wh減る？",3000,"(40−15)×8×15"]],"交換せずに減らす方法と比較条件を説明。","不要な照明を消し使用時間や台数を減らす。必要な明るさや利用条件をそろえる。",["時間・台数","式との関係","必要な明るさ・条件"]]
-].map(([id,title,intro,t1,t2,nums,prompt,sample,rubric])=>({id,title,intro,tables:[t1,t2],questions:nums.map(([prompt,answer,steps],i)=>({id:"NRX-S-"+id+"-"+(i+1),prompt,answer,steps,visual:[],route:"unit-rate"})),written:{id:"NRX-S-"+id+"-4",prompt,sample,rubric}}));
+].map(([id,title,intro,t1,t2,nums,prompt,sample,rubric])=>({id,title,intro,tables:[t1,t2],questions:nums.map(([prompt,answer,steps],i)=>({id:"NRX-S-"+id+"-"+(i+1),prompt,answer,unit:({"ramp":["J","N","N"],"dissolve":["g","g","g"],"seed":["％","％","cm"],"shadow":["cm","倍","cm"],"water":["L","L","L"],"energy":["Wh","Wh","Wh"]})[id][i],steps,visual:[],route:"unit-rate"})),written:{id:"NRX-S-"+id+"-4",prompt,sample,rubric}}));
+function checkStudy(q){
+ const v=q.values,a=q.answer;let hints,steps,check;
+ switch(q.kind){
+ case "ten":hints=["10の枠の空きを数えよう。","10から入っている数を引こう。"];steps=[`10−${v.a}＝${a}個。`];check=`${v.a}＋${a}＝10個。`;break;
+ case "reverse":hints=["結果と足した数を確認しよう。","結果から足した数を引こう。"];steps=[`${v.n}−${v.b}＝${a}。`];check=`${a}＋${v.b}＝${v.n}。`;break;
+ case "ratio":{const total=(v.a+v.b)*v.k;hints=["比の合計は何つ分になるかな？","1つ分の長さにAの比の数をかけよう。"];steps=[`${total}÷(${v.a}＋${v.b})＝${v.k}cm（1つ分）。`,`${v.k}×${v.a}＝${a}cm（A）。`];check=`Bは${v.k*v.b}cm。${a}＋${v.k*v.b}＝${total}cm。`;break}
+ case "sumdiff":hints=["同じ部分と余分な部分を分けよう。","合計から差を引いて2等分する。"];steps=[`${2*v.n+v.b}−${v.b}＝${2*v.n}枚。`,`${2*v.n}÷2＝${a}枚（B）。`];check=`Aは${a+v.b}枚。${a+v.b}＋${a}＝${2*v.n+v.b}枚。`;break;
+ case "divisor":{let e=0,x=v.x;while(x%2===0){e++;x/=2}hints=["素因数分解の指数に注目。","それぞれ0乗から選ぶ指数の個数をかける。"];steps=[`${v.x}＝2の${e}乗×3。指数の選び方は${e+1}通りと2通り。`,`${e+1}×2＝${a}個。`];const divisors=Array.from({length:v.x},(_,i)=>i+1).filter(d=>v.x%d===0);check=`正の約数：${divisors.join("、")}（${divisors.length}個）。`;break}
+ case "lcm":{const gcd=(a,b)=>b?gcd(b,a%b):a,g=gcd(v.a,v.b);hints=["2つの数の倍数を順に並べよう。","初めて共通する正の数を探す。"];steps=[`最大公約数は${g}。`,`${v.a}×${v.b}÷${g}＝${a}。`];check=`${a}は${v.a}の${a/v.a}倍、${v.b}の${a/v.b}倍。それより小さい正の共通の倍数はない。`;break}
+ case "sequence":hints=["隣り合う項の差を見よう。","第1項から何回増えるかな？"];steps=[`第${v.k+5}項までは${v.k+4}回増える。`,`${v.a}＋${v.k+4}×${v.b}＝${a}。`];check=`第1項から${v.b}を順に足すと、第${v.k+5}項は${a}。`;break;
+ case "cycle":{const remainder=(v.n-1)%v.a;hints=["1周期の長さを確認しよう。","番目から1を引いた数を周期で割る。"];steps=[`(${v.n}−1)÷${v.a}の余りは${remainder}。`,`${remainder}＋1＝${a}。`];check=`${v.n-a}は${v.a}の倍数。${v.n}番目と${a}番目は同じ番号。`;break}
+ case "pair":hints=["上着を1種類に決めるとズボンは何通り？","上着の種類の数だけ繰り返そう。"];steps=[`上着1種類につき${v.b}通り。`,`${v.a}×${v.b}＝${a}通り。`];check=`${v.a}行×${v.b}列の組合せ表で${a}マス。`;break;
+ case "union":hints=["両方に入る人を2回数えていないかな？","重複を1回だけ引こう。"];steps=[`${v.n}＋${v.n+v.b}＝${2*v.n+v.b}人。`,`${2*v.n+v.b}−${v.a}＝${a}人。`];check=`Aだけ${v.n-v.a}人、両方${v.a}人、Bだけ${v.n+v.b-v.a}人を足すと${a}人。`;break;
+ case "order":hints=["AとB本人も1人ずつ数える。","前・A・間・B・後の5部分を足そう。"];steps=[`${v.a}＋1＋${v.b}＋1＋${v.k}＝${a}人。`];check=`Aは前から${v.a+1}番目、Bは前から${v.a+v.b+2}番目。Bの後ろの${v.k}人も足すと${a}人。`;break;
+ case "path":{const w=v.a,h=v.k+1;hints=["右と上の合計は何回？","各交点への経路数は左と下から来る数を足そう。"];steps=[`右${w}回、上${h}回。左端・下端へ着く道はそれぞれ1通り。`,`各交点に着く数を左と下の和で順に求めると終点は${a}通り。`];check=`右・上の並べ方は合計${w+h}回のうち右へ進む${w}回を選ぶので${a}通り。`;break}
+ default:throw RangeError("check kind");
+ }
+ return {hints,steps,check}
+}
 function study(q){
  if(q.reviewStudy)return q.reviewStudy;
+ if(checkKinds.includes(q.kind))return checkStudy(q);
  const v=q.values;if(!v)return {hints:[],steps:[q.steps],check:"資料の数値を式に戻して確認しよう。"};
  const range=n=>Array.from({length:n},(_,i)=>i+1),sum=x=>x.reduce((a,b)=>a+b,0),gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a*b/gcd(a,b),choose=(n,k)=>{let z=1;for(let i=1;i<=k;i++)z=z*(n-i+1)/i;return Math.round(z)};
  let hints=[],steps=[],check="";
@@ -101,8 +121,8 @@ function reviewPlan(form,kind){
  const fixed=reviewData(form,kind);
  for(let s=200;s<1000&&variants.length<2;s++){const q=question(kind,s);if(!seen.has(q.prompt)){seen.add(q.prompt);variants.push(q)}}
  if(variants.length!==2)throw Error("variants");
- const original=variants[form==="A"?0:1],hints={ten:["10の枠の空きを数えよう。","10から入っている数を引こう。"],reverse:["結果と足した数に注目。","結果から足した数を引く。"],ratio:["比の合計が全体の何つ分？","1つ分の長さにAの比をかける。"],sumdiff:["同じ部分と差を分ける。","合計から差を引いて2等分する。"],divisor:["素因数分解の指数に注目。","指数は0乗から選び、選び方をかける。"],lcm:["2つの倍数を並べよう。","最初の共通する正の倍数を探す。"],sequence:["隣り合う項の差を考える。","第1項から何回増えるか数える。"],cycle:["1周期の長さを確認。","番目から1を引いた数の余りを使う。"],pair:["上着を1つ固定して考える。","ズボンの数を上着の数だけ足す。"],union:["両方の人は重複して数えられる。","重複を1回だけ引こう。"],order:["本人A・Bも数える。","前・A・間・B・後を足す。"],path:["右と上を合わせた回数は？","その中で右へ進む位置を選ぶ。"]}[kind];
- const variant={...original,reviewStudy:{hints,steps:[original.steps,`答え：${original.answer}。`],check:"問題の数量・条件と図や式が一致しているか確かめよう。"}};
+ const original=variants[form==="A"?0:1];
+ const variant={...original,reviewStudy:checkStudy(original)};
  return [{stage:"base",label:"基礎を確かめる",question:fixed[0]},{stage:"variant",label:"似た問題で試す",question:variant},{stage:"transfer",label:"別の場面で使う",question:fixed[1]}]
 }
 function reviewCandidates(form,states){

@@ -3609,7 +3609,21 @@
               "actual": 25,
               "cause": "path-first-page-split"
             }
-          }
+          },
+          "lastVerifiedPrint": {
+            "commit": "bc24bdf580d511c0f3107d051a4dc240d35dd0ce",
+            "run": 48675118069,
+            "artifact": 16469019691,
+            "physicalPages": 168,
+            "books": 8,
+            "ci": "passed",
+            "overviewImageReview": "168-page-contact-sheets-inspected",
+            "textBounds": "168-pages-within-22pt-inset",
+            "fullSizeVisualReview": "representative-only",
+            "physicalTestPrint": "pending",
+            "note": "Historical verification of pinned commit; changes after this commit require fresh review."
+          },
+          "answerPresentation": "canonical-unit-and-worked-numeric-explanation"
         }
       }
     }
