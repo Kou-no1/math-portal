@@ -3438,6 +3438,28 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending",
       "normReferenced": false
+    },
+    "geometryRoute": {
+      "version": "GR1",
+      "url": "./admissions/geometry-route.html",
+      "stages": 6,
+      "lessons": 36,
+      "goals": [
+        "all",
+        "plane",
+        "solid",
+        "entrance"
+      ],
+      "planCounts": [
+        1,
+        2,
+        3
+      ],
+      "source": "existing-modules",
+      "abilityMapping": "provisional",
+      "recording": "none",
+      "gating": false,
+      "reviewStatus": "teacher-review-pending"
     }
   }
 }
