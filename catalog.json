@@ -3516,17 +3516,30 @@
       },
       "lab": {
         "topics": 4,
-        "conditionsPerTopic": 20
+        "conditionsPerTopic": 20,
+        "distinctConditionsPerTopic": 20
       },
       "compound": {
         "topics": 6,
         "conditionsPerTopic": 20,
-        "slots": 120
+        "slots": 120,
+        "practiceBands": {
+          "names": [
+            "small",
+            "standard",
+            "large"
+          ],
+          "conditionsPerBand": 10,
+          "distinctConditionsPerTopic": 30,
+          "calibratedDifficulty": false
+        },
+        "hintSteps": 2
       },
       "print": {
-        "packs": 3,
+        "packs": 4,
         "parts": [
           "questions",
+          "hints",
           "answers"
         ]
       },
