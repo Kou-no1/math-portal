@@ -485,20 +485,20 @@
   "secondary_ids": [
    "N01"
   ],
-  "title": null,
-  "url": null,
+  "title": "多い方と差を見つける",
+  "url": "./number-lab.html?skill=N02",
   "home": "ボタンを2列に並べ、1つずつ対応させて多い方と差を確かめる。",
-  "status": "dedicated-digital-pending"
+  "status": "dedicated-practice"
  },
  {
   "primary_id": "N03",
   "secondary_ids": [
    "N02"
   ],
-  "title": null,
-  "url": null,
+  "title": "並べ替えて数を確かめる",
+  "url": "./number-lab.html?skill=N03",
   "home": "同じ6個の積み木を並べ直す。数える前に個数が変わるか予想し、数えて確かめる。",
-  "status": "dedicated-digital-pending"
+  "status": "dedicated-practice"
  },
  {
   "primary_id": "N04",
@@ -580,10 +580,10 @@
    "N03",
    "N05"
   ],
-  "title": null,
-  "url": null,
+  "title": "移動の前後で全部の数と差を比べる",
+  "url": "./number-lab.html?skill=N08",
   "home": "2つの皿に5個と3個。1個を移す前後で全部の個数と両方の差を比べる。",
-  "status": "dedicated-digital-pending"
+  "status": "dedicated-practice"
  },
  {
   "primary_id": "N16",
@@ -591,10 +591,10 @@
    "N08",
    "N14"
   ],
-  "title": null,
-  "url": null,
+  "title": "移動したあとの両方の数を考える",
+  "url": "./number-lab.html?skill=N16",
   "home": "4個と2個の皿を用意し、左から右に1個移して両方の個数を別々に書く。",
-  "status": "dedicated-digital-pending"
+  "status": "dedicated-practice"
  },
  {
   "primary_id": "N17",
@@ -602,10 +602,10 @@
    "N16",
    "N12"
   ],
-  "title": null,
-  "url": null,
+  "title": "2つの皿を同じ数にする",
+  "url": "./number-lab.html?skill=N17",
   "home": "8個と4個の皿から、数を増減せず両方を同じ数にする方法を試す。",
-  "status": "dedicated-digital-pending"
+  "status": "dedicated-practice"
  },
  {
   "primary_id": "N10",
