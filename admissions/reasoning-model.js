@@ -62,7 +62,7 @@ function study(q){
 }
 function practiceSeeds(kind,level){
  if(!compoundKinds.includes(kind)||!["small","standard","large"].includes(level))throw RangeError("practice");
- const rank=q=>{const v=q.values;switch(kind){case"overlap":return v.n+v.a+v.b;case"group":return v.t;case"repeat":return v.n+v.pattern.length*2;case"via":return v.w+v.h;case"remainder":return v.n+v.a+v.b;case"budget":return v.A.length*v.B.length+Math.abs(v.limit-100)/100;default:return 0}};
+ const rank=q=>{const v=q.values;switch(kind){case"overlap":return v.n+v.a+v.b;case"group":return v.t;case"repeat":return v.n+v.pattern.length*2;case"via":return v.w+v.h;case"remainder":return v.n+v.a+v.b;case"budget":return v.limit+v.A.reduce((a,b)=>a+b,0)+v.B.reduce((a,b)=>a+b,0);default:return 0}};
  const unique=new Map();for(let s=0;s<1000;s++){const q=question(kind,s);if(!unique.has(q.prompt))unique.set(q.prompt,q)}
  const ordered=[...unique.values()].sort((a,b)=>rank(a)-rank(b)||a.seed-b.seed),len=ordered.length;
  const start=level==="small"?0:level==="standard"?Math.floor(len/2)-5:len-10;
