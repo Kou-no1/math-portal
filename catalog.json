@@ -3325,6 +3325,32 @@
         "reviewStatus": "teacher-review-pending",
         "transferValidated": false
       }
+    },
+    "strategy": {
+      "version": "R1",
+      "url": "./admissions/strategy.html",
+      "topics": [
+        "sumdiff",
+        "multiple-count",
+        "grouped-sequence",
+        "lattice-path",
+        "similarity-area",
+        "trapezoid-cross",
+        "tunnel-volume",
+        "auxiliary"
+      ],
+      "conditions": 72,
+      "source": "existing-1080-conditions",
+      "multipleMethods": true,
+      "auxiliaryLines": [
+        "vertical",
+        "horizontal",
+        "complete",
+        "diagonal"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
     }
   }
 }
