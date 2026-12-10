@@ -28,7 +28,7 @@ case "remainder":{a=3+s%4;b=a+1+k;k=1+s%(a-1);set(`1から${n}までで${a}で�
 case "budget":{const A=[20+a,35+a,50+a],B=[30+b,40+b,55+b,70+b],limit=65+s%51;set(`A・Bから1つずつ選び、合計${limit}円以下になる組合せは何通り？`,["A（円）："+A.join("・"),"B（円）："+B.join("・")],sum(A.map(x=>B.filter(y=>x+y<=limit).length)),"Aの価格ごとに選べるBを数えて足す。","cases",{A,B,limit});break}
 default:throw RangeError("kind")}
 return {id:"NRX-"+kind+"-"+s,kind,seed:s,prompt,visual,answer,steps,route,values,group:checkKinds.includes(kind)?groups[Math.floor(checkKinds.indexOf(kind)/2)]:"複合問題"}}
-function check(form){return checkKinds.map((k,i)=>question(k,i+(form==="B"?110:10)))}
+function check(form){if(!["A","B"].includes(form))throw RangeError("form");return checkKinds.map((k,i)=>question(k,i+(form==="B"?111:10)))}
 function compound(seed){return compoundKinds.map(k=>question(k,seed))}
 function grade(q,raw){const x=String(raw??"").trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xff10));return !x?"blank":!/^\d+$/.test(x)?"invalid":Number(x)===q.answer?"correct":"incorrect"}
 function lab(topic,s){const cards=["A","B","C","D"],p=cards.slice(s%4).concat(cards.slice(0,s%4));if(topic==="order")return {topic,title:"4枚を条件どおりに並べよう",rules:[p[3]+"は最後",p[1]+"は"+p[0]+"のすぐ後",p[0]+"は"+p[2]+"より前"],items:cards,solution:p,route:"ordering"};
