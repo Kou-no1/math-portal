@@ -3482,6 +3482,29 @@
       "normReferenced": false,
       "equated": false,
       "reviewStatus": "teacher-review-pending"
+    },
+    "numberRoute": {
+      "version": "NR1",
+      "url": "./admissions/number-route.html",
+      "stages": 6,
+      "lessons": 35,
+      "goals": [
+        "all",
+        "number",
+        "pattern",
+        "logic"
+      ],
+      "planCounts": [
+        1,
+        2,
+        3
+      ],
+      "source": "existing-modules",
+      "abilityMapping": "provisional",
+      "recording": "none",
+      "gating": false,
+      "print": "visual-cues-and-writing-grid",
+      "reviewStatus": "teacher-review-pending"
     }
   }
 }
