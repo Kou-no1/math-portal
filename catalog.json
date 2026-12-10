@@ -3505,6 +3505,39 @@
       "gating": false,
       "print": "visual-cues-and-writing-grid",
       "reviewStatus": "teacher-review-pending"
+    },
+    "reasoningCenter": {
+      "version": "NRX1",
+      "url": "./admissions/reasoning.html",
+      "check": {
+        "forms": 2,
+        "perForm": 12,
+        "conditions": 24
+      },
+      "lab": {
+        "topics": 4,
+        "conditionsPerTopic": 20
+      },
+      "compound": {
+        "topics": 6,
+        "conditionsPerTopic": 20,
+        "slots": 120
+      },
+      "print": {
+        "packs": 3,
+        "parts": [
+          "questions",
+          "answers"
+        ]
+      },
+      "science": {
+        "cases": 6,
+        "numeric": 18,
+        "written": 6,
+        "materials": 12
+      },
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
     }
   }
 }
