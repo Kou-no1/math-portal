@@ -2988,6 +2988,56 @@
           "materialCount": 3,
           "dataStatus": "original-simulated",
           "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "pulley-work",
+          "title": "かっ車の仕組みと仕事の量を比べる",
+          "domain": "物理・力と距離・条件選択",
+          "category": "physics",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "gas-yield",
+          "title": "発生する気体の量と実験条件",
+          "domain": "化学・反応する量・反復測定",
+          "category": "chemistry",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "pollination-fruit",
+          "title": "花粉と実のでき方を調べる",
+          "domain": "生物・受粉・割合・対照実験",
+          "category": "biology",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "river-rain-lag",
+          "title": "雨がやんだ後の川の水位を読み取る",
+          "domain": "地学・気象・時系列・観測の限界",
+          "category": "earth",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "lunch-waste",
+          "title": "給食の食べ残しを減らす計画を評価する",
+          "domain": "数理・環境・単位量・公平な比較",
+          "category": "environment",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
         }
       ],
       "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
@@ -3028,8 +3078,8 @@
         }
       ],
       "solutionBook": "./admissions/answers.html?mode=science",
-      "writtenAnswerNotes": 21,
-      "multiSourceSets": 11,
+      "writtenAnswerNotes": 26,
+      "multiSourceSets": 16,
       "categories": [
         {
           "id": "physics",
@@ -3082,7 +3132,7 @@
       "stores": "latest-category-only",
       "mathTopics": 30,
       "techniques": 8,
-      "scienceSets": 21,
+      "scienceSets": 26,
       "compoundQuestions": 18,
       "sessionOptions": [
         3,
