@@ -78,9 +78,9 @@
    ],
    [
     "end",
-    "上限以下だけを数え、下限の条件は無視する",
+    "範囲全体の個数をそのまま答えにする",
     false,
-    "下限が1より大きい場合は、範囲外の数が混ざります。下限も確認してください。"
+    "指定された倍数の条件で選ぶ必要があり、範囲内のすべての数が当てはまるわけではありません。"
    ]
   ],
   "reasons": [
@@ -202,7 +202,7 @@
    ],
    [
     "same",
-    "横と縦のマス数が分かれば経由条件は無視できる",
+    "点Pの経由条件が指定されていても、横と縦のマス数だけで答えが決まる",
     false,
     "Pを通るかどうかは経路数に影響します。"
    ]
@@ -368,7 +368,7 @@
   "topic": "auxiliary",
   "title": "補助線を選んで分ける",
   "skill": "L字形の補助線",
-  "base": "../foundation/#triangle-area",
+  "base": "../lab/#area",
   "choices": [
    [
     "vertical",
@@ -424,7 +424,13 @@ function item(topic,level,index){const u=units.find(x=>x.topic===topic);if(!u||!
 function session(topic,level,seed,count=4){if(!levels.includes(level)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw RangeError("session");if(topic!=="mixed"){if(!units.some(u=>u.topic===topic))throw RangeError("topic");return shuffle(indices,seed).map(i=>item(topic,level,i))}if(![4,8].includes(count))throw RangeError("count");return shuffle(units,seed).slice(0,count).map((u,i)=>item(u.topic,level,indices[(seed+i)%indices.length]))}
 function evaluate(r,choice,reason,raw,helped=false){const c=r.choices.find(x=>x.id===choice),why=r.reasons.find(x=>x.id===reason);if(!c||!why)throw RangeError("choice");const text=String(raw??"").trim(),valid=!text||!!M.parseAnswer(text);return {route:c.fit,routeFeedback:c.feedback,reason:why.fit,reasonFeedback:why.feedback,numeric:!!text&&valid&&M.correct(text,r.question.answer),answered:!!text,valid,helped:!!helped}}
 function detail(r){return S.detail(r.question)}
-function auxGeometry(r,choice){if(r.topic!=="auxiliary")return null;const v=r.question.values,W=v.W,H=v.H,w=v.w,h=v.h,corner=[w,H-h],points=[[0,0],[w,0],corner,[W,H-h],[W,H],[0,H]],lines={vertical:[[corner,[w,H]]],horizontal:[[corner,[0,H-h]]],complete:[[[w,0],[W,0]],[[W,0],[W,H-h]]],diagonal:[[corner,[0,H]]]};return {W,H,w,h,points,lines:lines[choice]||[],known:{W,H,w,h:v.mode===2?null:h},missing:v.mode===0?{mw:v.mw,mh:v.mh}:null}}
+function auxGeometry(r,choice){if(r.topic!=="auxiliary")return null;const v=r.question.values,W=v.W,H=v.H,w=v.w,h=v.mode===2?H*0.36:v.h,corner=[w,H-h],points=[[0,0],[w,0],corner,[W,H-h],[W,H],[0,H]],lines={vertical:[[corner,[w,H]]],horizontal:[[corner,[0,H-h]]],complete:[[[w,0],[W,0]],[[W,0],[W,H-h]]],diagonal:[[corner,[0,H]]]};return {W,H,w,h,points,lines:lines[choice]||[],schematic:v.mode===2,known:{W,H,w,h:v.mode===2?null:h},missing:v.mode===0?{mw:v.mw,mh:v.mh}:null}}
+function auxWorked(r,choice){if(r.topic!=="auxiliary"||!["vertical","horizontal","complete"].includes(choice))return null;const v=r.question.values,{W,H,w,h,mw,mh,area}=v,left=w*H,top=w*mh,lower=W*h,rest=mw*h,full=W*H,missing=mw*mh;let steps,result;
+ if(choice==="vertical"){if(v.mode===2){result=(area-left)/mw;steps=["左の長方形の面積："+w+"×"+H+"＝"+left+"cm²。","右下の長方形の面積："+area+"−"+left+"＝"+rest+"cm²。","その幅は"+W+"−"+w+"＝"+mw+"cm。右の縦辺："+rest+"÷"+mw+"＝"+result+"cm。"]}else{result=left+rest;steps=["左の長方形："+w+"×"+H+"＝"+left+"cm²。","右下の長方形："+mw+"×"+h+"＝"+rest+"cm²。","2つを足す："+left+"＋"+rest+"＝"+result+"cm²。"]}}
+ else if(choice==="horizontal"){if(v.mode===2){result=(area-w*H)/(W-w);steps=["右の縦辺を□cmとすると、上左の長方形は "+w+"×("+H+"−□)、下全体は"+W+"×□。","上左と下の左側を合わせると"+w+"×"+H+"＝"+left+"cm²。下の右側は("+W+"−"+w+")×□。","面積の差："+area+"−"+left+"＝"+rest+"cm²。□＝"+rest+"÷"+mw+"＝"+result+"cm。"]}else{result=top+lower;steps=["上左の高さ："+H+"−"+h+"＝"+mh+"cm。","上左："+w+"×"+mh+"＝"+top+"cm²、下全体："+W+"×"+h+"＝"+lower+"cm²。",top+"＋"+lower+"＝"+result+"cm²。"]}}
+ else{if(v.mode===2){result=H-(full-area)/mw;steps=["全体の長方形："+W+"×"+H+"＝"+full+"cm²。","欠けた面積："+full+"−"+area+"＝"+missing+"cm²。幅は"+W+"−"+w+"＝"+mw+"cm。","欠けた高さ："+missing+"÷"+mw+"＝"+mh+"cm。右の縦辺："+H+"−"+mh+"＝"+result+"cm。"]}else{result=full-missing;steps=["全体の長方形："+W+"×"+H+"＝"+full+"cm²。","欠けた長方形："+mw+"×"+mh+"＝"+missing+"cm²。",full+"−"+missing+"＝"+result+"cm²。"]}}
+ return {choice,steps,result:String(result),check:"左と右下の面積は"+left+"＋"+rest+"＝"+area+"cm²、上左と下全体は"+top+"＋"+lower+"＝"+area+"cm²、全体から欠けた部分を引いても"+full+"−"+missing+"＝"+area+"cm²。"};
+}
 function report(results){return {total:results.length,numericCorrect:results.filter(r=>r.numeric).length,routeFit:results.filter(r=>r.route===true).length,routeUnrated:results.filter(r=>r.route===null).length,reasonFit:results.filter(r=>r.reason===true).length,reasonUnrated:results.filter(r=>r.reason===null).length,helped:results.filter(r=>r.helped).length}}
-return {version,units,levels,indices,item,session,evaluate,detail,auxGeometry,report};
+return {version,units,levels,indices,item,session,evaluate,detail,auxGeometry,auxWorked,report};
 });
