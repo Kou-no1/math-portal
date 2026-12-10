@@ -3536,7 +3536,7 @@
         "hintSteps": 2
       },
       "print": {
-        "packs": 4,
+        "packs": 5,
         "parts": [
           "questions",
           "hints",
@@ -3565,7 +3565,31 @@
         "source": "session-check-or-free-choice",
         "assessment": "first-and-latest-response-support-separated",
         "recording": "none",
-        "masteryValidated": false
+        "masteryValidated": false,
+        "paper": {
+          "version": "NRP1",
+          "scopes": [
+            "topic",
+            "group",
+            "all"
+          ],
+          "topicPacks": 24,
+          "groupPacks": 12,
+          "completePacks": 2,
+          "questions": 72,
+          "parts": [
+            "questions",
+            "hints",
+            "answers",
+            "guide"
+          ],
+          "visualSource": "canonical-question-values",
+          "links": "development-local-exact-form-kind-stage",
+          "productionQR": "not-approved",
+          "recording": "none",
+          "publication": "draft",
+          "reviewStatus": "teacher-review-pending"
+        }
       }
     }
   }

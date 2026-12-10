@@ -113,5 +113,37 @@ function reviewStatus(r){
  if(!r||!r.first)return r?.revealed?"解説を確認":r?.hints?"ヒントを確認":"未実施";
  return (r.first==="correct"?"初回正答":"初回は見直し")+(r.firstSupport?"（支援あり）":"（支援なし）")+(r.latest!==r.first?"・再回答："+(r.latest==="correct"?"正答":"見直し"):"")
 }
-return {checkKinds,compoundKinds,groups,topics,question,check,compound,grade,lab,pathState,labCorrect,science,study,practiceSeeds,labFeedback,reviewPlan,reviewCandidates,reviewStatus};
+const reviewGuideRows=[["ten","10のまとまり","全部を10にそろえて、空きと入っている数を区別する。","10マスにおはじきを何個か置いて、空いている場所を指さす。置く個数を変える。","今ある数と、あと必要な数はどこ？","空きを一つずつ数える方法と、10から引く方法を比べる。"],["reverse","逆思考","変化の前・変化量・変化の後を区別する。","箱の中に積み木を入れ、数を見せずに3個加え、最後の数からはじめの数を予想する。","知りたいのは変化の前？後？","逆の操作で元の数に戻ることを実物で確かめる。"],["ratio","比","共通の1つ分をそろえ、比の数と実際の量を区別する。","同じ長さの紙を2本と3本並べ、1本の長さを変えて全体を比較する。","1つ分は同じ長さになっている？","比を保ちながら実際の長さが変わることを説明する。"],["sumdiff","和差算","同じ部分・差・合計を分けて数量関係を整理する。","長さの異なる紙テープを端からそろえ、余分な部分を折る。","どこが同じ部分で、どこが差？","合計から差を除いたあとに等しい2つ分が残るか見る。"],["divisor","約数","余りなく同じ数ずつ分けられる条件を確認する。","12個ほどの積み木を同じ個数の列に並べる。列の長さを変える。","余りが出ない並べ方はどれ？","列数と1列の個数の積が元の個数と一致するか見る。"],["lcm","公倍数","繰り返しが重なる位置を見つけ、最小の正の数を考える。","紙に数直線を描き、3ずつと4ずつの位置に異なる記号を付ける。","2種類の記号が初めて重なるところは？","0を除き、より手前に重なる位置がないか見る。"],["sequence","等差数列","隣り合う項の差と、増えた回数を区別する。","積み木を1列ずつ同じ個数増やして並べる。","何番目までに何回増えた？","第1項から差を繰り返し足す方法と式を比較する。"],["cycle","周期","1周期の長さと繰り返した回数・余りを整理する。","○△□のカードを繰り返し並べ、始めの位置を変える。","どこからどこまでが1周期？","最初の番号が変わると対応する位置も変わることを見る。"],["pair","組合せ","選択を一つずつ固定し、重複・抜け・禁止条件を確認する。","3種類の上着と2種類の下着の絵を紙に描き、組合せを表にする。","1種類を固定すると、もう片方はいくつ選べる？","表のすべてのますを確認してから条件外を除く。"],["union","集合","片方だけ・両方・どちらでもないを区別する。","形と数字を書いたカードを2条件で分け、両方に当てはまる場所を作る。","両方に当てはまるものを2回数えていない？","3領域を別々に数えて全体と一致するか見る。"],["order","順序","位置の番号と人数を区別し、本人を重複なく数える。","人形やカードを1列に並べ、同じカードの前・後ろからの番号を調べる。","本人はどの数に含まれている？","前の人数＋本人＋後ろの人数で確認する。"],["path","最短経路","右と上への移動回数を保ち、経由点で区間を分ける。","方眼紙の交点を始点・終点にし、右と上だけで行ける道を何通りか描く。","同じ道を2回数えていない？経由点の前と後は分けられる？","小さい格子で各交点へ着く経路数を数えて確かめる。"]];
+function reviewGuide(kind){const x=reviewGuideRows.find(r=>r[0]===kind);if(!x)throw RangeError("review guide");const [id,title,goal,home,prompt,observe]=x;return {id,title,goal,home,prompt,observe}}
+function reviewBook(form,scope,kind){
+ if(!["A","B"].includes(form)||!["topic","group","all"].includes(scope)||!checkKinds.includes(kind))throw RangeError("review book");
+ const index=checkKinds.indexOf(kind),selected=scope==="all"?checkKinds:scope==="group"?checkKinds.slice(Math.floor(index/2)*2,Math.floor(index/2)*2+2):[kind];
+ return selected.map(k=>({id:"NRP1-"+form+"-"+k,form,kind:k,guide:reviewGuide(k),entries:reviewPlan(form,k)}))
+}
+function reviewPaperLookup(id){if(typeof id!=="string"||id.length>100)return null;for(const form of ["A","B"])for(const sheet of reviewBook(form,"all","ten")){const entry=sheet.entries.find(s=>s.question.id===id);if(entry)return {form,kind:sheet.kind,stage:entry.stage,sheetId:sheet.id,question:entry.question}}return null}
+function reviewVisual(q){
+ if(!q.reviewStudy)return null;
+ const fixed=!!q.reviewValues,v=q.reviewValues||q.values,stage=q.stage||"variant",t=stage==="transfer",k=fixed?q.kind.slice(7):q.kind;
+ const table=(caption,rows)=>({type:"table",caption,rows});
+ const strip=(caption,items)=>({type:"strip",caption,items});
+ const frame=(caption,cells)=>({type:"frame",caption,cells});
+ const ratio=(caption,rows)=>({type:"ratio",caption,rows});
+ const seq=n=>Array.from({length:n},(_,i)=>i+1);
+ switch(k){
+ case "ten":return frame("10のわく（●と△は入っている数）",seq(10).map(i=>t?i<=v.c?"●":i<=v.c+v.d?"△":"":i<=v.a?"●":""));
+ case "reverse":return t?strip("水の量の変化",["はじめ □L","−"+v.d+"L","残り "+v.n+"L"]):strip("数の変化",["はじめ □","＋"+(fixed?v.a:v.b),"結果 "+(fixed?v.c:v.n)]);
+ case "ratio":return ratio("同じ幅の1つ分",[{label:t?"原液 "+v.n+"mL":"A（赤）",count:v.a},{label:t?"水 □mL":"B（青）",count:fixed?v.c:v.b}]);
+ case "sumdiff":{const d=fixed?(t?v.c:v.d):v.b,total=fixed?(t?v.n:v.a):2*v.n+v.b;return {type:"bars",caption:"同じ部分と差（模式図・縮尺なし）",delta:d,total}}
+ case "divisor":{const n=fixed?(t?v.d:v.n):v.x;if(!fixed){let a=0,x=n;while(x%2===0){a++;x/=2}return table("素因数分解 "+n+"＝2の"+a+"乗×3",[["素因数","指数を選ぶ範囲","選び方の数"],["2","0〜"+a,"□"],["3","0〜1","□"]])}return table("余りなく分けられる候補を調べる",[["1段／1班の個数",...((t?seq(8).slice(1):seq(4)).map(String))],["割り切れる？",...(t?seq(7):seq(4)).map(()=>"□")]])}
+ case "lcm":{const a=fixed?(t?v.x:v.a):v.a,b=fixed?(t?v.y:v.c):v.b;return table("倍数を順に並べる",[["数","1倍","2倍","3倍","4倍","…"],[a,a,a*2,"□","□","…"],[b,b,b*2,"□","□","…"]])}
+ case "sequence":{const a=fixed?(t?v.c:v.a):v.a,d=fixed?v.d:v.b;return table("隣り合う項の関係",[["番号","1","2","3",t?v.n:fixed?"次":v.k+5],["数",a,a+d,a+2*d,"□"]])}
+ case "cycle":{const n=t?v.m:v.a,start=t?v.start:1;return {type:"pattern",caption:"繰り返す1周期（左から順）",cells:seq(n).map(i=>(start+i-2)%n+1)}}
+ case "pair":{const a=t?v.x:v.a,b=t?v.y:fixed?v.c:v.b;return table("組合せを表で数える（×は選べない）",[["A＼B",...seq(b).map(String)],...seq(a).map(i=>[String.fromCharCode(64+i),...seq(b).map(j=>t&&i===1&&j===1?"×":"□")])])}
+ case "union":return fixed?(t?table("全体と重なりを区別する",[["音楽全体","科学全体","少なくとも一方"],[v.x,v.y,v.n],["両方","□",""]]):strip("重ならない3つの領域",["Aだけ "+v.a,"両方 "+v.d,"Bだけ "+v.c])):table("2つの集まりと共通部分",[["A全体","B全体","両方"],[v.n,v.n+v.b,v.a]]);
+ case "order":return fixed?(t?strip("同じ本人を両側から数える",["前から "+v.x+"番目","本人","後ろから "+v.y+"番目"]):strip("前と後ろの人数",[v.a+"人","A（1人）",v.c+"人"])):strip("列を5つの部分に分ける",[v.a+"人","A",v.b+"人","B",v.k+"人"]);
+ case "path":return {type:"grid",caption:"右と上だけに進む格子",grid:fixed?q.reviewGrid:{w:v.a,h:v.k+1}};
+ default:return null;
+ }
+}
+return {checkKinds,compoundKinds,groups,topics,question,check,compound,grade,lab,pathState,labCorrect,science,study,practiceSeeds,labFeedback,reviewPlan,reviewCandidates,reviewStatus,reviewGuide,reviewBook,reviewPaperLookup,reviewVisual};
 });
