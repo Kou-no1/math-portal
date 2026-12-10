@@ -407,6 +407,44 @@
   ],
   "parent_id": null,
   "goal": "予測を実験・観察で確かめる"
+ },
+ {
+  "id": "G14",
+  "name": "点と線の対応",
+  "prerequisites": [
+   "S03"
+  ],
+  "parent_id": "G03",
+  "goal": "指定点を結び線の接続を再現する"
+ },
+ {
+  "id": "G15",
+  "name": "線分の方向と間隔",
+  "prerequisites": [
+   "G14"
+  ],
+  "parent_id": "G03",
+  "goal": "横・縦・斜めの方向と間隔を再現する"
+ },
+ {
+  "id": "G19",
+  "name": "軸からの距離対応",
+  "prerequisites": [
+   "S03",
+   "G15"
+  ],
+  "parent_id": "G08",
+  "goal": "鏡映された点の位置を軸から等距離に置く"
+ },
+ {
+  "id": "G20",
+  "name": "鏡映時の方向変換",
+  "prerequisites": [
+   "G19",
+   "G02"
+  ],
+  "parent_id": "G08",
+  "goal": "非対称の部品の位置と向きを反転する"
  }
 ];
  const groups=[
@@ -453,6 +491,8 @@
    "G04",
    "G07",
    "G08",
+   "G19",
+   "G20",
    "G11",
    "S08"
   ]
@@ -683,10 +723,10 @@
    "S02",
    "G03"
   ],
-  "title": null,
-  "url": null,
+  "title": "点や三角形を折り目の向こうにうつす",
+  "url": "./mirror-lab.html?skill=G08",
   "home": "紙を半分に折って折り目を付け、開いて左右の点を折り目から同じ距離に打つ。",
-  "status": "dedicated-digital-pending"
+  "status": "dedicated-practice"
  },
  {
   "primary_id": "G11",
@@ -762,6 +802,28 @@
   "url": "../admissions/?case=insect-survey#science",
   "home": "同じ長さの時間で2か所を観察し、数え方や条件が同じか確かめる。",
   "status": "related-practice"
+ },
+ {
+  "primary_id": "G19",
+  "secondary_ids": [
+   "S03",
+   "G15"
+  ],
+  "title": "折り目から同じ距離に点を置く",
+  "url": "./mirror-lab.html?skill=G19",
+  "home": "方眼紙を半分に折り、折り目から2マスの点を打つ。反対側にも2マスの点を打って重なるか確かめる。",
+  "status": "dedicated-practice"
+ },
+ {
+  "primary_id": "G20",
+  "secondary_ids": [
+   "G19",
+   "G02"
+  ],
+  "title": "対応する3つの点で三角形を反転する",
+  "url": "./mirror-lab.html?skill=G20",
+  "home": "方眼紙に三角形を描き、折り目の反対側に対応する3点を打つ。紙を折って辺の向きも重なるか確かめる。",
+  "status": "dedicated-practice"
  }
 ];
  const byId=new Map(nodes.map(n=>[n.id,n])),byActivity=new Map(activities.map(a=>[a.primary_id,a]));
