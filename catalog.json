@@ -3550,7 +3550,23 @@
         "materials": 12
       },
       "recording": "none",
-      "reviewStatus": "teacher-review-pending"
+      "reviewStatus": "teacher-review-pending",
+      "review": {
+        "areas": 12,
+        "forms": 2,
+        "stages": [
+          "base",
+          "variant",
+          "transfer"
+        ],
+        "newFixedTasks": 48,
+        "reusedGeneratorVariants": 24,
+        "conditionSlots": 72,
+        "source": "session-check-or-free-choice",
+        "assessment": "first-and-latest-response-support-separated",
+        "recording": "none",
+        "masteryValidated": false
+      }
     }
   }
 }

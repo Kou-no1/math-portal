@@ -11,3 +11,24 @@ test("numeric grading separates invalid and blank; path forbids blocked point",(
 test("lab has twenty genuinely distinct displayed conditions per topic",()=>{for(const [t] of M.topics){const signatures=Array.from({length:20},(_,s)=>{const l=M.lab(t,s);return JSON.stringify([l.rules,l.items??[],l.w,l.h])});assert.equal(new Set(signatures).size,20,t)}assert.throws(()=>M.lab("bad",0));});
 test("three nonoverlapping condition bands with ten distinct prompts per band and two progressive hints",()=>{for(const k of M.compoundKinds){const all=[];for(const lev of ["small","standard","large"]){const seeds=M.practiceSeeds(k,lev);assert.equal(seeds.length,10,k);const qs=seeds.map(s=>M.question(k,s));assert.equal(new Set(qs.map(q=>q.prompt)).size,10);all.push(...qs.map(q=>q.prompt));for(const q of qs){const d=M.study(q);assert.equal(d.hints.length,2);assert.ok(d.hints.every(h=>h.length>8));assert.ok(d.steps.length>=3&&d.check.length>10);assert.equal(q.answer,independent(q))}}assert.equal(new Set(all).size,30,k)}});
 test("logical feedback identifies missing and invalid selections without diagnosis",()=>{const p=M.lab("pair",0);assert.ok(M.labFeedback(p,[]).includes("選び忘れ 7通り"));assert.ok(M.labFeedback(p,p.items).includes("条件外の選択 2通り"));const o=M.lab("order",0);assert.ok(M.labFeedback(o,[]).includes("4枚"));const c=M.lab("classify",0);assert.ok(M.labFeedback(c,[]).includes("未分類 8枚"));});
+
+const independentReview=function independentReview(q){
+ const v=q.reviewValues,t=q.stage==="transfer",a=n=>Array.from({length:n},(_,i)=>i+1);switch(q.kind.slice(7)){
+ case"ten":return a(10).filter(i=>i>(t?v.c+v.d:v.a)).length;
+ case"reverse":return t?a(v.n+v.d+1).find(x=>x-v.d===v.n):a(v.c).find(x=>x+v.a===v.c);
+ case"ratio":return t?a(v.n*v.c).find(x=>x*v.a===v.n*v.c):v.a+v.c;
+ case"sumdiff":return t?a(v.n).find(x=>x-(v.n-x)===v.c):v.a-v.d;
+ case"divisor":return t?a(8).filter(x=>x>=2&&v.d%x===0).length:a(4).filter(x=>v.n%x===0).length;
+ case"lcm":{let x=t?v.x:v.a,y=t?v.y:v.c,n=1;while(n%x||n%y)n++;return n}
+ case"sequence":return t?a(v.n).map(i=>v.c+(i-1)*v.d).pop():v.d;
+ case"cycle":return t?a(v.z).map(i=>(v.start+i-2)%v.m+1).pop():a(v.n).map(i=>(i-1)%v.a+1).pop();
+ case"pair":return t?a(v.x).flatMap(x=>a(v.y).map(y=>[x,y])).filter(([x,y])=>x!==1||y!==1).length:a(v.a).flatMap(()=>a(v.c)).length;
+ case"union":return t?v.x+v.y-v.n:v.a+v.c+v.d;
+ case"order":return t?v.x-1+1+v.y-1:v.a+1+v.c;
+ case"path":{function walk(x,y,p){if(x>v.w||y>v.h)return 0;p=p||(t&&x===v.x&&y===v.y);if(x===v.w&&y===v.h)return !t||p?1:0;return walk(x+1,y,p)+walk(x,y+1,p)}return walk(0,0,false)}
+ }
+};
+
+test("review 12 areas, 2 sets and 3 free stages, distinct prompts, independent calculation and registered links",()=>{const originals=[...M.check("A"),...M.check("B")],ids=new Set();let count=0;for(const k of M.checkKinds){const a=M.reviewPlan("A",k),b=M.reviewPlan("B",k);assert.deepEqual(a.map(s=>s.stage),["base","variant","transfer"]);assert.deepEqual(b.map(s=>s.stage),["base","variant","transfer"]);assert.equal(new Set([...a,...b].map(s=>s.question.prompt)).size,6,k);for(const s of [...a,...b]){const q=s.question;assert.ok(!ids.has(q.id),q.id);ids.add(q.id);assert.ok(R.lesson(q.route),q.id);assert.ok(!originals.some(x=>x.prompt===q.prompt),q.id);assert.equal(M.study(q).hints.length,2);assert.equal(q.answer,s.stage==="variant"?independent(q):independentReview(q),q.id);count++}}assert.equal(count,72)});
+test("review candidates prioritize incorrect and blank without excluding correct",()=>{const s=Array(12).fill("correct");s[0]="blank";s[5]="incorrect";s[8]="incorrect";assert.deepEqual(M.reviewCandidates("A",s).slice(0,3).map(x=>x.position),[6,9,1]);assert.equal(M.reviewCandidates("B",Array(12).fill("correct")).length,12);assert.throws(()=>M.reviewCandidates("A",["invalid"]))});
+test("review feedback keeps first support distinct from retry",()=>{assert.equal(M.reviewStatus(null),"未実施");assert.equal(M.reviewStatus({hints:1}),"ヒントを確認");assert.equal(M.reviewStatus({first:"correct",latest:"correct",firstSupport:false}),"初回正答（支援なし）");assert.equal(M.reviewStatus({first:"incorrect",latest:"correct",firstSupport:true}),"初回は見直し（支援あり）・再回答：正答")});

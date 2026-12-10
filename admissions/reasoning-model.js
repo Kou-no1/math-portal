@@ -46,6 +46,7 @@ const science=[
 ["energy","教室の電力量","同じ明るさの照明の仮想資料。電力量(Wh)＝電力(W)×時間(h)×台数。",[["照明","1台(W)","台数"],["旧",40,8],["新",15,8]],[["日","時間(h)"],["月",5],["火",4],["水",6]],[["旧照明の月曜の電力量は何Wh？",1600,"40×8×5"],["新照明の月曜の電力量は何Wh？",600,"15×8×5"],["3日で交換により何Wh減る？",3000,"(40−15)×8×15"]],"交換せずに減らす方法と比較条件を説明。","不要な照明を消し使用時間や台数を減らす。必要な明るさや利用条件をそろえる。",["時間・台数","式との関係","必要な明るさ・条件"]]
 ].map(([id,title,intro,t1,t2,nums,prompt,sample,rubric])=>({id,title,intro,tables:[t1,t2],questions:nums.map(([prompt,answer,steps],i)=>({id:"NRX-S-"+id+"-"+(i+1),prompt,answer,steps,visual:[],route:"unit-rate"})),written:{id:"NRX-S-"+id+"-4",prompt,sample,rubric}}));
 function study(q){
+ if(q.reviewStudy)return q.reviewStudy;
  const v=q.values;if(!v)return {hints:[],steps:[q.steps],check:"資料の数値を式に戻して確認しよう。"};
  const range=n=>Array.from({length:n},(_,i)=>i+1),sum=x=>x.reduce((a,b)=>a+b,0),gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a*b/gcd(a,b),choose=(n,k)=>{let z=1;for(let i=1;i<=k;i++)z=z*(n-i+1)/i;return Math.round(z)};
  let hints=[],steps=[],check="";
@@ -72,5 +73,45 @@ function labFeedback(l,a){if(l.topic==="path"){const p=pathState(l,a);return p.c
  if(l.topic==="order"){if(a.length<4)return "4枚をすべて並べよう。";const bad=l.rules.filter((_,i)=>i===0?a[3]!==l.solution[3]:i===1?a.indexOf(l.solution[1])!==a.indexOf(l.solution[0])+1:a.indexOf(l.solution[0])>=a.indexOf(l.solution[2]));return bad.length?"もう一度確かめる条件："+bad.join("／"):"3つの条件をすべて満たした。"}
  if(l.topic==="pair"){const missing=l.solution.filter(x=>!a.includes(x)).length,extra=a.filter(x=>!l.solution.includes(x)).length;return `選び忘れ ${missing}通り、条件外の選択 ${extra}通り。表を1行ずつ確認しよう。`}
  const missing=l.items.filter((_,i)=>!Number.isInteger(a[i])).length,wrong=l.items.filter((_,i)=>Number.isInteger(a[i])&&a[i]!==l.solution[i]).length;return `未分類 ${missing}枚、見直す分類 ${wrong}枚。条件AとBを別々に確かめよう。`}
-return {checkKinds,compoundKinds,groups,topics,question,check,compound,grade,lab,pathState,labCorrect,science,study,practiceSeeds,labFeedback};
+function reviewData(form,kind){
+ if(!["A","B"].includes(form))throw RangeError("form");
+ const b=form==="B"?1:0,route={ten:"make-ten",reverse:"unknown",ratio:"ratio",sumdiff:"sumdiff",divisor:"divisors",lcm:"common",sequence:"sequence",cycle:"remainders",pair:"cases",union:"venn",order:"ordering",path:"lattice-path"}[kind];
+ if(!route)throw RangeError("kind");
+ const make=(stage,prompt,answer,unit,visual,hints,steps,check,values,grid=null)=>({id:"NRX-R-"+form+"-"+kind+"-"+stage,kind:"review-"+kind,stage,route,prompt,answer,unit,visual,reviewStudy:{hints,steps,check},reviewValues:values,reviewGrid:grid});
+ const q=(...x)=>make("base",...x),t=(...x)=>make("transfer",...x),gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a*b/gcd(a,b);
+ switch(kind){
+ case "ten":{const a=6+b,c=3+b,d=2;return [q(`10個入るケースに${a}個のビーズを入れました。空きはいくつ？`,10-a,"個",["●".repeat(a)+"□".repeat(10-a)],["全部で10になる。","10から入っている個数を引こう。"],[`10−${a}＝${10-a}個。`],`${a}＋${10-a}＝10。`,{a}),t(`10席のベンチに先に${c}人、あとから${d}人座りました。空いている席はいくつ？`,10-c-d,"席",[`先に${c}人 → あとから${d}人`,"全部10席"],["座っている人数を先に求めよう。","10から座っている人数を引こう。"],[`${c}＋${d}＝${c+d}人。`,`10−${c+d}＝${10-c-d}席。`],`${c+d}＋${10-c-d}＝10。`,{c,d})]}
+ case "reverse":{const a=4+b,c=11+2*b,d=6+b,n=17+2*b;return [q(`□＋${a}＝${c} の□に入る数は？`,c-a,"",[`□ ＋ ${a} ＝ ${c}`],["結果と足した数を比べよう。","結果から足した数を引く。"],[`${c}−${a}＝${c-a}。`],`${c-a}＋${a}＝${c}。`,{a,c}),t(`水そうから${d}Lくみ出すと${n}L残りました。くみ出す前は何L？`,d+n,"L",[`はじめ□L → ${d}L減る → ${n}L`],["減る前を求める問題。","残りに取り出した分を戻す。"],[`${n}＋${d}＝${n+d}L。`],`${n+d}−${d}＝${n}。`,{d,n})]}
+ case "ratio":{const a=2+b,c=3+b,x=4+b,n=a*x;return [q(`赤と青の長さの比は${a}：${c}。同じ長さのブロックで表すと、合わせて何個分？`,a+c,"個分",["赤 "+"■".repeat(a),"青 "+"■".repeat(c)],["比は同じ長さのいくつ分かを表す。","2つの比の数を足そう。"],[`${a}＋${c}＝${a+c}個分。`],"1個分は共通の長さ。",{a,c}),t(`ジュースを原液：水＝${a}：${c}で作ります。原液${n}mLなら水は何mL？`,c*x,"mL",[`原液 ${a}つ分＝${n}mL`,`水 ${c}つ分＝□mL`],["原液から1つ分を求めよう。","水の比の数をかけよう。"],[`${n}÷${a}＝${x}mL。`,`${x}×${c}＝${c*x}mL。`],`${n}：${c*x}＝${a}：${c}。`,{a,c,n})]}
+ case "sumdiff":{const a=18+4*b,d=4+2*b,n=36+6*b,c=8+2*b;return [q(`AとBは合わせて${a}枚。AはBより${d}枚多い。余分な${d}枚を取り除いた合計は何枚？`,a-d,"枚",[`A：同じ部分＋${d}枚`,"B：同じ部分"],["Aの余分な部分だけ取り除く。","合計から差を引こう。"],[`${a}−${d}＝${a-d}枚。`],"残りは等しい2つ分。",{a,d}),t(`2箱で${n}個。大きい箱には小さい箱より${c}個多く入っています。大きい箱は何個？`,(n+c)/2,"個",[`大きい箱：小さい箱＋${c}個`,`合計 ${n}個`],["同じ部分と余分な部分を分けよう。","小さい箱の数を求めて差を足す。"],[`${n}−${c}＝${n-c}。`,`${n-c}÷2＝${(n-c)/2}個（小さい箱）。`,`${(n-c)/2}＋${c}＝${(n+c)/2}個。`],`${(n+c)/2}＋${(n-c)/2}＝${n}。`,{n,c})]}
+ case "divisor":{const n=12+6*b,d=24+12*b,vs=[2,3,4,5,6,7,8].filter(x=>d%x===0);return [q(`${n}枚のタイルを余りなく並べるとき、1段が1、2、3、4枚のいずれかになる並べ方は何通り？`,[1,2,3,4].filter(x=>n%x===0).length,"通り",["1段の枚数候補：1｜2｜3｜4"],["候補の数で順に割ってみる。","余り0の候補だけ数える。"],[[1,2,3,4].map(x=>`${n}÷${x}の余りは${n%x}`).join("、")+"。","余り0の候補を数える。"],"全タイルを使い切れることが条件。",{n}),t(`${d}人を1班2〜8人で同じ人数に分けます。余りが出ない1班の人数は何種類？`,vs.length,"種類",["候補：2｜3｜4｜5｜6｜7｜8"],["候補を順に確認しよう。","約数のうち指定範囲だけ数える。"],[`割り切れる人数は${vs.join("、")}人。`,`${vs.length}種類。`],vs.map(x=>`${x}×${d/x}＝${d}`).join("、")+"。",{d})]}
+ case "lcm":{const a=3+b,c=4+b,x=4+b,y=6+b;return [q(`${a}と${c}の両方の倍数で、0より大きい最小の数は？`,lcm(a,c),"", [`${a}の倍数：${a}, ${2*a}, ${3*a}…`,`${c}の倍数：${c}, ${2*c}, ${3*c}…`],["倍数を並べてみよう。","最初に共通する正の数を探す。"],[`${a}と${c}の最小公倍数は${lcm(a,c)}。`],"より小さい共通の正の倍数がない。",{a,c}),t(`今日2種類の点検を同時にしました。Aは${x}日ごと、Bは${y}日ごと。次に同時に点検するのは何日後？`,lcm(x,y),"日後",[`A：${x}日ごと`,`B：${y}日ごと`,"今日（0日後）は両方"],["それぞれの点検日を数直線で考えよう。","0より後の最小公倍数を探す。"],[`${x}と${y}の最小公倍数は${lcm(x,y)}。`],`${lcm(x,y)}は両方の周期で割り切れる。`,{x,y})]}
+ case "sequence":{const a=5+b,d=3+b,n=8+b,c=4+2*b;return [q(`${a}、${a+d}、${a+2*d}と同じ数ずつ増えます。1回でいくつ増える？`,d,"", [`${a} → ${a+d} → ${a+2*d}`],["隣り合う数に注目。","後の数から前の数を引こう。"],[`${a+d}−${a}＝${d}。`,`${a+2*d}−${a+d}＝${d}。`],"差はどちらも同じ。",{a,d}),t(`発表会のいすは1列目${c}脚、次の列から1列ごとに${d}脚ずつ増えます。${n}列目は何脚？`,c+(n-1)*d,"脚",[`列 1｜2｜3｜…｜${n}`,`脚数 ${c}｜${c+d}｜${c+2*d}｜…｜□`],["1列目から何回増えるか。","増えた合計を1列目に足そう。"],[`${n}−1＝${n-1}回。`,`${c}＋${n-1}×${d}＝${c+(n-1)*d}脚。`],`1列目から${d}脚ずつ${n-1}回足す。`,{c,d,n})]}
+ case "cycle":{const a=3+b,n=8+2*b,start=2+b,m=4+b,z=18+3*b;return [q(`1から${a}までを順番に繰り返します。${n}番目は何番？`,(n-1)%a+1,"番",[Array.from({length:a},(_,i)=>i+1).join(" → ")+" → 繰り返し"],["1周期の長さを確認。","番目から1を引いて余りを使う。"],[`(${n}−1)÷${a}の余りは${(n-1)%a}。`,`${(n-1)%a}＋1＝${(n-1)%a+1}。`],"周期分だけ戻って同じ番号か確認。",{a,n}),t(`${m}人の当番は1〜${m}の順に交代します。1日目は${start}番。${m}番の次は1番。${z}日目は何番？`,(start+z-2)%m+1,"番",[`1日目 ${start}番 → 2日目 ${start%m+1}番 → …`],["最初の番号が1ではない。","1日目から何回交代するか考えよう。"],[`${z}−1＝${z-1}回交代。`,`(${start}−1＋${z-1})を${m}で割った余りに1を足す。`],"当番番号を日ごとにたどれる。",{start,m,z})]}
+ case "pair":{const a=2+b,c=3+b,x=3+b,y=4+b;return [q(`色${a}種類、形${c}種類から1つずつ選びます。全部で何通り？`,a*c,"通り",[`色 ${a}種類 × 形 ${c}種類`],["色を1つ決めると形は何通り？","色の数だけ同じ組合せがある。"],[`${a}×${c}＝${a*c}通り。`],"色ごとに分けて数える。",{a,c}),t(`サンドイッチ${x}種類と飲み物${y}種類から1つずつ選びます。ただしサンドイッチAと飲み物1の組だけは選べません。何通り？`,x*y-1,"通り",[`サンドイッチ${x}種類｜飲み物${y}種類`,"禁止：Aと1"],["禁止がない場合の組合せを数える。","選べない組はちょうど1通り。"],[`${x}×${y}＝${x*y}。`,`${x*y}−1＝${x*y-1}通り。`],`Aの行は${y-1}通り、他の行は各${y}通り。`,{x,y})]}
+ case "union":{const a=5+b,c=4+b,d=2+b,n=20+2*b,x=12+b,y=13+b;return [q(`Aだけ${a}人、Bだけ${c}人、両方${d}人。少なくとも一方に当てはまる人は何人？`,a+c+d,"人",[`Aだけ ${a} ｜両方 ${d} ｜Bだけ ${c}`],["3つの部分に重複はない。","3つの人数を足そう。"],[`${a}＋${d}＋${c}＝${a+c+d}人。`],"両方の人は1回だけ数える。",{a,c,d}),t(`少なくともどちらかのクラブに入っている人は${n}人。音楽クラブ${x}人、科学クラブ${y}人。両方に入る人は何人？`,x+y-n,"人",[`音楽 全体${x}人`,`科学 全体${y}人`,`少なくとも一方${n}人`],["2つを足すと両方の人を2回数える。","その重複分を差から求める。"],[`${x}＋${y}＝${x+y}人。`,`${x+y}−${n}＝${x+y-n}人。`],`${x}＋${y}−${x+y-n}＝${n}。`,{x,y,n})]}
+ case "order":{const a=3+b,c=4+b,x=8+b,y=5+b;return [q(`Aの前に${a}人、Aの後ろに${c}人。Aも含めて何人？`,a+c+1,"人",[`前 ${a}人 → A → 後ろ ${c}人`],["A自身も1人として数える。","前・A・後ろを足そう。"],[`${a}＋1＋${c}＝${a+c+1}人。`],"Aを1回だけ数えたか確認。",{a,c}),t(`1列に並んでいます。ある人は前から${x}番目、後ろから${y}番目。全員で何人？`,x+y-1,"人",[`前から ${x}番目`,`後ろから ${y}番目`],["2つの番目には同じ本人が含まれる。","足してから重複した1人を引こう。"],[`${x}＋${y}−1＝${x+y-1}人。`],`前${x-1}人、本人1人、後ろ${y-1}人。`,{x,y})]}
+ case "path":{const w=2+b,h=1,W=3+b,H=2,x=1+b,y=1;const count=(w,h)=>{let z=1;for(let i=1;i<=h;i++)z=z*(w+i)/i;return Math.round(z)};return [q(`右に${w}回、上に${h}回だけ進む最短経路は何通り？`,w+1,"通り",[],["上へ進む1回をどこに入れる？","移動回数の分だけ選べる。"],[`${w}＋1＝${w+1}回のうち上への1回を選ぶ。`,`${w+1}通り。`],"右と上の回数が合うか確かめる。",{w,h},{w,h}),t(`左下から右上まで右に${W}回、上に${H}回だけ進みます。点(${x},${y})を必ず通る最短経路は何通り？`,count(x,y)*count(W-x,H-y),"通り",[],["経由点の前と後に分けよう。","前半の行き方ごとに後半の行き方がある。"],[`前半 ${count(x,y)}通り。`,`後半 ${count(W-x,H-y)}通り。`,`${count(x,y)}×${count(W-x,H-y)}＝${count(x,y)*count(W-x,H-y)}通り。`],"格子の交点で左と下からの経路数を足して確かめる。",{w:W,h:H,x,y},{w:W,h:H,x,y})]}
+ default:throw RangeError("kind")
+ }
+}
+function reviewPlan(form,kind){
+ if(!["A","B"].includes(form)||!checkKinds.includes(kind))throw RangeError("review");
+ const seen=new Set(check("A").concat(check("B")).filter(q=>q.kind===kind).map(q=>q.prompt)),variants=[];
+ const fixed=reviewData(form,kind);
+ for(let s=200;s<1000&&variants.length<2;s++){const q=question(kind,s);if(!seen.has(q.prompt)){seen.add(q.prompt);variants.push(q)}}
+ if(variants.length!==2)throw Error("variants");
+ const original=variants[form==="A"?0:1],hints={ten:["10の枠の空きを数えよう。","10から入っている数を引こう。"],reverse:["結果と足した数に注目。","結果から足した数を引く。"],ratio:["比の合計が全体の何つ分？","1つ分の長さにAの比をかける。"],sumdiff:["同じ部分と差を分ける。","合計から差を引いて2等分する。"],divisor:["素因数分解の指数に注目。","指数は0乗から選び、選び方をかける。"],lcm:["2つの倍数を並べよう。","最初の共通する正の倍数を探す。"],sequence:["隣り合う項の差を考える。","第1項から何回増えるか数える。"],cycle:["1周期の長さを確認。","番目から1を引いた数の余りを使う。"],pair:["上着を1つ固定して考える。","ズボンの数を上着の数だけ足す。"],union:["両方の人は重複して数えられる。","重複を1回だけ引こう。"],order:["本人A・Bも数える。","前・A・間・B・後を足す。"],path:["右と上を合わせた回数は？","その中で右へ進む位置を選ぶ。"]}[kind];
+ const variant={...original,reviewStudy:{hints,steps:[original.steps,`答え：${original.answer}。`],check:"問題の数量・条件と図や式が一致しているか確かめよう。"}};
+ return [{stage:"base",label:"基礎を確かめる",question:fixed[0]},{stage:"variant",label:"似た問題で試す",question:variant},{stage:"transfer",label:"別の場面で使う",question:fixed[1]}]
+}
+function reviewCandidates(form,states){
+ const qs=check(form);if(!Array.isArray(states)||states.length!==qs.length||states.some(x=>!["correct","incorrect","blank"].includes(x)))throw RangeError("results");
+ const rank={incorrect:0,blank:1,correct:2};return qs.map((q,i)=>({kind:q.kind,route:q.route,group:q.group,state:states[i],position:i+1})).sort((a,b)=>rank[a.state]-rank[b.state]||a.position-b.position)
+}
+function reviewStatus(r){
+ if(!r||!r.first)return r?.revealed?"解説を確認":r?.hints?"ヒントを確認":"未実施";
+ return (r.first==="correct"?"初回正答":"初回は見直し")+(r.firstSupport?"（支援あり）":"（支援なし）")+(r.latest!==r.first?"・再回答："+(r.latest==="correct"?"正答":"見直し"):"")
+}
+return {checkKinds,compoundKinds,groups,topics,question,check,compound,grade,lab,pathState,labCorrect,science,study,practiceSeeds,labFeedback,reviewPlan,reviewCandidates,reviewStatus};
 });
