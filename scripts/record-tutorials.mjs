@@ -37,9 +37,37 @@ try{
    case "reasoning":{
     await goto("/admissions/reasoning.html?mode=review&reviewForm=A&reviewKind=ratio&reviewStage=base","#nrx-review-check");await subtitle("基礎・類題・別の場面からステップを選びます。",".nrx-review-steps");await click(page.getByRole("button",{name:"ヒント1を見る",exact:true}));await subtitle("迷ったらヒントを1つずつ使います。",".nrx-hints");const a=await page.evaluate(()=>MathReasoning.reviewPlan("A","ratio")[0].question.answer);await page.locator(".nrx-input input").fill(String(a));await click("#nrx-review-check");await subtitle("答えを確かめ、考え方を説明します。",".nrx-review-result");await click(page.getByRole("button",{name:"次のステップへ",exact:true}));assert.equal(await page.locator("[data-review-stage=variant]").getAttribute("aria-pressed"),"true");await subtitle("類題や別の場面でも試せます。",".nrx-review-steps");break}
    case "admissions":
-    await goto("/admissions/reasoning.html?mode=science&case=water","#nrx-science-check");await subtitle("資料の表と問題の条件を読み取ります。",".nrx-table");await page.locator(".nrx-input input").first().fill("50");await subtitle("読み取った数を答えの欄に書きます。",".nrx-input input");await page.locator("textarea").fill("10L使うと、40Lと60Lで100Lになります。");await subtitle("数値と理由の記述を分けて入力します。","textarea");await click("#nrx-science-check");await visible(".nrx-rubric");await subtitle("記述の自己確認は数値の点数とは別です。",".nrx-rubric");break;
+    await goto("/admissions/reasoning.html?mode=science&case=water","#nrx-science-check");await subtitle("資料の表と問題の条件を読み取ります。",".nrx-table");await page.locator(".nrx-input input").first().fill("50");await subtitle("読み取った数を答えの欄に書きます。",".nrx-input input");await page.locator("textarea").fill("月曜の通常使用後に花壇Aへ10L使うと残り40L。火曜朝は40＋60＝100Lであふれません。");await subtitle("数値と理由の記述を分けて入力します。","textarea");await click("#nrx-science-check");await visible(".nrx-rubric");await subtitle("記述の自己確認は数値の点数とは別です。",".nrx-rubric");break;
    case "paper":{
     await goto("/admissions/reasoning.html?mode=print&pack=review&paperForm=A&paperKind=ratio","#nrx-book");await subtitle("セット・分野を選び問題冊子を表示。","#nrx-book [data-paper-question]");const ids=await page.locator("[data-paper-question]").evaluateAll(n=>n.map(e=>e.dataset.paperQuestion));await click(page.getByRole("button",{name:"別冊ヒント",exact:true}));await subtitle("ヒントは問題と別の冊子に。","#nrx-book .nrx-hint");await click(page.getByRole("button",{name:"別冊解答",exact:true}));assert.deepEqual(await page.locator("[data-paper-question]").evaluateAll(n=>n.map(e=>e.dataset.paperQuestion)),ids);await subtitle("同じ問題IDで解説を確認できます。","#nrx-book .nrx-explain");await click(page.getByRole("button",{name:"問題冊子",exact:true}));await subtitle("必要な冊子を選んで印刷。余白はプレビューで確認。",".nrx-controls");await page.getByRole("button",{name:"印刷する",exact:true}).evaluate(el=>{el.style.outline="4px solid #d56b12";el.style.outlineOffset="3px";el.scrollIntoView({block:"center"})});await subtitle("最後に「印刷する」を押します。",".nrx-controls");break}
+   case "shapenav":{
+    await goto("/ability/shape-paths.html","[data-shp-goal]");
+    await subtitle("絵を見て、やりたい図形の学習を選びます。",'[data-shp-goal="create"]');
+    await click('[data-shp-goal="create"]');await visible("#shp-plan");
+    await click('[data-count="2"]');assert.equal(await page.locator("[data-shp-step]").count(),2);
+    await subtitle("きょう取り組む教材を1〜3つから選べます。","#shp-counts");
+    await click('[data-shp-link="create-2"]');await visible("#ts-board svg");await visible("[data-shp-return]");
+    await subtitle("教材を自由に選んで始めましょう。","#ts-board");
+    await click(page.locator("[data-shp-return]").first());await visible('[data-shp-current="true"]');
+    assert.equal(await page.locator('[data-shp-current="true"]').getAttribute("data-shp-step"),"create-2");assert.equal(await page.locator("[data-shp-step]").count(),2);
+    await subtitle("学びナビへ戻れば、選んだ教材を確認できます。",'[data-shp-current="true"]');break}
+   case "tangram":{
+    await goto("/ability/tangram-studio.html","#ts-board svg");
+    await subtitle("7枚のパーツを自由に動かして形を作ります。","#ts-board");
+    await click("#ts-snap");assert.equal(await page.locator("#ts-snap").getAttribute("aria-pressed"),"false");
+    const svg=await focus("#ts-board svg"),piece=page.locator('#ts-board [data-ts-piece="0"] polygon'),before=await piece.getAttribute("points");
+    const xy=await svg.evaluate(s=>{const v=s.createSVGPoint(),m=s.getScreenCTM();v.x=2;v.y=.7;const a=v.matrixTransform(m);v.x=2.5;const b=v.matrixTransform(m);return [a.x,a.y,b.x,b.y]});
+    await page.mouse.move(xy[0],xy[1]);await page.mouse.down();await page.mouse.move(xy[2],xy[3],{steps:10});await page.mouse.up();assert.notEqual(await piece.getAttribute("points"),before);
+    await subtitle("ドラッグで移動。盤面の下のボタンで取り消せます。","#ts-board");
+    await click("#ts-undo");assert.equal(await piece.getAttribute("points"),before);
+    await click('#ts-pieces [data-value="5"]');await click('[data-ts-turn="1"]');
+    assert.ok((await page.locator("#ts-status").textContent()).includes("45°"));
+    await subtitle("番号で選び、45度ずつ回転できます。","#ts-board");
+    await click("#ts-undo");assert.ok((await page.locator("#ts-status").textContent()).includes("0°"));
+    await click("#ts-paper-tab");await visible("#ts-paper");await click('#ts-paper-types [data-value="pack"]');
+    assert.equal(await page.locator("[data-ts-sheet]").count(),9);
+    await subtitle("紙のピースとシルエットをまとめて選べます。","#ts-paper-types");
+    await subtitle("100%で印刷し、確認線を定規で測りましょう。","#ts-paper-print");break}
    default:throw Error("unknown tutorial")
    }
    assert.deepEqual(errors,[]);await page.screenshot({path:join(media,chapter.id+".jpg"),type:"jpeg",quality:85});
@@ -53,6 +81,6 @@ try{
  let generated=template;for(const v of results){const start="<!-- MEDIA:"+v.id+" -->",end="<!-- END:"+v.id+" -->",i=generated.indexOf(start),j=generated.indexOf(end,i);assert.ok(i>=0&&j>i);generated=generated.slice(0,i)+start+'<video controls playsinline preload="none" poster="./media/'+v.id+'.jpg" aria-label="'+v.title+'の操作動画"><source src="./media/'+v.id+'.mp4" type="video/mp4">動画を再生できない場合は下の手順を読んでください。</video><p class="tv-media-note">約'+Math.round(v.seconds)+'秒・日本語テロップ・音声なし</p>'+generated.slice(j)}
  await writeFile(join(overlay,"guide","tutorials.html"),generated);
  await writeFile(join(out,"manifest.json"),JSON.stringify({version:spec.version,sourceCommit:execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim(),sourceHead:process.env.TUTORIAL_HEAD_SHA||null,runId:process.env.GITHUB_RUN_ID||null,videos:results,review:"technical-validation-only",publication:"not-approved"},null,2)+"\n");
- await writeFile(join(out,"README.txt"),"開発確認用。site-overlay/guide/ に6本のMP4・画像・動画ページ差替え版があります。元のアプリに重ねて確認する素材です。公開済みではありません。");
- const ctx=await browser.newContext(),page=await ctx.newPage();await page.goto(base+"/guide/tutorials.html");assert.equal(await page.locator("video").count(),6);for(const v of results){const player=page.locator('#tutorial-'+v.id+' video');await player.evaluate(el=>new Promise((ok,fail)=>{el.addEventListener("loadedmetadata",ok,{once:true});el.addEventListener("error",()=>fail(Error("video load failed")),{once:true});el.load();setTimeout(()=>fail(Error("video load timeout")),10000)}));assert.ok(await player.evaluate(el=>el.duration>7&&el.videoWidth===1280&&el.videoHeight===720));}await ctx.close();console.log("All six actual-screen MP4 videos passed full decode and player metadata checks.");
+ await writeFile(join(out,"README.txt"),"開発確認用。site-overlay/guide/ に"+results.length+"本のMP4・画像・動画ページ差替え版があります。元のアプリに重ねて確認する素材です。公開済みではありません。");
+ const ctx=await browser.newContext(),page=await ctx.newPage();await page.goto(base+"/guide/tutorials.html");assert.equal(await page.locator("video").count(),spec.chapters.length);for(const v of results){const player=page.locator('#tutorial-'+v.id+' video');await player.evaluate(el=>new Promise((ok,fail)=>{el.addEventListener("loadedmetadata",ok,{once:true});el.addEventListener("error",()=>fail(Error("video load failed")),{once:true});el.load();setTimeout(()=>fail(Error("video load timeout")),10000)}));assert.ok(await player.evaluate(el=>el.duration>7&&el.videoWidth===1280&&el.videoHeight===720));}await ctx.close();console.log("All "+results.length+" actual-screen MP4 videos passed full decode and player metadata checks.");
 }finally{await browser?.close();await new Promise(ok=>server.close(ok));await rm(work,{recursive:true,force:true})}

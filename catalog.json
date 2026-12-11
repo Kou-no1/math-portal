@@ -3971,7 +3971,7 @@
     "recording": "none",
     "status": "development-candidate",
     "tutorials": {
-      "version": "TV1",
+      "version": "TV2",
       "url": "./guide/tutorials.html",
       "chapters": [
         {
@@ -4003,13 +4003,23 @@
           "id": "paper",
           "title": "図解プリントを印刷する",
           "href": "../admissions/reasoning.html?mode=print&pack=review&paperForm=A&paperKind=ratio"
+        },
+        {
+          "id": "shapenav",
+          "title": "かたちの学びナビで選ぶ",
+          "href": "../ability/shape-paths.html"
+        },
+        {
+          "id": "tangram",
+          "title": "タングラムを動かす・印刷する",
+          "href": "../ability/tangram-studio.html"
         }
       ],
       "format": "mp4-h264-1280x720-24fps",
       "captions": "Japanese-burned-in",
       "audio": "none",
       "source": "actual-browser-recording",
-      "status": "verified-local-preview-historical",
+      "status": "eight-chapter-capture-pending",
       "fallback": "static-transcripts-and-local-links",
       "binaryPublication": "not-approved",
       "lastVerified": {
@@ -4091,7 +4101,7 @@
           "url": "../ability/tangram-studio.html?mode=paper"
         }
       ],
-      "visualReview": "GV1 18 sections inspected; GV2 pending"
+      "visualReview": "GV2.2 representative comparison inspected; full human/device review pending"
     }
   },
   "releaseHandoff": {
@@ -4137,7 +4147,7 @@
     },
     "reviewBundle": {
       "version": "V3-RC2",
-      "status": "verified-historical-GV2-pending",
+      "status": "GV2.2-verified-TV2-pending",
       "baseline": {
         "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
         "run": 48701862746,
@@ -4157,27 +4167,27 @@
       "script": "scripts/build-review-bundle.mjs",
       "publicationApproved": false,
       "lastSuccessful": {
-        "commit": "bb0bae7d7fddbc7c4f83cd483f420b347e150917",
-        "run": 48708616958,
+        "commit": "f2f6f48f1f60d9941b3e88d7973311f8a75e91d7",
+        "run": 48734946780,
         "jobsPassed": 7,
-        "nodeTests": 184,
-        "artifactId": 16484263843,
-        "visualArtifact": 16485262548,
-        "verifiedFiles": 371,
+        "nodeTests": 189,
+        "artifactId": 16495124474,
+        "visualArtifact": 16496338288,
+        "verifiedFiles": 372,
         "inventoryManifestExcluded": true,
-        "appFiles": 169,
+        "appFiles": 170,
         "videoCount": 6,
         "pdfBooks": 8,
         "pdfPages": 168,
         "legacyHtmlReachable": 85,
-        "shapePuzzle": 40,
         "geometryScreenshots": 18,
-        "assistantImageReview": "18 captured sections inspected; mobile vertical length identified",
+        "shapePuzzle": 40,
+        "assistantImageReview": "representative GV1 vs GV2.2 screenshot pairs checked; compact numbered selection and adjacent undo confirmed",
         "humanReview": "pending"
       }
     },
     "geometryVisualAudit": {
-      "version": "GV2",
+      "version": "GV2.2",
       "baseline": "bb0bae7d7fddbc7c4f83cd483f420b347e150917",
       "artifact": 16485262548,
       "baseline320": {
@@ -4186,7 +4196,7 @@
         "studio": 1308
       },
       "changes": "numbered seven-piece selectors with full accessible names, two-row directions, concurrent tablet layout and scroll mode retained",
-      "latestCI": "GV2-browser-touch-failed; GV2.1-pending",
+      "latestCI": "passed-historical",
       "humanDeviceReview": "pending",
       "failedRun": {
         "commit": "520abf2052f31ab33efd36af793e0d96257b264c",
@@ -4195,6 +4205,37 @@
         "passedPrerequisites": 5,
         "failed": "browser-smoke native touch workshop one-cell drag; no new screenshots",
         "bundle": "skipped"
+      },
+      "latestVerified": {
+        "commit": "f2f6f48f1f60d9941b3e88d7973311f8a75e91d7",
+        "run": 48734946780,
+        "artifact": 16496338288,
+        "touch": "passed with completed separate emulated touch gestures",
+        "widths": [
+          320,
+          390,
+          1280
+        ],
+        "sectionHeights": {
+          "puzzle320": [
+            1533,
+            1345
+          ],
+          "studio320": [
+            1308,
+            1152
+          ],
+          "puzzle1280": [
+            1433,
+            1044
+          ],
+          "studio1280": [
+            1191,
+            822
+          ]
+        },
+        "boardWidth320": 274,
+        "humanDeviceReview": "pending"
       }
     }
   }
