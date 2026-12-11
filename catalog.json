@@ -3994,6 +3994,15 @@
     "status": "draft-do-not-publish",
     "officialCatalog": "read-only-observed",
     "approval": "pending",
-    "productionUrl": null
+    "productionUrl": null,
+    "legacyAudit": {
+      "version": "LA1",
+      "sourceLedger": "docs/legacy-source-audit.json",
+      "pinnedSourceMatches": 85,
+      "http": "pending-external-audit",
+      "rights": "unverified",
+      "runtime": "pending",
+      "publishable": false
+    }
   }
 }

@@ -124,3 +124,23 @@ jobs:
           path: ${{ runner.temp }}/math-portal-tutorials/preview-site
           retention-days: 7
           if-no-files-found: error
+  legacy-link-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Observe 85 legacy HTTP links without following redirects
+        env:
+          LEGACY_AUDIT_OUTPUT: ${{ runner.temp }}/math-portal-legacy-audit
+          LEGACY_AUDIT_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/audit-legacy-links.mjs
+      - name: Keep read-only audit results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-legacy-audit
+          path: ${{ runner.temp }}/math-portal-legacy-audit
+          retention-days: 7
+          if-no-files-found: error

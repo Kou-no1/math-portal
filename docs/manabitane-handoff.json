@@ -118,7 +118,7 @@
       "notActualSchoolExam": true
     },
     "geometry": {
-      "shapeConditions": 64,
+      "shapeConditions": 128,
       "practiceConditions": 72,
       "includesReusedConditions": true
     },
@@ -213,5 +213,14 @@
     "copyLegacyContent": false,
     "enablePaidLinks": false,
     "publicQr": false
+  },
+  "legacyAudit": {
+    "sourceLedger": "docs/legacy-source-audit.json",
+    "pinnedSourceMatches": 85,
+    "sourceTreeMissing": 0,
+    "sourceTreeMismatch": 0,
+    "liveHttp": "pending",
+    "rights": "unverified",
+    "note": "Pinned source verification does not establish current HTTP availability, functionality or permission."
   }
 }
