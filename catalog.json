@@ -3545,10 +3545,11 @@
       "reviewStatus": "teacher-review-pending"
     },
     "shapePaths": {
-      "version": "SH1",
+      "version": "SH2",
       "url": "./ability/shape-paths.html",
       "purposes": 8,
       "linkSlots": 24,
+      "returnContext": true,
       "counts": [1, 2, 3],
       "recording": "none",
       "gating": false,
