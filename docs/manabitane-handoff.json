@@ -369,7 +369,7 @@
   },
   "geometryPaperAudit": {
     "version": "GP2",
-    "status": "ci-pending",
+    "status": "GP2-verified-historical-GP2.1-pending",
     "lessonPlanPages": 64,
     "tangramPages": 17,
     "mazePages": 4,
@@ -377,6 +377,23 @@
     "books": 14,
     "physicalPrint": "pending",
     "visualReview": "pending",
-    "publicationApproved": false
+    "publicationApproved": false,
+    "lastVerified": {
+      "commit": "acbd58390c127d4aeef63a6aca85aae939a0d84c",
+      "run": 48758429207,
+      "artifactId": 16508440290,
+      "books": 14,
+      "pages": 85,
+      "plans": 64,
+      "tangramPages": 17,
+      "mazePages": 4,
+      "hashes": "14 PDFs and 85 PNGs match",
+      "minTextMarginPt": 33.75,
+      "pdfRulerPages": 21,
+      "pdfRulerWidthMM": 50.01,
+      "visualReview": "all 85 page thumbnails checked; representative full-size plan, tangram and maze question checked",
+      "physicalPrint": "pending",
+      "publicationApproved": false
+    }
   }
 }

@@ -25,11 +25,24 @@ async function render(page,file,expected){
  for(const [i,tokens] of expected.entries())for(const token of tokens)assert.ok(a[i].includes(normalize(token)),file+" page "+(i+1)+" missing "+token);
  await page.emulateMedia({media:"screen"});return b;
 }
+// Inspect the actual PDF word boxes rather than only the CSS dimensions.
+function textBounds(file,expectedPages){
+ const xml=run("pdftotext",["-bbox","-enc","UTF-8",file,"-"]);
+ const pages=[...xml.matchAll(/<page\s+width="([\d.]+)"\s+height="([\d.]+)"[^>]*>([\s\S]*?)<\/page>/g)];
+ assert.equal(pages.length,expectedPages,"PDF word-box page count");
+ return pages.map((p,i)=>{
+  const w=Number(p[1]),h=Number(p[2]),words=[...p[3].matchAll(/<word\s+xMin="(-?[\d.]+)"\s+yMin="(-?[\d.]+)"\s+xMax="(-?[\d.]+)"\s+yMax="(-?[\d.]+)"/g)];
+  assert.ok(words.length,"page "+(i+1)+" has no text boxes");
+  const margin=Math.min(...words.map(x=>Math.min(+x[1],+x[2],w-+x[3],h-+x[4])));
+  assert.ok(margin>=25,file+" page "+(i+1)+" text margin "+margin+"pt");
+  return {page:i+1,words:words.length,minMarginPt:Math.round(margin*100)/100}
+ });
+}
 async function keep(name,kind,ids,extra={}){
  const file=join(out,name+".pdf"),bytes=await readFile(file),pages=textPages(file);assert.equal(pages.length,ids.length);
  const prefix=join(out,"grayscale",name);run("pdftoppm",["-gray","-r","96","-png",file,prefix]);
  const images=[];for(let i=1;i<=ids.length;i++){const pad=String(i).padStart(String(ids.length).length,"0"),path="grayscale/"+name+"-"+pad+".png",data=await readFile(join(out,path));images.push({path,bytes:data.length,sha256:hash(data)});checklist.push([name+".pdf",i,ids[i-1],"未確認",""])}
- reports.push({file:name+".pdf",kind,pages:ids.length,ids,bytes:bytes.length,sha256:hash(bytes),images,...extra,humanVisualReview:"pending"});console.log("GP2",name,ids.length,"pages passed");
+ reports.push({file:name+".pdf",kind,pages:ids.length,ids,bytes:bytes.length,sha256:hash(bytes),images,textBounds:textBounds(file,ids.length),...extra,humanVisualReview:"pending"});console.log("GP2",name,ids.length,"pages passed");
 }
 async function scaleCheck(page,figures,scale){
  await page.emulateMedia({media:"print"});
@@ -74,7 +87,7 @@ try{
   for(const part of ["questions","answers"]){
    await page.locator('#rm-paper-parts [data-part="'+part+'"]').click();
    const expected=RM.paper(q,part);assert.equal(await page.locator("[data-rm-paper-cell]").count(),q.n*q.n);assert.equal(await page.locator("[data-rm-paper-slot]").count(),part==="questions"?24:0);assert.equal(await page.locator("[data-rm-paper-step]").count(),part==="answers"?expected.steps.length:0);
-   assert.equal(await page.locator(".rm-paper-code").textContent(),"問題コード："+code);const widths=await scaleCheck(page,".rm-paper-board",".rm-paper-scale");assert.deepEqual(widths,[20*q.n]);
+   assert.equal(await page.locator(".rm-paper-code").textContent(),"問題コード："+code);await page.emulateMedia({media:"print"});assert.ok(await page.locator(".rm-paper-foot").isVisible()&&await page.locator(".rm-paper-code").isVisible()&&await page.locator(".rm-paper-scale").isVisible());await page.emulateMedia({media:"screen"});const widths=await scaleCheck(page,".rm-paper-board",".rm-paper-scale");assert.deepEqual(widths,[20*q.n]);
    const name="RM2-"+id+"-"+part;await render(page,join(out,name+".pdf"),[[code,"実寸確認：50mm",part==="answers"?"解答の一例":"命令を 書こう"]]);await keep(name,"robot-maze",[code],{part,figureWidthsMM:widths,scaleMM:50});
   }
  }
@@ -83,4 +96,8 @@ try{
  const manifest={version:"GP2",sourceHead:process.env.GEOMETRY_PAPER_HEAD||null,sourceCommit:process.env.GITHUB_SHA||null,runId:process.env.GITHUB_RUN_ID||null,checks:"passed",plans:64,tangramPages:17,mazePages:4,totalPages:85,reports,humanVisualReview:"pending",physicalPrint:"pending",publicationApproved:false};
  await writeFile(join(out,"manifest.json"),JSON.stringify(manifest,null,2)+"\n");const csv=s=>'"'+String(s).replaceAll('"','""')+'"';await writeFile(join(out,"review-checklist.csv"),"\uFEFF"+[["冊子","ページ","識別ID","目視","備考"],...checklist].map(r=>r.map(csv).join(",")).join("\r\n")+"\r\n");console.log("GP2 64 lesson plans + 17 tangram pages + 4 maze pages = 85; physical printing and visual review pending.");
  await ctx.close();
+}catch(error){
+ // A diagnostic manifest is deliberately not the success manifest required by RC2.
+ await writeFile(join(out,"partial-review.json"),JSON.stringify({version:"GP2.1",sourceHead:process.env.GEOMETRY_PAPER_HEAD||null,sourceCommit:process.env.GITHUB_SHA||null,runId:process.env.GITHUB_RUN_ID||null,checks:"failed",completedPages:reports.reduce((n,b)=>n+b.pages,0),reports,error:String(error.message||error).slice(0,2000),publicationApproved:false},null,2)+"\n");
+ throw error;
 }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
