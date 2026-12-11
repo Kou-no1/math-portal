@@ -101,7 +101,8 @@
     "shapePaths": "./ability/shape-paths.html",
     "directionLab": "./ability/direction-lab.html",
     "robotRoute": "./ability/robot-route.html",
-    "robotRoutePlus": "./ability/robot-route-plus.html"
+    "robotRoutePlus": "./ability/robot-route-plus.html",
+    "robotMaze": "./ability/robot-maze.html"
   },
   "features": {
     "legacyLinks": {
@@ -138,7 +139,8 @@
       "directionConditions": 32,
       "robotConditions": 24,
       "robotPlusConditions": 24,
-      "robotPlusReusedMaps": 16
+      "robotPlusReusedMaps": 16,
+      "robotMazeFreeCreation": true
     },
     "homePack": {
       "questionSlots": 72,

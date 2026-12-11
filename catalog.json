@@ -3591,6 +3591,17 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
+    "robotMaze": {
+      "version": "RM1",
+      "url": "./ability/robot-maze.html",
+      "freeCreation": true,
+      "boardSizes": [4, 5],
+      "maxCheckpoints": 2,
+      "maxCommands": 24,
+      "layoutCode": true,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
     "numberRoute": {
       "version": "NR1",
       "url": "./admissions/number-route.html",
