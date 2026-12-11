@@ -35,6 +35,18 @@ const linkPaths2=[[[0,0],[3,0],[3,3],[1,3]],[[1,0],[4,2],[2,4],[0,2]],[[0,4],[0,
 const copySmall=[[[0,0],[1,0],[0,1]],[[1,0],[2,0],[2,1]],[[0,1],[0,2],[1,2]],[[1,1],[2,1],[2,2]],[[0,0],[1,1],[2,2]],[[2,0],[1,1],[0,2]],[[0,0],[2,0],[1,2]],[[1,0],[0,1],[2,1],[1,2]]];
 function partResult(q,indices){const counts=new Map();for(const i of new Set(indices)){if(!Number.isInteger(i)||i<0||i>=q.parts.length)continue;for(const p of q.parts[i]){const k=p.join(",");counts.set(k,(counts.get(k)||0)+1)}}return {cells:[...counts.keys()].map(k=>k.split(",").map(Number)),overlap:[...counts].filter(([,v])=>v>1).map(([k])=>k)}}
 function silhouette(heights,side){const n=heights.length,columns=Array.from({length:n},(_,i)=>Math.max(...heights.map((row,j)=>side==="front"?row[i]:heights[i][j])));return columns.flatMap((h,x)=>Array.from({length:h},(_,i)=>[x,n-1-i]))}
+// Orthographic projection: front looks from y=0 along +y, right from x=n-1 along -x.
+function projectionColumn(q,index){
+ if(!q||q.topic!=="view"||!["front","right"].includes(q.side)||!Number.isInteger(index)||index<0||index>=q.n)throw RangeError("projection column");
+ const n=q.n,stacks=Array.from({length:n},(_,depth)=>{const x=q.side==="front"?index:n-1-depth,y=q.side==="front"?depth:index;return {x,y,height:q.heights[y][x]}});
+ const max=Math.max(...stacks.map(s=>s.height)),levels=Array.from({length:max},(_,z)=>({z,first:stacks.findIndex(s=>s.height>z),count:stacks.filter(s=>s.height>z).length}));
+ return {index,stacks,max,levels,cells:Array.from({length:max},(_,i)=>[index,n-1-i])}
+}
+function projectionFrame(q,stage){
+ if(!q||q.topic!=="view"||!Number.isInteger(stage)||stage<0||stage>q.n)throw RangeError("projection stage");
+ const columns=Array.from({length:q.n},(_,i)=>projectionColumn(q,i));
+ return {stage,column:stage?columns[stage-1]:null,cells:columns.slice(0,stage).flatMap(c=>c.cells),columns};
+}
 function newQuestion(topic,level,index,meta){
  const id="SF2-"+topic+"-"+level+"-"+(index+1),base={id,topic,level,index,hint:meta.hint};
  if(topic==="connect"){const n=level===1?3:5,points=(level===1?linkPaths1:linkPaths2)[index],segments=points.slice(1).map((p,i)=>segment(points[i],p));return {...base,n,source:points.filter((p,i)=>points.findIndex(t=>t.join(",")===p.join(","))===i),segments,answer:segmentKey(segments),prompt:"おてほんと おなじ 線を 引こう",explain:"線の両はしの点を選ぶと、同じかたちができるね。"}}
@@ -78,5 +90,5 @@ function constructionReview(q,raw){
  return {matching:[...b].filter(k=>a.has(k)).sort(),missing:[...b].filter(k=>!a.has(k)).sort(),extra:[...a].filter(k=>!b.has(k)).sort(),overlap}
 }
 function correct(q,raw){if(q.topic==="connect"){const drawn=segmentCoverage(raw,q.n),expected=segmentCoverage(q.answer,q.n);return drawn!==null&&expected!==null&&drawn===expected}if(q.topic==="parts"){const ids=String(raw).split(",").filter(Boolean).map(Number);if(ids.length!==2||new Set(ids).size!==2||ids.some(i=>!Number.isInteger(i)||i<0||i>=q.parts.length))return false;const r=partResult(q,ids);return !r.overlap.length&&key(r.cells)===key(q.target)}return String(raw)===q.answer}
-return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,constructionReview,transformationFrame,partResult,silhouette,addedTopics};
+return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,constructionReview,transformationFrame,partResult,silhouette,projectionColumn,projectionFrame,addedTopics};
 });
