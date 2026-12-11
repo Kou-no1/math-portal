@@ -4021,7 +4021,7 @@
       "version": "LA2",
       "sourceLedger": "docs/legacy-source-audit.json",
       "pinnedSourceMatches": 85,
-      "http": "exact-redirect-observed-final-probe-pending",
+      "http": "85-reachable-historical",
       "rights": "unverified",
       "runtime": "pending",
       "publishable": false,
@@ -4038,7 +4038,40 @@
         "rights": "unverified",
         "runtime": "pending",
         "scope": "observed first response only; source and target lesson files not rehosted or altered"
+      },
+      "latestVerified": {
+        "sourceHead": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
+        "runId": 48701862746,
+        "artifactId": 16481113522,
+        "checkedAt": "2026-12-11T02:55:28.259Z",
+        "targets": 85,
+        "followed": 85,
+        "htmlReachable": 85,
+        "rights": "unverified",
+        "runtime": "pending"
       }
+    },
+    "reviewBundle": {
+      "version": "V3-RC2",
+      "status": "historical-baseline-verified-new-job-pending",
+      "baseline": {
+        "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
+        "run": 48701862746,
+        "jobsPassed": 6,
+        "nodeTests": 175,
+        "previewArtifact": 16481068961,
+        "printArtifact": 16481661752,
+        "legacyArtifact": 16481113522,
+        "previewFiles": 161,
+        "videoCount": 6,
+        "pdfBooks": 8,
+        "pdfPages": 168,
+        "legacyHtmlReachable": 85,
+        "legacyCheckedAt": "2026-12-11T02:55:28.259Z",
+        "humanReview": "pending"
+      },
+      "script": "scripts/build-review-bundle.mjs",
+      "publicationApproved": false
     }
   }
 }
