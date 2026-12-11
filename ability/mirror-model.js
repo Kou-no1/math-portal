@@ -22,6 +22,8 @@ if(p[k]!==src[k])return {correct:false,kind:"alignment",text:q.orientation==="ve
 if(Math.abs(p[j]-axis)!==Math.abs(src[j]-axis))return {correct:false,kind:"distance",text:"折り目からのマスの数を比べてみよう。"};
 return {correct:false,kind:"side",text:"折り目をはさんだ反対側に置いてみよう。"}}
 function assess(q,answers){const details=q.source.map((_,i)=>feedback(q,i,answers?.[i]));return {complete:q.source.every((_,i)=>valid(answers?.[i])),correct:details.every(d=>d.correct),details}}
+// Orthographic projection of a flat sheet folding 0–180 degrees around the given axis.
+function foldPreview(q,stage){if(!integer(stage,0,4)||!["vertical","horizontal"].includes(q.orientation)||!Array.isArray(q.source)||!q.source.every(valid))throw RangeError("fold preview");const factors=[1,Math.SQRT1_2,0,-Math.SQRT1_2,-1],j=q.orientation==="vertical"?0:1;return q.source.map(p=>p.map((v,i)=>i===j?axis+(v-axis)*factors[stage]:v))}
 function distance(q,i){return Math.abs(q.source[i][q.orientation==="vertical"?0:1]-axis)}
-return {size,axis,skills,levels,supports,labels,valid,same,reflect,make,signature,nextSeed,step,feedback,assess,distance};
+return {size,axis,skills,levels,supports,labels,valid,same,reflect,make,signature,nextSeed,step,feedback,assess,distance,foldPreview};
 });

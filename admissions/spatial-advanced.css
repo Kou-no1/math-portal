@@ -3,3 +3,5 @@
 #spatial-elevation{flex:1 1 100%;margin:4px 0 0}#spatial-elevation button{font-size:.92rem}
 
 .spatial-step-choices button{flex:0 1 auto;min-width:48px;min-height:48px;padding:8px 12px}.spatial-step-choices button[aria-pressed=true]{border-color:#173b63;box-shadow:inset 0 0 0 1px white}#spatial-net svg{touch-action:manipulation}#spatial-selected:not(:empty){font-weight:750;color:#173b63}#spatial-face-choices:empty,#spatial-selected:empty{display:none}
+
+#spatial-angle-choices{flex:1 1 100%;margin:4px 0}.spatial-angle-choices button{flex:1 1 56px;min-height:48px;min-width:0;padding:7px}.spatial-drag-note{flex:1 1 100%;margin:4px 0}#spatial-scene[data-rotatable=true]{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}#spatial-scene[data-rotatable=true]:active{cursor:grabbing}
