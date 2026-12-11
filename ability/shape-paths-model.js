@@ -243,5 +243,10 @@ function goal(id){return goals.find(g=>g.id===id)||null}
 function parseGoal(id){return goal(id)?.id||null}
 function forAbility(id){return goals.find(g=>g.ability.includes(id))||null}
 function plan(id,count){const g=goal(id);return g?g.steps.slice(0,[1,2,3].includes(count)?count:3):[]}
-return {version,goals,stages,goal,parseGoal,forAbility,plan};
+// Accept only catalogued route metadata, never a user-supplied return URL.
+function context(id,count,step){const g=goal(id);if(!g||![1,2,3].includes(count))return null;const i=g.steps.findIndex(s=>s.id===step);return i>=0&&i<count?{goal:id,count,step,index:i}:null}
+function parseContext(params){const keys=["shpGoal","shpCount","shpStep"];if(keys.some(k=>params.getAll(k).length!==1)||!["1","2","3"].includes(params.get("shpCount")))return null;return context(params.get("shpGoal"),Number(params.get("shpCount")),params.get("shpStep"))}
+function stepHref(id,count,step){const c=context(id,count,step);if(!c)return null;const raw=goal(id).steps[c.index].href,[before,hash]=raw.split("#");return before+(before.includes("?")?"&":"?")+"shpGoal="+id+"&shpCount="+count+"&shpStep="+step+(hash?"#"+hash:"")}
+function returnHref(c){if(!c||!context(c.goal,c.count,c.step))return null;return "./shape-paths.html?goal="+c.goal+"&count="+c.count+"&step="+c.step+"#shp-plan"}
+return {version,goals,stages,goal,parseGoal,forAbility,plan,context,parseContext,stepHref,returnHref};
 });

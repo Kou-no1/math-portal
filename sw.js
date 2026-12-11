@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="3z-20261211-shape-paths1";
+const VERSION="3z-20261211-shape-return1";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "guide/index.html",
@@ -22,6 +22,7 @@ const ASSETS=[
   "ability/shape-paths.html",
   "ability/shape-paths-model.js",
   "ability/shape-paths.js",
+  "ability/shape-path-return.js",
   "ability/shape-paths.css",
   "ability/shape-start.html",
   "ability/shape-start-model.js",
