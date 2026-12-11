@@ -4186,8 +4186,16 @@
         "studio": 1308
       },
       "changes": "numbered seven-piece selectors with full accessible names, two-row directions, concurrent tablet layout and scroll mode retained",
-      "latestCI": "pending",
-      "humanDeviceReview": "pending"
+      "latestCI": "GV2-browser-touch-failed; GV2.1-pending",
+      "humanDeviceReview": "pending",
+      "failedRun": {
+        "commit": "520abf2052f31ab33efd36af793e0d96257b264c",
+        "run": 48710489890,
+        "nodeTests": 185,
+        "passedPrerequisites": 5,
+        "failed": "browser-smoke native touch workshop one-cell drag; no new screenshots",
+        "bundle": "skipped"
+      }
     }
   }
 }

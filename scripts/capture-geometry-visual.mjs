@@ -46,7 +46,7 @@ try{
   }
  }
  assert.equal(await page.evaluate(()=>JSON.stringify({...localStorage})),initial);assert.deepEqual(errors,[]);assert.equal(rows.length,18);
- await writeFile(join(out,"manifest.json"),JSON.stringify({version:"GV2",sourceHead:process.env.GEOMETRY_VISUAL_HEAD||null,sourceCommit:process.env.GITHUB_SHA||null,runId:process.env.GITHUB_RUN_ID||null,checks:"passed",screenshots:rows,keyboard:"native buttons: select, rotate, undo",layout:"numbered pieces, compact directional pad, concurrent tablet layout and scroll mode",recording:"none",humanVisualReview:"pending"},null,2)+"\n");
+ await writeFile(join(out,"manifest.json"),JSON.stringify({version:"GV2",sourceHead:process.env.GEOMETRY_VISUAL_HEAD||null,sourceCommit:process.env.GITHUB_SHA||null,runId:process.env.GITHUB_RUN_ID||null,checks:"passed",screenshots:rows,keyboard:"native buttons: select, rotate, undo",layout:"numbered pieces, compact directional pad, concurrent tablet layout and scroll mode; gesture capture stabilized",recording:"none",humanVisualReview:"pending"},null,2)+"\n");
  console.log("GV2: 18 real browser captures, keyboard links and controls, numbered pieces, two-row directions, responsive arrangement and record isolation passed.");
  await ctx.close();
 }finally{await browser?.close();await new Promise(ok=>server.close(ok))}

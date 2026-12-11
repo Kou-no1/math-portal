@@ -60,3 +60,7 @@
  .shape-manip-tools #sp-pieces[data-compact-pieces=true] .piece-number,.shape-manip-tools #ts-pieces[data-compact-pieces=true] .piece-number{font-size:1.35rem}
  .shape-manip-tools>.micro{margin:8px 0}
 }
+
+/* GV2.1: the stable board owns the touch-action policy before a gesture begins. */
+#swk-board:not(.shape-scroll-mode),#sp-board:not(.shape-scroll-mode),#ts-board:not(.shape-scroll-mode){touch-action:none;overscroll-behavior:contain}
+#swk-board.shape-scroll-mode,#sp-board.shape-scroll-mode,#ts-board.shape-scroll-mode{touch-action:pan-y pinch-zoom!important;overscroll-behavior:auto}
