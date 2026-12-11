@@ -93,7 +93,8 @@
     "tutorials": "./guide/tutorials.html",
     "shapeStart": "./ability/shape-start.html",
     "geometryPractice": "./admissions/geometry-check.html#gc-practice",
-    "reviewPrint": "./admissions/reasoning.html?mode=print&pack=review"
+    "reviewPrint": "./admissions/reasoning.html?mode=print&pack=review",
+    "shapeWorkshop": "./ability/shape-workshop.html"
   },
   "features": {
     "legacyLinks": {
@@ -120,7 +121,8 @@
     "geometry": {
       "shapeConditions": 128,
       "practiceConditions": 72,
-      "includesReusedConditions": true
+      "includesReusedConditions": true,
+      "workshopConditions": 48
     },
     "homePack": {
       "questionSlots": 72,
