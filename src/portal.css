@@ -47,3 +47,16 @@
 .shape-manip-layout,.shape-manip-board,.shape-manip-tools{min-width:0}.shape-scroll-toggle{display:block;min-height:48px;width:100%;font-size:.85rem;white-space:normal;overflow-wrap:anywhere}.shape-scroll-toggle[aria-pressed=true]{background:#234b7a;color:#fff}.shape-scroll-mode{touch-action:pan-y pinch-zoom!important}.shape-scroll-mode svg,.shape-scroll-mode button{pointer-events:none;touch-action:pan-y pinch-zoom!important}.shape-manip-tools h2,.shape-manip-tools h3{margin:6px 0}.shape-manip-tools #sp-pieces,.shape-manip-tools #ts-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.shape-manip-tools #sp-pieces button,.shape-manip-tools #ts-pieces button{min-height:48px;padding:6px;font-size:.9rem}.shape-manip-tools .swk-arrows,.shape-manip-tools .sp-arrows,.shape-manip-tools .ts-arrows{gap:6px}.shape-manip-tools .swk-arrows button,.shape-manip-tools .sp-arrows button,.shape-manip-tools .ts-arrows button{min-height:48px}
 @media screen and (min-width:760px){.shell.swk-shell,.shell.sp-shell,.shell.ts-shell{max-width:1120px}.shape-manip-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}.shape-manip-layout .swk-board,.shape-manip-layout .sp-board,.shape-manip-layout .ts-board{width:min(100%,480px)}.shape-manip-tools #sp-pieces button,.shape-manip-tools #ts-pieces button{font-size:.95rem}}
 @media print{.shape-scroll-toggle{display:none!important}}
+
+/* GV2: compact, explicitly labelled seven-piece selection and two-row directions. */
+.shape-manip-tools .swk-arrows [data-swk-move=up],.shape-manip-tools .sp-arrows [data-sp-move=up],.shape-manip-tools .ts-arrows [data-ts-move=up]{grid-column:2;grid-row:1}
+.shape-manip-tools .swk-arrows [data-swk-move=down],.shape-manip-tools .sp-arrows [data-sp-move=down],.shape-manip-tools .ts-arrows [data-ts-move=down]{grid-column:2;grid-row:2}
+.shape-manip-tools #sp-pieces[data-compact-pieces=true] .piece-number,.shape-manip-tools #ts-pieces[data-compact-pieces=true] .piece-number{font-weight:850}
+.shape-manip-tools .piece-label{margin-left:.3em}
+@media screen and (max-width:550px){
+ .shape-manip-tools #sp-pieces[data-compact-pieces=true],.shape-manip-tools #ts-pieces[data-compact-pieces=true]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .shape-manip-tools #sp-pieces[data-compact-pieces=true] button,.shape-manip-tools #ts-pieces[data-compact-pieces=true] button{min-width:0;min-height:52px;padding:5px;position:relative}
+ .shape-manip-tools #sp-pieces[data-compact-pieces=true] .piece-label,.shape-manip-tools #ts-pieces[data-compact-pieces=true] .piece-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+ .shape-manip-tools #sp-pieces[data-compact-pieces=true] .piece-number,.shape-manip-tools #ts-pieces[data-compact-pieces=true] .piece-number{font-size:1.35rem}
+ .shape-manip-tools>.micro{margin:8px 0}
+}

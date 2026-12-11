@@ -3550,7 +3550,11 @@
       "purposes": 8,
       "linkSlots": 24,
       "returnContext": true,
-      "counts": [1, 2, 3],
+      "counts": [
+        1,
+        2,
+        3
+      ],
       "recording": "none",
       "gating": false,
       "reviewStatus": "teacher-review-pending"
@@ -4087,7 +4091,7 @@
           "url": "../ability/tangram-studio.html?mode=paper"
         }
       ],
-      "visualReview": "browser-screenshots-pending"
+      "visualReview": "GV1 18 sections inspected; GV2 pending"
     }
   },
   "releaseHandoff": {
@@ -4133,7 +4137,7 @@
     },
     "reviewBundle": {
       "version": "V3-RC2",
-      "status": "verified-historical-current-visual-check-pending",
+      "status": "verified-historical-GV2-pending",
       "baseline": {
         "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
         "run": 48701862746,
@@ -4153,21 +4157,37 @@
       "script": "scripts/build-review-bundle.mjs",
       "publicationApproved": false,
       "lastSuccessful": {
-        "commit": "84b24862c095687e7a752f424aff9ff555f6e975",
-        "run": 48702973040,
+        "commit": "bb0bae7d7fddbc7c4f83cd483f420b347e150917",
+        "run": 48708616958,
         "jobsPassed": 7,
-        "nodeTests": 180,
-        "artifactId": 16481618255,
-        "verifiedFiles": 344,
+        "nodeTests": 184,
+        "artifactId": 16484263843,
+        "visualArtifact": 16485262548,
+        "verifiedFiles": 371,
         "inventoryManifestExcluded": true,
-        "appFiles": 161,
+        "appFiles": 169,
         "videoCount": 6,
         "pdfBooks": 8,
         "pdfPages": 168,
         "legacyHtmlReachable": 85,
         "shapePuzzle": 40,
+        "geometryScreenshots": 18,
+        "assistantImageReview": "18 captured sections inspected; mobile vertical length identified",
         "humanReview": "pending"
       }
+    },
+    "geometryVisualAudit": {
+      "version": "GV2",
+      "baseline": "bb0bae7d7fddbc7c4f83cd483f420b347e150917",
+      "artifact": 16485262548,
+      "baseline320": {
+        "workshop": 1198,
+        "puzzle": 1533,
+        "studio": 1308
+      },
+      "changes": "numbered seven-piece selectors with full accessible names, two-row directions, concurrent tablet layout and scroll mode retained",
+      "latestCI": "pending",
+      "humanDeviceReview": "pending"
     }
   }
 }
