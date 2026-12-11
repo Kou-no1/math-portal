@@ -3839,6 +3839,22 @@
           {
             "title": "図形類題・図解プリント",
             "url": "../admissions/geometry-check.html#gc-practice"
+          },
+          {
+            "title": "かたちの工房",
+            "url": "../ability/shape-workshop.html"
+          },
+          {
+            "title": "かたちのパズル",
+            "url": "../ability/shape-puzzle.html"
+          },
+          {
+            "title": "タングラム自由工房",
+            "url": "../ability/tangram-studio.html"
+          },
+          {
+            "title": "紙のタングラム",
+            "url": "../ability/tangram-studio.html?mode=paper"
           }
         ]
       },
@@ -3927,6 +3943,10 @@
           {
             "title": "作図・特殊算・理数の学習パック",
             "url": "../admissions/learning-pack.html"
+          },
+          {
+            "title": "紙のタングラム",
+            "url": "../ability/tangram-studio.html?mode=paper"
           }
         ]
       }
@@ -4019,6 +4039,44 @@
           }
         }
       }
+    },
+    "geometryChoices": {
+      "version": "UG1.1",
+      "count": 6,
+      "order": "free-choice",
+      "links": [
+        {
+          "key": "basis",
+          "title": "かたちの基礎ラボ",
+          "url": "../ability/shape-start.html"
+        },
+        {
+          "key": "workshop",
+          "title": "かたちの工房",
+          "url": "../ability/shape-workshop.html"
+        },
+        {
+          "key": "puzzle",
+          "title": "かたちのパズル",
+          "url": "../ability/shape-puzzle.html"
+        },
+        {
+          "key": "studio",
+          "title": "タングラム自由工房",
+          "url": "../ability/tangram-studio.html"
+        },
+        {
+          "key": "practice",
+          "title": "図形類題・図解プリント",
+          "url": "../admissions/geometry-check.html#gc-practice"
+        },
+        {
+          "key": "paper",
+          "title": "紙のタングラム",
+          "url": "../ability/tangram-studio.html?mode=paper"
+        }
+      ],
+      "visualReview": "browser-screenshots-pending"
     }
   },
   "releaseHandoff": {
@@ -4064,7 +4122,7 @@
     },
     "reviewBundle": {
       "version": "V3-RC2",
-      "status": "historical-baseline-verified-new-job-pending",
+      "status": "verified-historical-current-visual-check-pending",
       "baseline": {
         "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
         "run": 48701862746,
@@ -4082,7 +4140,23 @@
         "humanReview": "pending"
       },
       "script": "scripts/build-review-bundle.mjs",
-      "publicationApproved": false
+      "publicationApproved": false,
+      "lastSuccessful": {
+        "commit": "84b24862c095687e7a752f424aff9ff555f6e975",
+        "run": 48702973040,
+        "jobsPassed": 7,
+        "nodeTests": 180,
+        "artifactId": 16481618255,
+        "verifiedFiles": 344,
+        "inventoryManifestExcluded": true,
+        "appFiles": 161,
+        "videoCount": 6,
+        "pdfBooks": 8,
+        "pdfPages": 168,
+        "legacyHtmlReachable": 85,
+        "shapePuzzle": 40,
+        "humanReview": "pending"
+      }
     }
   }
 }
