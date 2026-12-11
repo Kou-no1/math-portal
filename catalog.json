@@ -3569,6 +3569,16 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
+    "robotRoute": {
+      "version": "RR1",
+      "url": "./ability/robot-route.html",
+      "levels": 3,
+      "perLevel": 8,
+      "conditions": 24,
+      "maxCommands": 24,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
     "numberRoute": {
       "version": "NR1",
       "url": "./admissions/number-route.html",
