@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="3z-20261212-cut-experiment1";
+const VERSION="3z-20261212-fraction-experiment1";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "guide/index.html",
@@ -37,6 +37,10 @@ const ASSETS=[
   "guide/cut-experiment-model.js",
   "guide/cut-experiment.js",
   "guide/cut-experiment.css",
+  "guide/fraction-experiment.html",
+  "guide/fraction-experiment-model.js",
+  "guide/fraction-experiment.js",
+  "guide/fraction-experiment.css",
   "guide/tutorials.html",
   "guide/tutorials.css",
   "ability/index.html",
