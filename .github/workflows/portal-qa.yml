@@ -40,12 +40,14 @@ jobs:
       - name: Run browser journeys
         run: node --test tests/browser-smoke.mjs
       - name: Geometry guidance and accessible control screenshot evidence
+        id: geometry_visual
+        if: ${{ !cancelled() }}
         env:
           GEOMETRY_VISUAL_OUTPUT: ${{ runner.temp }}/geometry-visual
           GEOMETRY_VISUAL_HEAD: ${{ github.event.pull_request.head.sha }}
         run: node scripts/capture-geometry-visual.mjs
       - name: Keep actual geometry screenshots for human review
-        if: success()
+        if: ${{ !cancelled() && steps.geometry_visual.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: math-portal-geometry-visual
