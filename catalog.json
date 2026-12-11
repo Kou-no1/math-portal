@@ -3865,6 +3865,49 @@
     "schoolExample": "45-minute-optional",
     "homeExample": "15-minute-optional",
     "recording": "none",
-    "status": "development-candidate"
+    "status": "development-candidate",
+    "tutorials": {
+      "version": "TV1",
+      "url": "./guide/tutorials.html",
+      "chapters": [
+        {
+          "id": "grade",
+          "title": "学年と単元を選ぶ",
+          "href": "../#home"
+        },
+        {
+          "id": "foundation",
+          "title": "基礎からじっくり学ぶ",
+          "href": "../foundation/#make-ten"
+        },
+        {
+          "id": "geometry",
+          "title": "補助線で図形を考える",
+          "href": "../admissions/geometry-builder.html?topic=l-three&range=large&support=independent&n=4"
+        },
+        {
+          "id": "reasoning",
+          "title": "つまずきから学び直す",
+          "href": "../admissions/reasoning.html?mode=review&reviewForm=A&reviewKind=ratio&reviewStage=base"
+        },
+        {
+          "id": "admissions",
+          "title": "資料を読んで理数を考える",
+          "href": "../admissions/reasoning.html?mode=science"
+        },
+        {
+          "id": "paper",
+          "title": "図解プリントを印刷する",
+          "href": "../admissions/reasoning.html?mode=print&pack=review&paperForm=A&paperKind=ratio"
+        }
+      ],
+      "format": "mp4-h264-1280x720-24fps",
+      "captions": "Japanese-burned-in",
+      "audio": "none",
+      "source": "actual-browser-recording",
+      "status": "capture-and-review-pending",
+      "fallback": "static-transcripts-and-local-links",
+      "binaryPublication": "not-approved"
+    }
   }
 }

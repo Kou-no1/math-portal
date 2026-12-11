@@ -1,0 +1,71 @@
+{
+  "version": "TV1",
+  "chapters": [
+    {
+      "id": "grade",
+      "title": "学年と単元を選ぶ",
+      "art": "2年 → 単元",
+      "href": "../#home",
+      "steps": [
+        "学年カードを選ぶ",
+        "おすすめ教材を確認する",
+        "単元を自由に選ぶ"
+      ]
+    },
+    {
+      "id": "foundation",
+      "title": "基礎からじっくり学ぶ",
+      "art": "●●＋□",
+      "href": "../foundation/#make-ten",
+      "steps": [
+        "10のまとまりの教材を開く",
+        "例題で考え方を確認する",
+        "練習を試す"
+      ]
+    },
+    {
+      "id": "geometry",
+      "title": "補助線で図形を考える",
+      "art": "△ → ▱",
+      "href": "../admissions/geometry-builder.html?topic=l-three&range=large&support=independent&n=4",
+      "steps": [
+        "図形思考ラボを開く",
+        "点を2つ選んで補助線を引く",
+        "もう1本の線で図形を分ける"
+      ]
+    },
+    {
+      "id": "reasoning",
+      "title": "つまずきから学び直す",
+      "art": "基礎 → 類題",
+      "href": "../admissions/reasoning.html?mode=review&reviewForm=A&reviewKind=ratio&reviewStage=base",
+      "steps": [
+        "分野とステップを選ぶ",
+        "必要ならヒントを表示する",
+        "答えを確かめて類題へ"
+      ]
+    },
+    {
+      "id": "admissions",
+      "title": "資料を読んで理数を考える",
+      "art": "表 → 根拠",
+      "href": "../admissions/reasoning.html?mode=science",
+      "steps": [
+        "資料と条件を読む",
+        "数値と記述を入力する",
+        "数値と記述例を別々に確認する"
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "図解プリントを印刷する",
+      "art": "図 → 式",
+      "href": "../admissions/reasoning.html?mode=print&pack=review&paperForm=A&paperKind=ratio",
+      "steps": [
+        "セット・分野・問題冊子を選ぶ",
+        "別冊ヒントを確認する",
+        "別冊解答を確認して必要な冊子を印刷する"
+      ]
+    }
+  ]
+}

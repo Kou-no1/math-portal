@@ -81,3 +81,30 @@ jobs:
           path: ${{ runner.temp }}/nrp1-print-review
           retention-days: 7
           if-no-files-found: warn
+  tutorial-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
+      - name: Install Chromium and capture tools
+        run: |
+          ./node_modules/.bin/playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+      - name: Record six captioned actual-browser videos
+        env:
+          TUTORIAL_OUTPUT: ${{ runner.temp }}/math-portal-tutorials
+        run: node scripts/record-tutorials.mjs
+      - name: Upload review-only videos and site overlay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-tutorials
+          path: ${{ runner.temp }}/math-portal-tutorials
+          retention-days: 7
+          if-no-files-found: warn
