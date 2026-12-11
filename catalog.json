@@ -3796,6 +3796,14 @@
           {
             "title": "空間発見ラボ",
             "url": "../admissions/spatial-advanced.html"
+          },
+          {
+            "title": "かたちの基礎ラボ",
+            "url": "../ability/shape-start.html"
+          },
+          {
+            "title": "図形類題・図解プリント",
+            "url": "../admissions/geometry-check.html#gc-practice"
           }
         ]
       },
@@ -3965,9 +3973,25 @@
           "binding": "127.0.0.1 only",
           "python": "3.9+",
           "production": "not-approved",
-          "ci": "pending-current-commit"
+          "ci": "pending-current-commit",
+          "lastVerified": {
+            "commit": "907fcbb623b72cd02e2cdcb3046d5598196c6cb0",
+            "run": 48689885079,
+            "files": 153,
+            "artifact": 16475318183,
+            "launcher": "passed-linux-ci",
+            "windowsRealDevice": "pending"
+          }
         }
       }
     }
+  },
+  "releaseHandoff": {
+    "version": "V3-H1",
+    "path": "docs/manabitane-handoff.json",
+    "status": "draft-do-not-publish",
+    "officialCatalog": "read-only-observed",
+    "approval": "pending",
+    "productionUrl": null
   }
 }

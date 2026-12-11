@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "handoffId": "math-portal-v3",
+  "status": "draft-do-not-publish",
+  "sourceRepository": "Kou-no1/math-portal",
+  "sourceBranch": "rebuild/unified-math-portal-v23",
+  "verifiedBaseline": {
+    "commit": "907fcbb623b72cd02e2cdcb3046d5598196c6cb0",
+    "runId": 48689885079,
+    "previewArtifactId": 16475318183,
+    "allFiveJobsPassed": true,
+    "inventoryFiles": 153,
+    "offlineAssets": 147,
+    "videoCount": 6,
+    "videoPlaybackOffline": true,
+    "reviewPrintBooks": 8,
+    "reviewPrintPages": 168,
+    "note": "Historical RC1 technical evidence, not verification of later source changes or deployment."
+  },
+  "target": {
+    "repository": "Kou-no1/kou-no1.github.io",
+    "branch": "main",
+    "observedCommit": "47a386b120b889eec7e91397758da9db5f4ee734",
+    "catalogPath": "portal/_catalog.json",
+    "generator": "portal/build.py",
+    "observedItemCount": 46,
+    "existingV3Item": false,
+    "filter": {
+      "status": "published",
+      "review": "eligible"
+    },
+    "action": "no target writes; prepare separate handoff; do not append this draft"
+  },
+  "candidate": {
+    "id": "math-portal",
+    "name": "算数アタック！",
+    "description": "小学1〜6年生の算数を、学年・単元・学びたい内容から選べる学習ポータル。図や操作で基礎を確かめ、必要な復習・発展問題・プリントにつなげます。",
+    "subjects": [
+      "算数"
+    ],
+    "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "gradeScope": "specified",
+    "gradeLabel": "小1〜6・受験算数の発展練習",
+    "audiences": [
+      "家庭",
+      "授業",
+      "先生"
+    ],
+    "appUrl": null,
+    "guideUrl": null,
+    "images": [],
+    "aliases": [
+      "算数アタック",
+      "算数ポータル",
+      "算数",
+      "図形",
+      "学び直し",
+      "文章題",
+      "中学受験",
+      "プリント"
+    ],
+    "publishedOn": null,
+    "updatedOn": null,
+    "changeSummary": "開発候補。公開・掲載は未承認。",
+    "seasonalFeature": null,
+    "recommended": false,
+    "status": "draft",
+    "review": "pending",
+    "student": {
+      "stages": [
+        "lower",
+        "middle",
+        "upper"
+      ],
+      "description": "学びたい算数をえらぼう。図を見て、さわって、考えよう。",
+      "uses": {
+        "lower": "かずやかたちを、図やタップでたしかめよう。",
+        "middle": "計算や図形を、自分のペースでれんしゅうしよう。",
+        "upper": "割合や図形、条件を使う問題にも挑戦しよう。"
+      }
+    }
+  },
+  "localRoutes": {
+    "app": "./",
+    "guide": "./guide/",
+    "tutorials": "./guide/tutorials.html",
+    "shapeStart": "./ability/shape-start.html",
+    "geometryPractice": "./admissions/geometry-check.html#gc-practice",
+    "reviewPrint": "./admissions/reasoning.html?mode=print&pack=review"
+  },
+  "features": {
+    "legacyLinks": {
+      "count": 85,
+      "scope": "link-only",
+      "rights": "unverified",
+      "live": "unverified",
+      "includedInOffline": false
+    },
+    "originalModules": 12,
+    "supplementalUnits": 27,
+    "learningRoutes": 12,
+    "storyFamilies": 18,
+    "exam": {
+      "topics": 36,
+      "generatedConditions": 1080,
+      "notUniqueQuestionBank": true
+    },
+    "simulatedScience": {
+      "legacyOriginalSets": 26,
+      "additionalSets": 6,
+      "notActualSchoolExam": true
+    },
+    "geometry": {
+      "shapeConditions": 64,
+      "practiceConditions": 72,
+      "includesReusedConditions": true
+    },
+    "homePack": {
+      "questionSlots": 72,
+      "books": 8,
+      "verifiedBaselinePages": 168
+    },
+    "videos": {
+      "clips": 6,
+      "source": "verified RC1 local preview; source branch fallback until binary approval"
+    }
+  },
+  "mediaPlan": {
+    "icon": null,
+    "screenshot": null,
+    "demo": null,
+    "proposedDemo": "grade or geometry clip after review",
+    "pathsToConfirm": [
+      "/guide/math-portal/assets/",
+      "/portal/assets/demos/"
+    ],
+    "approvalRequired": true
+  },
+  "gates": [
+    {
+      "id": "technical-baseline",
+      "status": "passed-historical",
+      "evidence": "GitHub Actions 48689885079"
+    },
+    {
+      "id": "technical-current",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "publication-approval",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "legacy-rights-and-attribution",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "legacy-live-85",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "canonical-app-url-and-hosting",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "official-guide-url-and-assets",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "teacher-content-review",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "real-device-accessibility",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "video-full-playback-visual-review",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "physical-print-and-full-detail-review",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "release-pwa-and-record-isolation",
+      "status": "pending",
+      "evidence": null
+    }
+  ],
+  "releasePolicy": {
+    "publishable": false,
+    "mergeMain": false,
+    "modifyOfficialCatalog": false,
+    "modifyLegacyUrls": false,
+    "copyLegacyContent": false,
+    "enablePaidLinks": false,
+    "publicQr": false
+  }
+}
