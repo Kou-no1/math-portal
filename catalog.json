@@ -3483,6 +3483,19 @@
       "equated": false,
       "reviewStatus": "teacher-review-pending"
     },
+    "geometryPractice": {
+      "version": "GP1",
+      "url": "./admissions/geometry-check.html#gc-practice",
+      "topics": 12,
+      "levels": 3,
+      "perLevel": 2,
+      "conditions": 72,
+      "newNumericConditions": 66,
+      "reusedNetConditions": 6,
+      "paperParts": ["questions", "answers"],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
     "numberRoute": {
       "version": "NR1",
       "url": "./admissions/number-route.html",

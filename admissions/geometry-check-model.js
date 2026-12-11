@@ -12,12 +12,21 @@ const specs={
 A:{length:[3,10],mirror:[3,1,2],rect:[6,4],tri:[12,5],l:[12,9,5,4],sim:[4,10,75],stack:[[3,0,2],[1,2,1],[0,1,2]],projection:[[1,3,2],[4,1,0],[2,2,1]],net:8,cut:[8,3],trap:[2,3,12],tunnel:[8,6,5,2,2,192]},
 B:{length:[5,14],mirror:[4,2,3],rect:[7,5],tri:[14,6],l:[14,10,6,3],sim:[3,8,128],stack:[[2,3,1],[0,4,2],[2,0,1]],projection:[[2,1,3],[1,4,2],[3,0,1]],net:43,cut:[10,4],trap:[3,5,18],tunnel:[9,7,6,3,2,279]}
 };
+// GP1: independent numeric variants of the fixed check's 12 problem types.
+const practiceSpecs={
+"1a":{"length":[1,4],"mirror":[2,1,1],"rect":[3,2],"tri":[4,3],"l":[5,4,2,1],"sim":[1,2,16],"stack":[[2,1],[0,2]],"projection":[[1,2],[3,1]],"net":0,"cut":[4,2],"trap":[1,2,4],"tunnel":[4,4,3,1,1,41]},
+"1b":{"length":[2,6],"mirror":[3,2,4],"rect":[4,3],"tri":[6,3],"l":[6,5,2,2],"sim":[1,3,27],"stack":[[1,3],[2,0]],"projection":[[2,1],[0,3]],"net":7,"cut":[6,2],"trap":[1,3,5],"tunnel":[5,4,4,1,2,56]},
+"2a":{"length":[3,9],"mirror":[3,0,3],"rect":[8,5],"tri":[8,5],"l":[9,7,3,2],"sim":[2,5,75],"stack":[[3,1,2],[0,2,1],[1,0,3]],"projection":[[2,4,1],[1,0,3],[3,2,1]],"net":14,"cut":[8,4],"trap":[2,5,12],"tunnel":[6,5,5,2,2,114]},
+"2b":{"length":[4,12],"mirror":[4,1,5],"rect":[9,6],"tri":[10,7],"l":[10,8,4,3],"sim":[3,4,80],"stack":[[4,0,2],[1,3,1],[2,1,0]],"projection":[[1,2,4],[3,4,0],[2,1,2]],"net":21,"cut":[12,5],"trap":[3,4,27],"tunnel":[7,6,5,2,3,129]},
+"3a":{"length":[5,15],"mirror":[4,0,6],"rect":[12,7],"tri":[16,9],"l":[16,12,7,5],"sim":[5,7,147],"stack":[[5,2,0,3],[1,4,2,0],[3,0,2,4]],"projection":[[5,1,0,3],[2,4,3,1],[1,2,5,4]],"net":32,"cut":[14,8],"trap":[4,7,48],"tunnel":[9,8,7,3,4,312]},
+"3b":{"length":[2,16],"mirror":[4,3,7],"rect":[15,8],"tri":[18,11],"l":[18,13,8,6],"sim":[4,9,243],"stack":[[3,0,5,2],[2,4,0,1],[1,3,2,5]],"projection":[[4,2,5,0],[3,5,1,2],[5,0,4,3]],"net":55,"cut":[18,10],"trap":[5,8,75],"tunnel":[10,9,8,4,3,450]}
+},practiceLevels=[1,2,3],practiceLabels={1:"小さめの数・条件",2:"基本の数・条件",3:"大きめの数・条件"},practiceTopics=groups.flatMap(g=>g.lessons);
 const sum=a=>a.reduce((n,v)=>n+v,0);
 function parseForm(raw){return forms.includes(raw)?raw:"A"}
 function parseMode(raw){return modes.includes(raw)?raw:"all"}
-function make(form){
- if(!forms.includes(form))throw RangeError("check form");const d=specs[form],rows=[];
- function add(slot,lesson,group,track,prompt,answer,unit,visual,steps,observe,source="new",options=null){const l=R.lesson(lesson);if(!l)throw Error(lesson);rows.push({id:version+"-"+form+"-"+String(slot).padStart(2,"0"),slot,lesson,group,track,prompt,answer:String(answer),unit,visual,steps,observe,source,options,primary_id:l.primary_id,secondary_ids:[...l.secondary_ids]})}
+function make(form){if(!forms.includes(form))throw RangeError("check form");return buildRows(form,specs[form],version)}
+function buildRows(form,d,prefix){const rows=[];
+ function add(slot,lesson,group,track,prompt,answer,unit,visual,steps,observe,source="new",options=null){const l=R.lesson(lesson);if(!l)throw Error(lesson);rows.push({id:prefix+"-"+form+"-"+String(slot).padStart(2,"0"),slot,lesson,group,track,prompt,answer:String(answer),unit,visual,steps,observe,source,options,primary_id:l.primary_id,secondary_ids:[...l.secondary_ids]})}
  {const [a,b]=d.length;add(1,"length","position","plane","ものさしの"+a+"cmの目盛りから"+b+"cmの目盛りまでの長さは何cmですか。",b-a,"cm",{kind:"ruler",a,b,max:16},["右端の目盛りから左端の目盛りを引く。",b+"−"+a+"＝"+(b-a)+"cm。"],"右端の目盛りを長さそのものと考えていないか、両端の差を説明してもらう。")}
  {const [axis,x,y]=d.mirror;add(2,"mirror-point","position","plane","方眼の縦の折り目は左から"+axis+"の線です。点Pは左から"+x+"、下から"+y+"の位置にあります。折り目の反対側にうつした点は、左からいくつの位置ですか（左端は0）。",2*axis-x,"",{kind:"mirror",axis,x,y,max:8},["Pと折り目の横の距離は"+axis+"−"+x+"＝"+(axis-x)+"マス。","反対側にも同じ距離だけ進む。"+axis+"＋"+(axis-x)+"＝"+(2*axis-x)+"。"],"軸からの距離と図全体の横の位置を区別できているか確かめる。")}
  {const [w,h]=d.rect;add(3,"rectangle-area","measure","plane","横"+w+"cm、縦"+h+"cmの長方形の面積は何cm²ですか。",w*h,"cm²",{kind:"rect",w,h},["1cm四方を横に"+w+"個、縦に"+h+"列並べる。",w+"×"+h+"＝"+w*h+"cm²。"],"辺の長さの足し算と、1cm四方の個数を求めるかけ算を区別できるか確かめる。")}
@@ -32,6 +41,9 @@ function make(form){
  {const [W,D,H,a,b,left]=d.tunnel,full=W*D*H,area=W*b+D*a-a*b;add(12,"tunnel-volume","exam","solid","横"+W+"cm、奥行き"+D+"cm、高さ"+H+"cmの直方体があります。左右に貫通する穴Aは奥行き幅"+b+"cm、前後に貫通する穴Bは横幅"+a+"cmです。2つの穴は底から1cm上を下端とし、同じ高さで交差しています。Aは前から1cm、Bは左から1cmの位置から始まります。残った体積は"+left+"cm³。穴の共通の高さは何cmですか。",(full-left)/area,"cm",{kind:"holes",W,D,a,b},["除いた体積："+full+"−"+left+"＝"+(full-left)+"cm³。","穴のある層の面積："+W+"×"+b+"＋"+D+"×"+a+"−"+a+"×"+b+"＝"+area+"cm²。","除いた体積を面積で割る："+(full-left)+"÷"+area+"＝"+(full-left)/area+"cm。"],"交差部分を二重に数えていないか、上からの図と体積から高さを逆算する関係を確認する。")}
  return rows;
 }
+function parsePracticeTopic(raw){return practiceTopics.includes(raw)?raw:practiceTopics[0]}
+function parsePracticeLevel(raw){const n=Number(raw);return practiceLevels.includes(n)?n:1}
+function practice(topic,level){if(!practiceTopics.includes(topic)||!practiceLevels.includes(level))throw RangeError("practice settings");return ["a","b"].map(s=>{const id=level+s;return buildRows(id,practiceSpecs[id],"GP1").find(q=>q.lesson===topic)})}
 const order=[1,7,3,9,5,8,2,10,4,12,6,11];
 function session(form,mode="all"){const all=make(form),filter=parseMode(mode);return order.map(n=>all.find(q=>q.slot===n)).filter(q=>filter==="all"||q.track===filter)}
 function validate(q,raw){const text=String(raw??"").normalize("NFKC").trim();if(!text)return true;return q.options?q.options.includes(text):!!M.parseAnswer(text)}
@@ -43,5 +55,5 @@ function report(rows,answers){const details=grade(rows,answers),resultGroups=gro
 }
 // Use only the current round's non-correct items, keeping errors before blanks.
 function retryRows(rows,answers){const details=grade(rows,answers),byId=new Map(rows.map(q=>[q.id,q]));return ["review","unanswered"].flatMap(status=>details.filter(d=>d.status===status).map(d=>byId.get(d.id)))}
-return {version,forms,modes,modeNames,groups,parseForm,parseMode,make,session,validate,grade,report,retryRows};
+return {version,forms,modes,modeNames,groups,parseForm,parseMode,make,session,validate,grade,report,retryRows,practiceLevels,practiceLabels,practiceTopics,parsePracticeTopic,parsePracticeLevel,practice};
 });
