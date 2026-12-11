@@ -95,7 +95,9 @@
     "geometryPractice": "./admissions/geometry-check.html#gc-practice",
     "reviewPrint": "./admissions/reasoning.html?mode=print&pack=review",
     "shapeWorkshop": "./ability/shape-workshop.html",
-    "shapePuzzle": "./ability/shape-puzzle.html"
+    "shapePuzzle": "./ability/shape-puzzle.html",
+    "tangramStudio": "./ability/tangram-studio.html",
+    "tangramPaper": "./ability/tangram-studio.html?mode=paper"
   },
   "features": {
     "legacyLinks": {
@@ -124,7 +126,9 @@
       "practiceConditions": 72,
       "includesReusedConditions": true,
       "workshopConditions": 48,
-      "puzzleConditions": 40
+      "puzzleConditions": 40,
+      "tangramFreeCreation": true,
+      "tangramPaperFigures": 8
     },
     "homePack": {
       "questionSlots": 72,

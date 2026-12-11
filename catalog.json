@@ -3534,6 +3534,16 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
+    "tangramStudio": {
+      "version": "TS1",
+      "url": "./ability/tangram-studio.html",
+      "freeCreation": true,
+      "paperFigures": 8,
+      "reusesPuzzleConditions": true,
+      "printUnitMM": 20,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
     "numberRoute": {
       "version": "NR1",
       "url": "./admissions/number-route.html",

@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="3z-20261211-shape-puzzle3";
+const VERSION="3z-20261211-tangram-studio1";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "guide/index.html",
@@ -31,6 +31,10 @@ const ASSETS=[
   "ability/shape-puzzle-model.js",
   "ability/shape-puzzle.js",
   "ability/shape-puzzle.css",
+  "ability/tangram-studio.html",
+  "ability/tangram-studio-model.js",
+  "ability/tangram-studio.js",
+  "ability/tangram-studio.css",
   "admissions/index.html",
   "admissions/model.js",
   "admissions/admissions.js",
