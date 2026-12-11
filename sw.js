@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="3z-20261211-geometry-practice1";
+const VERSION="3z-20261211-tutorial2";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "guide/index.html",
@@ -167,7 +167,18 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{
  const meta=await caches.match(META,{cacheName:CACHE});
  if(meta&&shouldClaim(await meta.json()))await self.clients.claim();
 })()));
+async function cachedAsset(request,key,hit){
+ const range=request.headers?.get("range");
+ if(!range||!new URL(key).pathname.endsWith(".mp4"))return hit;
+ const bytes=await hit.arrayBuffer(),size=bytes.byteLength,m=/^bytes=(\d*)-(\d*)$/.exec(range.trim());
+ const fail=()=>new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size,"Accept-Ranges":"bytes"}});
+ if(!m||(!m[1]&&!m[2])||!size)return fail();
+ let start,end;
+ if(!m[1]){const suffix=Number(m[2]);if(!Number.isSafeInteger(suffix)||suffix<=0)return fail();start=Math.max(0,size-suffix);end=size-1}
+ else{start=Number(m[1]);end=m[2]?Number(m[2]):size-1;if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=size||end<start)return fail();end=Math.min(end,size-1)}
+ return new Response(bytes.slice(start,end+1),{status:206,headers:{"Content-Type":hit.headers.get("Content-Type")||"video/mp4","Content-Range":"bytes "+start+"-"+end+"/"+size,"Content-Length":String(end-start+1),"Accept-Ranges":"bytes"}})
+}
 self.addEventListener("fetch",event=>{
  const key=canonical(event.request);if(!key)return;
- event.respondWith((async()=>{const hit=await caches.match(key,{cacheName:CACHE});return hit||fetch(event.request)})());
+ event.respondWith((async()=>{const hit=await caches.match(key,{cacheName:CACHE});return hit?cachedAsset(event.request,key,hit):fetch(event.request)})());
 });

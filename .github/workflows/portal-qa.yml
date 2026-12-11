@@ -99,12 +99,27 @@ jobs:
       - name: Record six captioned actual-browser videos
         env:
           TUTORIAL_OUTPUT: ${{ runner.temp }}/math-portal-tutorials
-        run: node scripts/record-tutorials.mjs
+          TUTORIAL_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node scripts/record-tutorials.mjs
+          node scripts/build-tutorial-preview.mjs
+          node scripts/verify-tutorial-preview.mjs
       - name: Upload review-only videos and site overlay
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: math-portal-tutorials
-          path: ${{ runner.temp }}/math-portal-tutorials
+          path: |
+            ${{ runner.temp }}/math-portal-tutorials/site-overlay
+            ${{ runner.temp }}/math-portal-tutorials/manifest.json
+            ${{ runner.temp }}/math-portal-tutorials/README.txt
           retention-days: 7
           if-no-files-found: warn
+      - name: Upload complete video-enabled local development preview
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-video-preview
+          path: ${{ runner.temp }}/math-portal-tutorials/preview-site
+          retention-days: 7
+          if-no-files-found: error
