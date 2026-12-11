@@ -147,7 +147,7 @@
     },
     "videos": {
       "clips": 8,
-      "source": "TV2 eight-chapter capture pending; verified GV2.2 baseline has six clips; no approved binary publication"
+      "source": "TV2 verified historical eight-clip preview; contextual help and reframing pending; binary publication not approved"
     }
   },
   "mediaPlan": {
@@ -268,7 +268,7 @@
   },
   "reviewBundle": {
     "version": "V3-RC2",
-    "status": "GV2.2-verified-TV2-pending",
+    "status": "TV2-verified-contextual-help-pending",
     "baseline": {
       "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
       "run": 48701862746,
@@ -288,22 +288,21 @@
     "script": "scripts/build-review-bundle.mjs",
     "publicationApproved": false,
     "lastSuccessful": {
-      "commit": "f2f6f48f1f60d9941b3e88d7973311f8a75e91d7",
-      "run": 48734946780,
+      "commit": "e68c334e1a90c4a18a1a711cd86cbd57f4b8034b",
+      "run": 48739852276,
       "jobsPassed": 7,
-      "nodeTests": 189,
-      "artifactId": 16495124474,
-      "visualArtifact": 16496338288,
-      "verifiedFiles": 372,
+      "nodeTests": 194,
+      "artifactId": 16498402437,
+      "visualArtifact": 16498377219,
+      "verifiedFiles": 384,
       "inventoryManifestExcluded": true,
-      "appFiles": 170,
-      "videoCount": 6,
+      "appFiles": 182,
+      "videoCount": 8,
       "pdfBooks": 8,
       "pdfPages": 168,
       "legacyHtmlReachable": 85,
       "geometryScreenshots": 18,
-      "shapePuzzle": 40,
-      "assistantImageReview": "representative GV1 vs GV2.2 screenshot pairs checked; compact numbered selection and adjacent undo confirmed",
+      "assistantImageReview": "sampled five frames in each of the two new tutorial clips and grade clip; next framing improvements pending",
       "humanReview": "pending"
     }
   },

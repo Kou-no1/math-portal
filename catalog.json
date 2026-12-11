@@ -3902,6 +3902,22 @@
           {
             "title": "紙のタングラム",
             "url": "../ability/tangram-studio.html?mode=paper"
+          },
+          {
+            "title": "かたちの学びナビ",
+            "url": "../ability/shape-paths.html"
+          },
+          {
+            "title": "ロボットの左右・見る向き",
+            "url": "../ability/direction-lab.html?topic=relative"
+          },
+          {
+            "title": "ロボットみちパズル",
+            "url": "../ability/robot-route.html"
+          },
+          {
+            "title": "ロボットみちパズル 発展編",
+            "url": "../ability/robot-route-plus.html"
           }
         ]
       },
@@ -4051,26 +4067,27 @@
       "captions": "Japanese-burned-in",
       "audio": "none",
       "source": "actual-browser-recording",
-      "status": "eight-chapter-capture-pending",
+      "status": "eight-chapter-verified-historical-contextual-help-pending",
       "fallback": "static-transcripts-and-local-links",
       "binaryPublication": "not-approved",
       "lastVerified": {
-        "commit": "5afc27e82bb252b3fe37177d8e954e607e966949",
-        "run": 48688512295,
-        "artifact": 16476231845,
-        "previewArtifact": 16475507393,
-        "clips": 6,
+        "commit": "e68c334e1a90c4a18a1a711cd86cbd57f4b8034b",
+        "run": 48739852276,
+        "artifact": 16498427177,
+        "previewArtifact": 16498772667,
+        "clips": 8,
         "durationsSeconds": [
           12.9,
           15.5,
           22,
           19.3,
-          16.5,
-          23.2
+          16.6,
+          23.2,
+          20.7,
+          28.7
         ],
-        "offlineAssets": 147,
         "videoHashes": "all-match",
-        "visualReview": "18 representative frames checked; continuous playback visual review pending"
+        "visualReview": "representative frames for two new chapters; continuous playback visual review pending"
       },
       "preview": {
         "build": "scripts/build-tutorial-preview.mjs",
@@ -4095,6 +4112,16 @@
             "windowsRealDevice": "pending"
           }
         }
+      },
+      "contextualHelp": {
+        "version": "TV2.1",
+        "chapters": [
+          "shapenav",
+          "tangram"
+        ],
+        "entryLinks": 4,
+        "offlineVerification": "pending-current-ci",
+        "binaryPublication": "not-approved"
       }
     },
     "geometryChoices": {
@@ -4179,7 +4206,7 @@
     },
     "reviewBundle": {
       "version": "V3-RC2",
-      "status": "GV2.2-verified-TV2-pending",
+      "status": "TV2-verified-contextual-help-pending",
       "baseline": {
         "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
         "run": 48701862746,
@@ -4199,22 +4226,21 @@
       "script": "scripts/build-review-bundle.mjs",
       "publicationApproved": false,
       "lastSuccessful": {
-        "commit": "f2f6f48f1f60d9941b3e88d7973311f8a75e91d7",
-        "run": 48734946780,
+        "commit": "e68c334e1a90c4a18a1a711cd86cbd57f4b8034b",
+        "run": 48739852276,
         "jobsPassed": 7,
-        "nodeTests": 189,
-        "artifactId": 16495124474,
-        "visualArtifact": 16496338288,
-        "verifiedFiles": 372,
+        "nodeTests": 194,
+        "artifactId": 16498402437,
+        "visualArtifact": 16498377219,
+        "verifiedFiles": 384,
         "inventoryManifestExcluded": true,
-        "appFiles": 170,
-        "videoCount": 6,
+        "appFiles": 182,
+        "videoCount": 8,
         "pdfBooks": 8,
         "pdfPages": 168,
         "legacyHtmlReachable": 85,
         "geometryScreenshots": 18,
-        "shapePuzzle": 40,
-        "assistantImageReview": "representative GV1 vs GV2.2 screenshot pairs checked; compact numbered selection and adjacent undo confirmed",
+        "assistantImageReview": "sampled five frames in each of the two new tutorial clips and grade clip; next framing improvements pending",
         "humanReview": "pending"
       }
     },

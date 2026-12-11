@@ -48,6 +48,7 @@ try{
     await subtitle("きょう取り組む教材を1〜3つから選べます。","#shp-counts");
     await click('[data-shp-link="create-2"]');await visible("#ts-board svg");await visible("[data-shp-return]");
     await subtitle("教材を自由に選んで始めましょう。","#ts-board");
+    await subtitle("「学びナビへもどる」で、選んだ計画へ戻ります。","[data-shp-return]");
     await click(page.locator("[data-shp-return]").first());await visible('[data-shp-current="true"]');
     assert.equal(await page.locator('[data-shp-current="true"]').getAttribute("data-shp-step"),"create-2");assert.equal(await page.locator("[data-shp-step]").count(),2);
     await subtitle("学びナビへ戻れば、選んだ教材を確認できます。",'[data-shp-current="true"]');break}
@@ -58,7 +59,8 @@ try{
     const svg=await focus("#ts-board svg"),piece=page.locator('#ts-board [data-ts-piece="0"] polygon'),before=await piece.getAttribute("points");
     const xy=await svg.evaluate(s=>{const v=s.createSVGPoint(),m=s.getScreenCTM();v.x=2;v.y=.7;const a=v.matrixTransform(m);v.x=2.5;const b=v.matrixTransform(m);return [a.x,a.y,b.x,b.y]});
     await page.mouse.move(xy[0],xy[1]);await page.mouse.down();await page.mouse.move(xy[2],xy[3],{steps:10});await page.mouse.up();assert.notEqual(await piece.getAttribute("points"),before);
-    await subtitle("ドラッグで移動。盤面の下のボタンで取り消せます。","#ts-board");
+    await subtitle("ドラッグすると、パーツの位置が変わります。","#ts-board");
+    await subtitle("盤面のすぐ下の「1つもどす」で取り消せます。","#ts-undo");
     await click("#ts-undo");assert.equal(await piece.getAttribute("points"),before);
     await click('#ts-pieces [data-value="5"]');await click('[data-ts-turn="1"]');
     assert.ok((await page.locator("#ts-status").textContent()).includes("45°"));
@@ -67,7 +69,9 @@ try{
     await click("#ts-paper-tab");await visible("#ts-paper");await click('#ts-paper-types [data-value="pack"]');
     assert.equal(await page.locator("[data-ts-sheet]").count(),9);
     await subtitle("紙のピースとシルエットをまとめて選べます。","#ts-paper-types");
-    await subtitle("100%で印刷し、確認線を定規で測りましょう。","#ts-paper-print");break}
+    await subtitle("実際のサイズ100%を選んで印刷します。","#ts-paper-print");
+    const scale=await visible('[data-ts-sheet="cut"] .ts-scale-line');assert.equal(await scale.evaluate(e=>e.parentElement.textContent.trim()),"確認線 50mm");
+    await subtitle("印刷したら、この確認線が50mmか定規で測ります。",'[data-ts-sheet="cut"] .ts-scale');break}
    default:throw Error("unknown tutorial")
    }
    assert.deepEqual(errors,[]);await page.screenshot({path:join(media,chapter.id+".jpg"),type:"jpeg",quality:85});
