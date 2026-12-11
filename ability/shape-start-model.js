@@ -4,7 +4,11 @@ const version="SF1",topics=[
 {id:"position",title:"おなじ ばしょ",sample:"●",description:"同じマスを見つけよう",hint:"上から何ばん目、左から何ばん目かな？",ability:"S03"},
 {id:"path",title:"やじるし みち",sample:"→",description:"矢印のとおりに進もう",hint:"1つの矢印で1マス。順番にたどろう。",ability:"S04"},
 {id:"turn",title:"くるっと まわす",sample:"↻",description:"回した形を見つけよう",hint:"形の出っぱりがどちらを向くか考えよう。",ability:"G02"},
-{id:"mirror",title:"かがみの かたち",sample:"⇄",description:"折り目の向こうの形",hint:"折り目から同じ距離にあるマスを探そう。",ability:"G08"}
+{id:"mirror",title:"かがみの かたち",sample:"⇄",description:"折り目の向こうの形",hint:"折り目から同じ距離にあるマスを探そう。",ability:"G08"},
+{id:"connect",title:"てんを つなぐ",sample:"●—●",description:"お手本と同じ線を引こう",hint:"線の両はしの点を見つけてね。",ability:"G14"},
+{id:"copy",title:"かたちを うつす",sample:"▦",description:"同じマスをぬろう",hint:"上から1行ずつ、ぬったマスをくらべよう。",ability:"G03"},
+{id:"parts",title:"パーツで つくる",sample:"▥＋▦",description:"2つのパーツを合わせよう",hint:"お手本の中におさまり、重ならないパーツを探そう。",ability:"G05"},
+{id:"view",title:"どんなふうに 見える？",sample:"▣",description:"積み木を横から見よう",hint:"手前と奥の積み木は重なるよ。列ごとに一番高いところを見よう。",ability:"S07"}
 ],levels=[1,2],directions={right:[1,0],left:[-1,0],down:[0,1],up:[0,-1]},arrows={right:"→",left:"←",down:"↓",up:"↑"},directionNames={right:"右",left:"左",down:"下",up:"上"},ops=["same","cw","half","ccw","flipX","flipY","diag","anti"];
 const valid=(p,n)=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isInteger(x)&&x>=0&&x<n);
 const key=ps=>ps.map(p=>p.join(",")).sort().join(";");
@@ -17,10 +21,27 @@ if(shapes.length!==8)throw Error("insufficient visual forms");
 const positions1=[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]],positions2=[[0,4],[4,0],[2,1],[3,3],[1,2],[4,3],[2,4],[0,1]];
 const paths1=[[[0,1],["right"]],[[2,1],["left"]],[[1,0],["down"]],[[1,2],["up"]],[[0,2],["right"]],[[2,0],["left"]],[[2,1],["down"]],[[0,1],["up"]]];
 const paths2=[[[1,1],["right","down"]],[[3,3],["left","up"]],[[0,2],["right","right"]],[[2,4],["up","left"]],[[4,1],["down","left"]],[[2,0],["down","right"]],[[3,4],["left","up","up"]],[[0,0],["right","down","right"]]];
+const addedTopics=["connect","copy","parts","view"];
+const segment=(a,b)=>[a.join(","),b.join(",")].sort().join("~"),segmentKey=edges=>[...edges].sort().join("|");
+const linkPaths1=[[[0,0],[2,0],[2,1]],[[0,2],[0,0],[1,0]],[[2,2],[0,2],[1,0]],[[0,0],[1,2],[2,2]],[[0,1],[1,0],[2,1]],[[0,2],[1,1],[2,0],[2,2]],[[0,0],[0,2],[2,2],[1,1]],[[1,0],[2,1],[1,2],[0,1]]];
+const linkPaths2=[[[0,0],[3,0],[3,3],[1,3]],[[1,0],[4,2],[2,4],[0,2]],[[0,4],[0,1],[2,1],[4,3]],[[0,0],[4,4],[4,0],[2,2]],[[2,0],[4,2],[2,4],[0,2],[2,0]],[[0,1],[1,3],[3,3],[4,1],[2,0]],[[1,4],[1,1],[3,1],[3,4],[1,4]],[[0,0],[4,0],[2,2],[4,4],[0,4]]];
+const copySmall=[[[0,0],[1,0],[0,1]],[[1,0],[2,0],[2,1]],[[0,1],[0,2],[1,2]],[[1,1],[2,1],[2,2]],[[0,0],[1,1],[2,2]],[[2,0],[1,1],[0,2]],[[0,0],[2,0],[1,2]],[[1,0],[0,1],[2,1],[1,2]]];
+function partResult(q,indices){const counts=new Map();for(const i of new Set(indices)){if(!Number.isInteger(i)||i<0||i>=q.parts.length)continue;for(const p of q.parts[i]){const k=p.join(",");counts.set(k,(counts.get(k)||0)+1)}}return {cells:[...counts.keys()].map(k=>k.split(",").map(Number)),overlap:[...counts].filter(([,v])=>v>1).map(([k])=>k)}}
+function silhouette(heights,side){const n=heights.length,columns=Array.from({length:n},(_,i)=>Math.max(...heights.map((row,j)=>side==="front"?row[i]:heights[i][j])));return columns.flatMap((h,x)=>Array.from({length:h},(_,i)=>[x,n-1-i]))}
+function newQuestion(topic,level,index,meta){
+ const id="SF2-"+topic+"-"+level+"-"+(index+1),base={id,topic,level,index,hint:meta.hint};
+ if(topic==="connect"){const n=level===1?3:5,points=(level===1?linkPaths1:linkPaths2)[index],segments=points.slice(1).map((p,i)=>segment(points[i],p));return {...base,n,source:points.filter((p,i)=>points.findIndex(t=>t.join(",")===p.join(","))===i),segments,answer:segmentKey(segments),prompt:"おてほんと おなじ 線を 引こう",explain:"線の両はしの点を選ぶと、同じかたちができるね。"}}
+ if(topic==="copy"){const n=level===1?3:5,source=level===1?copySmall[index]:transform(shapes[index],5,ops[index]);return {...base,n,source,target:source,answer:key(source),prompt:"おてほんと おなじ マスを ぬろう",explain:"同じ行と列のマスをぬると、ぴったり重なるよ。"}}
+ if(topic==="parts"){const n=5,source=transform(shapes[index],n,ops[(index+level*2)%8]),split=level===1?1:Math.ceil(source.length/2),a=source.slice(0,split),b=source.slice(split),outside=Array.from({length:n*n},(_,i)=>[i%n,Math.floor(i/n)]).filter(p=>!source.some(t=>t.join(",")===p.join(","))),badA=[...a.slice(1),outside[(index+level)%outside.length]],badB=[...b.slice(1),outside[(index+level+5)%outside.length]],parts=[a,b,badA,badB],offset=(index+level)%4,choices=parts.map((_,i)=>parts[(i+4-offset)%4]),answer=[offset,(offset+1)%4].sort((x,y)=>x-y).join(",");return {...base,n,source,target:source,parts:choices,answer,prompt:"2つの パーツで おなじ かたちを つくろう",explain:"すき間も重なりもなく、2つのパーツが見本と同じ場所をぬるよ。"}}
+ const n=level===1?3:4,side=level===1?"front":index%2?"right":"front",heights=Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>(index*(x+1)+y*(x+2)+x*x+y*y+(x===y?1:0))%(n+1)));heights[index%n][(index+1)%n]=n;
+ const source=heights.flatMap((r,y)=>r.flatMap((v,x)=>v?[[x,y]]:[])),target=silhouette(heights,side),columns=Array.from({length:n},(_,x)=>target.filter(p=>p[0]===x).length),variants=[target];
+ for(let x=0;x<n&&variants.length<4;x++){const hs=[...columns];hs[x]=hs[x]===n?n-1:hs[x]+1;const ps=hs.flatMap((v,j)=>Array.from({length:v},(_,i)=>[j,n-1-i]));if(ps.length&&variants.every(v=>key(v)!==key(ps)))variants.push(ps)}
+ const offset=(index+level)%4,choices=variants.map((_,i)=>variants[(i+4-offset)%4]);return {...base,n,source,heights,side,choices,target,answer:String(offset),prompt:side==="front"?"まえから 見た かたちを えらぼう":"右から 見た かたちを えらぼう",command:side==="front"?"まえから 見る":"右から 見る",explain:"同じ列で積み木が重なるので、その列の一番高いところまで見えるよ。"}
+}
 function parseTopic(raw){return topics.some(t=>t.id===raw)?raw:"position"}
 function parseLevel(raw){return Number(raw)===2?2:1}
 function question(topic,level,index){if(!topics.some(t=>t.id===topic)||!levels.includes(level)||!Number.isInteger(index)||index<0||index>=8)throw RangeError("visual condition");
- const id=version+"-"+topic+"-"+level+"-"+(index+1),meta=topics.find(t=>t.id===topic);
+ const id=version+"-"+topic+"-"+level+"-"+(index+1),meta=topics.find(t=>t.id===topic);if(addedTopics.includes(topic))return newQuestion(topic,level,index,meta);
  if(topic==="position"){const n=level===1?3:5,p=(level===1?positions1:positions2)[index];return {id,topic,level,index,n,prompt:"おなじ ばしょを えらぼう",source:[[...p]],answer:p.join(","),hint:meta.hint,explain:"上から"+(p[1]+1)+"ばん目、左から"+(p[0]+1)+"ばん目だね。"}}
  if(topic==="path"){const n=level===1?3:5,[start,steps]=(level===1?paths1:paths2)[index],path=trace(start,steps,n);return {id,topic,level,index,n,prompt:"やじるしの とおりに すすもう",source:[[...start]],steps:[...steps],path,answer:path.at(-1).join(","),hint:meta.hint,explain:"矢印の順番に、1マスずつ進むと着くよ。"}}
  const n=5,source=transform(shapes[(index+(level-1)*3)%8],n,ops[(index+(level-1)*2)%4]),op=topic==="turn"?(level===1?"cw":["ccw","half","cw","ccw"][index%4]):level===1?"flipX":index%2?"flipY":"flipX";
@@ -28,6 +49,6 @@ function question(topic,level,index){if(!topics.some(t=>t.id===topic)||!levels.i
  const command={cw:"右へ 90°",ccw:"左へ 90°",half:"半分 まわす（180°）",flipX:"たての 折り目",flipY:"よこの 折り目"}[op];
  return {id,topic,level,index,n,prompt:topic==="turn"?"まわした かたちを えらぼう":"折り返した かたちを えらぼう",source,op,command,choices,target,answer,hint:meta.hint,explain:topic==="turn"?"まわしても、マスの数やつながり方は変わらないよ。":"折り目からの距離は同じ。向きは反対になるよ。"}
 }
-function correct(q,raw){return String(raw)===q.answer}
-return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct};
+function correct(q,raw){if(q.topic==="parts"){const ids=String(raw).split(",").filter(Boolean).map(Number);if(ids.length!==2||new Set(ids).size!==2||ids.some(i=>!Number.isInteger(i)||i<0||i>=q.parts.length))return false;const r=partResult(q,ids);return !r.overlap.length&&key(r.cells)===key(q.target)}return String(raw)===q.answer}
+return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,partResult,silhouette,addedTopics};
 });

@@ -3500,12 +3500,14 @@
       "reviewStatus": "teacher-review-pending"
     },
     "shapeStart": {
-      "version": "SF1",
+      "version": "SF2",
       "url": "./ability/shape-start.html",
-      "topics": 4,
+      "topics": 8,
       "levels": 2,
       "perLevel": 8,
-      "conditions": 64,
+      "conditions": 128,
+      "originalConditions": 64,
+      "addedConditions": 64,
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
