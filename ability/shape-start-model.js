@@ -56,6 +56,17 @@ function question(topic,level,index){if(!topics.some(t=>t.id===topic)||!levels.i
  const command={cw:"右へ 90°",ccw:"左へ 90°",half:"半分 まわす（180°）",flipX:"たての 折り目",flipY:"よこの 折り目"}[op];
  return {id,topic,level,index,n,prompt:topic==="turn"?"まわした かたちを えらぼう":"折り返した かたちを えらぼう",source,op,command,choices,target,answer,hint:meta.hint,explain:topic==="turn"?"まわしても、マスの数やつながり方は変わらないよ。":"折り目からの距離は同じ。向きは反対になるよ。"}
 }
+// Comparison of the actual constructed shape to the target, independent of stroke order.
+// Used only after the child checks the answer; no saved state or new problem IDs.
+function constructionReview(q,raw){
+ let actual,expected,overlap=[];
+ if(q.topic==="connect"){const a=segmentCoverage(raw,q.n),b=segmentCoverage(q.answer,q.n);if(a===null||b===null)return null;actual=a?a.split("|"):[];expected=b?b.split("|"):[]}
+ else if(q.topic==="copy"){if(typeof raw!=="string")return null;actual=raw?raw.split(";"):[];if(actual.some(k=>!/^\d+,\d+$/.test(k)||!valid(k.split(",").map(Number),q.n)))return null;expected=q.target.map(p=>p.join(","))}
+ else if(q.topic==="parts"){if(typeof raw!=="string")return null;const ids=raw?raw.split(","):[];if(ids.length>2||ids.some(k=>!/^\d+$/.test(k)||Number(k)>=q.parts.length)||new Set(ids).size!==ids.length)return null;const r=partResult(q,ids.map(Number));actual=r.cells.map(p=>p.join(","));expected=q.target.map(p=>p.join(","));overlap=r.overlap.slice().sort()}
+ else return null;
+ const a=new Set(actual),b=new Set(expected);
+ return {matching:[...b].filter(k=>a.has(k)).sort(),missing:[...b].filter(k=>!a.has(k)).sort(),extra:[...a].filter(k=>!b.has(k)).sort(),overlap}
+}
 function correct(q,raw){if(q.topic==="connect"){const drawn=segmentCoverage(raw,q.n),expected=segmentCoverage(q.answer,q.n);return drawn!==null&&expected!==null&&drawn===expected}if(q.topic==="parts"){const ids=String(raw).split(",").filter(Boolean).map(Number);if(ids.length!==2||new Set(ids).size!==2||ids.some(i=>!Number.isInteger(i)||i<0||i>=q.parts.length))return false;const r=partResult(q,ids);return !r.overlap.length&&key(r.cells)===key(q.target)}return String(raw)===q.answer}
-return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,partResult,silhouette,addedTopics};
+return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,constructionReview,partResult,silhouette,addedTopics};
 });
