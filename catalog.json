@@ -3521,6 +3521,16 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
+    "shapePuzzle": {
+      "version": "SP1",
+      "url": "./ability/shape-puzzle.html",
+      "topics": 3,
+      "levels": 2,
+      "perLevel": 4,
+      "conditions": 24,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
     "numberRoute": {
       "version": "NR1",
       "url": "./admissions/number-route.html",
