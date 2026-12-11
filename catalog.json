@@ -3579,6 +3579,18 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
+    "robotRoutePlus": {
+      "version": "RR2",
+      "url": "./ability/robot-route-plus.html",
+      "topics": 3,
+      "perTopic": 8,
+      "conditions": 24,
+      "newMaps": 8,
+      "reusedMaps": 16,
+      "maxExpandedCommands": 24,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
     "numberRoute": {
       "version": "NR1",
       "url": "./admissions/number-route.html",

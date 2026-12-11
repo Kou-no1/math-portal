@@ -100,7 +100,8 @@
     "tangramPaper": "./ability/tangram-studio.html?mode=paper",
     "shapePaths": "./ability/shape-paths.html",
     "directionLab": "./ability/direction-lab.html",
-    "robotRoute": "./ability/robot-route.html"
+    "robotRoute": "./ability/robot-route.html",
+    "robotRoutePlus": "./ability/robot-route-plus.html"
   },
   "features": {
     "legacyLinks": {
@@ -135,7 +136,9 @@
       "shapeLearningPurposes": 8,
       "shapeLearningLinks": 24,
       "directionConditions": 32,
-      "robotConditions": 24
+      "robotConditions": 24,
+      "robotPlusConditions": 24,
+      "robotPlusReusedMaps": 16
     },
     "homePack": {
       "questionSlots": 72,

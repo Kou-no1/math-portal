@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="3z-20261211-robot-route1";
+const VERSION="3z-20261211-robot-route-plus1";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "guide/index.html",
@@ -36,6 +36,10 @@ const ASSETS=[
   "ability/robot-route-model.js",
   "ability/robot-route.js",
   "ability/robot-route.css",
+  "ability/robot-route-plus.html",
+  "ability/robot-route-plus-model.js",
+  "ability/robot-route-plus.js",
+  "ability/robot-route-plus.css",
   "ability/shape-workshop.html",
   "ability/shape-workshop-model.js",
   "ability/shape-workshop.js",
