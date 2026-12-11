@@ -3698,5 +3698,173 @@
     "newDirectEntries": 3,
     "gradeFirst": true,
     "status": "development-candidate"
+  },
+  "userGuide": {
+    "version": "UG1",
+    "url": "./guide/",
+    "audience": [
+      "parent",
+      "teacher"
+    ],
+    "routes": [
+      {
+        "id": "grade",
+        "title": "学校の授業を復習する",
+        "steps": [
+          {
+            "title": "学年・単元を選ぶ",
+            "url": "../#home"
+          },
+          {
+            "title": "操作して確かめる",
+            "url": "../lab/"
+          },
+          {
+            "title": "分野別の練習",
+            "url": "../review/"
+          }
+        ],
+        "additionalLinks": []
+      },
+      {
+        "id": "foundation",
+        "title": "前の学年・基礎に戻る",
+        "steps": [
+          {
+            "title": "できるところから選ぶ",
+            "url": "../ability/"
+          },
+          {
+            "title": "基礎を試す",
+            "url": "../foundation/"
+          },
+          {
+            "title": "学び直しの順番",
+            "url": "../#map"
+          }
+        ],
+        "additionalLinks": []
+      },
+      {
+        "id": "geometry",
+        "title": "図形・空間を理解する",
+        "steps": [
+          {
+            "title": "学習順を選ぶ",
+            "url": "../admissions/geometry-route.html"
+          },
+          {
+            "title": "図を操作する",
+            "url": "../admissions/geometry-builder.html"
+          },
+          {
+            "title": "図形の総合確認",
+            "url": "../admissions/geometry-check.html"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "立体図形思考ラボ",
+            "url": "../admissions/solid-thinking.html"
+          },
+          {
+            "title": "空間発見ラボ",
+            "url": "../admissions/spatial-advanced.html"
+          }
+        ]
+      },
+      {
+        "id": "reasoning",
+        "title": "数・規則・論理を学び直す",
+        "steps": [
+          {
+            "title": "数・規則・論理の学習ナビ",
+            "url": "../admissions/number-route.html"
+          },
+          {
+            "title": "総合チェック",
+            "url": "../admissions/reasoning.html?mode=check"
+          },
+          {
+            "title": "学び直し・定着確認",
+            "url": "../admissions/reasoning.html?mode=review"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "論理思考ラボ",
+            "url": "../admissions/reasoning.html?mode=lab"
+          },
+          {
+            "title": "複合問題",
+            "url": "../admissions/reasoning.html?mode=compound"
+          }
+        ]
+      },
+      {
+        "id": "admissions",
+        "title": "中学受験・適性検査に取り組む",
+        "steps": [
+          {
+            "title": "学習計画",
+            "url": "../admissions/plan.html"
+          },
+          {
+            "title": "算数の技法・分野別問題",
+            "url": "../admissions/#exam"
+          },
+          {
+            "title": "資料型・理数横断",
+            "url": "../admissions/#science"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "解法発見ラボ",
+            "url": "../admissions/strategy.html"
+          },
+          {
+            "title": "理数横断・追加6大問",
+            "url": "../admissions/reasoning.html?mode=science"
+          },
+          {
+            "title": "算数総合テスト",
+            "url": "../admissions/mock.html"
+          },
+          {
+            "title": "理数総合テスト",
+            "url": "../admissions/science-exam.html"
+          }
+        ]
+      },
+      {
+        "id": "paper",
+        "title": "紙のプリントで練習する",
+        "steps": [
+          {
+            "title": "プリントを選ぶ",
+            "url": "../print/"
+          },
+          {
+            "title": "図解家庭学習パック",
+            "url": "../admissions/reasoning.html?mode=print&pack=review"
+          },
+          {
+            "title": "家庭用ガイド",
+            "url": "../admissions/reasoning.html?mode=print&pack=review&part=guide"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "作図・特殊算・理数の学習パック",
+            "url": "../admissions/learning-pack.html"
+          }
+        ]
+      }
+    ],
+    "schoolExample": "45-minute-optional",
+    "homeExample": "15-minute-optional",
+    "recording": "none",
+    "status": "development-candidate"
   }
 }

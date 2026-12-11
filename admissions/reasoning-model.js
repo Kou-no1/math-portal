@@ -48,8 +48,8 @@ const science=[
 function checkStudy(q){
  const v=q.values,a=q.answer;let hints,steps,check;
  switch(q.kind){
- case "ten":hints=["10の枠の空きを数えよう。","10から入っている数を引こう。"];steps=[`10−${v.a}＝${a}個。`];check=`${v.a}＋${a}＝10個。`;break;
- case "reverse":hints=["結果と足した数を確認しよう。","結果から足した数を引こう。"];steps=[`${v.n}−${v.b}＝${a}。`];check=`${a}＋${v.b}＝${v.n}。`;break;
+ case "ten":hints=["10の枠の空きを数えよう。","10から入っている数を引こう。"];steps=[`10−${v.a}＝${a}個。`];check=`入っている${v.a}個と空き${a}個を合わせると、${v.a}＋${a}＝10個。`;break;
+ case "reverse":hints=["結果と足した数を確認しよう。","結果から足した数を引こう。"];steps=[`${v.n}−${v.b}＝${a}。`];check=`求めた数に足した数を戻すと、${a}＋${v.b}＝${v.n}。`;break;
  case "ratio":{const total=(v.a+v.b)*v.k;hints=["比の合計は何つ分になるかな？","1つ分の長さにAの比の数をかけよう。"];steps=[`${total}÷(${v.a}＋${v.b})＝${v.k}cm（1つ分）。`,`${v.k}×${v.a}＝${a}cm（A）。`];check=`Bは${v.k*v.b}cm。${a}＋${v.k*v.b}＝${total}cm。`;break}
  case "sumdiff":hints=["同じ部分と余分な部分を分けよう。","合計から差を引いて2等分する。"];steps=[`${2*v.n+v.b}−${v.b}＝${2*v.n}枚。`,`${2*v.n}÷2＝${a}枚（B）。`];check=`Aは${a+v.b}枚。${a+v.b}＋${a}＝${2*v.n+v.b}枚。`;break;
  case "divisor":{let e=0,x=v.x;while(x%2===0){e++;x/=2}hints=["素因数分解の指数に注目。","それぞれ0乗から選ぶ指数の個数をかける。"];steps=[`${v.x}＝2の${e}乗×3。指数の選び方は${e+1}通りと2通り。`,`${e+1}×2＝${a}個。`];const divisors=Array.from({length:v.x},(_,i)=>i+1).filter(d=>v.x%d===0);check=`正の約数：${divisors.join("、")}（${divisors.length}個）。`;break}
