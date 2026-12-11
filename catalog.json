@@ -3775,6 +3775,19 @@
           "answerPresentation": "canonical-unit-and-worked-numeric-explanation"
         }
       }
+    },
+    "geometryDemo": {
+      "version": "GD1",
+      "url": "./guide/geometry-demo.html",
+      "topics": 8,
+      "levels": 2,
+      "perLevel": 8,
+      "reusedConditions": 128,
+      "newQuestionConditions": 0,
+      "manualStages": 580,
+      "projectionDisplay": true,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
     }
   },
   "homePurpose": {
@@ -3967,6 +3980,10 @@
           {
             "title": "ロボット迷路工房・プリント",
             "url": "../ability/robot-maze.html"
+          },
+          {
+            "title": "大型画面で図形を演示",
+            "url": "./geometry-demo.html"
           }
         ]
       },
