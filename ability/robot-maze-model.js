@@ -29,5 +29,11 @@ function encode(raw){const q=normalize(raw),n=q.n,k=p=>String(index(p,n)),list=a
 function decode(raw){if(typeof raw!=="string"||raw.length>180)throw RangeError("maze code");const parts=raw.trim().split("|");if(parts.length!==8||parts[0]!==version||!["4","5"].includes(parts[1]))throw RangeError("maze code");const n=Number(parts[1]),num=s=>{if(!/^(0|[1-9]\d?)$/.test(s)||Number(s)>=n*n)throw RangeError("maze position");return Number(s)},list=s=>s==="-"?[]:s.split(",").map(t=>point(num(t),n));
  const q=normalize({n,start:point(num(parts[2]),n),goal:point(num(parts[3]),n),heading:num(parts[4]),goalHeading:parts[5]==="-"?null:num(parts[5]),walls:list(parts[6]).map(cellKey),checkpoints:list(parts[7])});return q;
 }
-return {version,sizes,tools,limit,headings,normalize,make,edit,orient,check,evaluate,encode,decode};
+// Only a verified maze can produce a worksheet. The question data contains no solution.
+function paper(raw,part){if(!["questions","answers"].includes(part))throw RangeError("paper part");const q=normalize(raw),verified=check(q);if(!verified.solvable)return null;const cells=Array.from({length:q.n*q.n},(_,i)=>{const p=point(i,q.n),k=cellKey(p),cp=q.checkpoints.findIndex(c=>cellKey(c)===k);return {x:p[0],y:p[1],kind:k===cellKey(q.start)?"start":k===cellKey(q.goal)?"goal":q.walls.includes(k)?"wall":cp>=0?"checkpoint":"empty",heading:k===cellKey(q.start)?q.heading:k===cellKey(q.goal)?q.goalHeading:null,checkpoint:cp>=0?cp+1:null}});
+ const result={part,code:encode(q),n:q.n,cellMM:20,widthMM:q.n*20,cells,checkpoints:q.checkpoints.length,goalHeading:q.goalHeading,slots:limit};
+ if(part==="answers"){const replay=evaluate(q,verified.solution);if(!replay.success)throw Error("paper solution");result.minimum=verified.minimum;result.steps=replay.frames.slice(1).map((f,i)=>({number:i+1,command:f.command,x:f.state.x,y:f.state.y,heading:f.state.heading,progress:f.progress}));result.path=replay.frames.map(f=>[f.state.x,f.state.y]);}
+ return result
+}
+return {version,sizes,tools,limit,headings,normalize,make,edit,orient,check,evaluate,encode,decode,paper};
 });

@@ -140,7 +140,8 @@
       "robotConditions": 24,
       "robotPlusConditions": 24,
       "robotPlusReusedMaps": 16,
-      "robotMazeFreeCreation": true
+      "robotMazeFreeCreation": true,
+      "robotMazePaper": true
     },
     "homePack": {
       "questionSlots": 72,

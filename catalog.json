@@ -3592,13 +3592,14 @@
       "reviewStatus": "teacher-review-pending"
     },
     "robotMaze": {
-      "version": "RM1",
+      "version": "RM2",
       "url": "./ability/robot-maze.html",
       "freeCreation": true,
       "boardSizes": [4, 5],
       "maxCheckpoints": 2,
       "maxCommands": 24,
       "layoutCode": true,
+      "paper": {"parts": ["questions", "answers"], "cellMM": 20, "paperSize": "A4", "monochrome": true},
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
