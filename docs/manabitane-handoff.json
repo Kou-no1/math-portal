@@ -152,7 +152,7 @@
     },
     "videos": {
       "clips": 8,
-      "source": "TV2 verified historical eight-clip preview; contextual help and reframing pending; binary publication not approved"
+      "source": "TV2.1 verified historical eight-clip preview; binary publication not approved"
     }
   },
   "mediaPlan": {
@@ -273,7 +273,7 @@
   },
   "reviewBundle": {
     "version": "V3-RC2",
-    "status": "TV2-verified-contextual-help-pending",
+    "status": "TV2.1-verified-GP2-pending",
     "baseline": {
       "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
       "run": 48701862746,
@@ -293,21 +293,20 @@
     "script": "scripts/build-review-bundle.mjs",
     "publicationApproved": false,
     "lastSuccessful": {
-      "commit": "e68c334e1a90c4a18a1a711cd86cbd57f4b8034b",
-      "run": 48739852276,
+      "commit": "4258cc67109e3c5ce11c673773498e8c1cb0734e",
+      "run": 48755391491,
       "jobsPassed": 7,
-      "nodeTests": 194,
-      "artifactId": 16498402437,
-      "visualArtifact": 16498377219,
-      "verifiedFiles": 384,
+      "nodeTests": 200,
+      "artifactId": 16507810759,
+      "visualArtifact": 16506840900,
+      "verifiedFiles": 396,
       "inventoryManifestExcluded": true,
-      "appFiles": 182,
+      "appFiles": 194,
       "videoCount": 8,
       "pdfBooks": 8,
       "pdfPages": 168,
       "legacyHtmlReachable": 85,
       "geometryScreenshots": 18,
-      "assistantImageReview": "sampled five frames in each of the two new tutorial clips and grade clip; next framing improvements pending",
       "humanReview": "pending"
     }
   },
@@ -362,5 +361,17 @@
       "boardWidth320": 274,
       "humanDeviceReview": "pending"
     }
+  },
+  "geometryPaperAudit": {
+    "version": "GP2",
+    "status": "ci-pending",
+    "lessonPlanPages": 64,
+    "tangramPages": 17,
+    "mazePages": 4,
+    "totalPages": 85,
+    "books": 14,
+    "physicalPrint": "pending",
+    "visualReview": "pending",
+    "publicationApproved": false
   }
 }

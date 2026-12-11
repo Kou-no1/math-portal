@@ -70,7 +70,7 @@ jobs:
         run: node --test tests/offline-browser.mjs
   review-print:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -97,6 +97,19 @@ jobs:
           path: ${{ runner.temp }}/nrp1-print-review
           retention-days: 7
           if-no-files-found: warn
+      - name: Export geometry lesson plans and separate paper worksheets
+        env:
+          GEOMETRY_PAPER_OUTPUT: ${{ runner.temp }}/geometry-paper
+          GEOMETRY_PAPER_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/audit-geometry-paper.mjs
+      - name: Keep geometry paper PDFs and grayscale review evidence
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-geometry-paper
+          path: ${{ runner.temp }}/geometry-paper
+          retention-days: 7
+          if-no-files-found: error
   tutorial-media:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -190,6 +203,11 @@ jobs:
         with:
           name: math-portal-geometry-visual
           path: ${{ runner.temp }}/rc2-input/geometry-visual
+      - name: Get same-run geometry paper evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: math-portal-geometry-paper
+          path: ${{ runner.temp }}/rc2-input/geometry-paper
       - name: Verify provenance, media, PDFs and external link responses
         env:
           RC2_INPUT: ${{ runner.temp }}/rc2-input

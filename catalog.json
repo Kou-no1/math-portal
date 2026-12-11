@@ -3629,7 +3629,8 @@
       "newQuestionConditions": 0,
       "print": "A4",
       "recording": "none",
-      "reviewStatus": "teacher-review-pending"
+      "reviewStatus": "teacher-review-pending",
+      "printAudit": "GP2-pending"
     },
     "numberRoute": {
       "version": "NR1",
@@ -4115,27 +4116,27 @@
       "captions": "Japanese-burned-in",
       "audio": "none",
       "source": "actual-browser-recording",
-      "status": "eight-chapter-verified-historical-contextual-help-pending",
+      "status": "TV2.1-verified-historical",
       "fallback": "static-transcripts-and-local-links",
       "binaryPublication": "not-approved",
       "lastVerified": {
-        "commit": "e68c334e1a90c4a18a1a711cd86cbd57f4b8034b",
-        "run": 48739852276,
-        "artifact": 16498427177,
-        "previewArtifact": 16498772667,
+        "commit": "4258cc67109e3c5ce11c673773498e8c1cb0734e",
+        "run": 48755391491,
+        "artifact": 16507725684,
+        "previewArtifact": 16507900599,
         "clips": 8,
         "durationsSeconds": [
           12.9,
           15.5,
-          22,
+          23,
           19.3,
-          16.6,
-          23.2,
-          20.7,
-          28.7
+          16.5,
+          23.1,
+          24.5,
+          36.4
         ],
         "videoHashes": "all-match",
-        "visualReview": "representative frames for two new chapters; continuous playback visual review pending"
+        "visualReview": "continuous playback visual review pending"
       },
       "preview": {
         "build": "scripts/build-tutorial-preview.mjs",
@@ -4168,7 +4169,7 @@
           "tangram"
         ],
         "entryLinks": 4,
-        "offlineVerification": "pending-current-ci",
+        "offlineVerification": "passed-historical-run-48755391491",
         "binaryPublication": "not-approved"
       }
     },
@@ -4254,7 +4255,7 @@
     },
     "reviewBundle": {
       "version": "V3-RC2",
-      "status": "TV2-verified-contextual-help-pending",
+      "status": "TV2.1-verified-GP2-pending",
       "baseline": {
         "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
         "run": 48701862746,
@@ -4274,21 +4275,20 @@
       "script": "scripts/build-review-bundle.mjs",
       "publicationApproved": false,
       "lastSuccessful": {
-        "commit": "e68c334e1a90c4a18a1a711cd86cbd57f4b8034b",
-        "run": 48739852276,
+        "commit": "4258cc67109e3c5ce11c673773498e8c1cb0734e",
+        "run": 48755391491,
         "jobsPassed": 7,
-        "nodeTests": 194,
-        "artifactId": 16498402437,
-        "visualArtifact": 16498377219,
-        "verifiedFiles": 384,
+        "nodeTests": 200,
+        "artifactId": 16507810759,
+        "visualArtifact": 16506840900,
+        "verifiedFiles": 396,
         "inventoryManifestExcluded": true,
-        "appFiles": 182,
+        "appFiles": 194,
         "videoCount": 8,
         "pdfBooks": 8,
         "pdfPages": 168,
         "legacyHtmlReachable": 85,
         "geometryScreenshots": 18,
-        "assistantImageReview": "sampled five frames in each of the two new tutorial clips and grade clip; next framing improvements pending",
         "humanReview": "pending"
       }
     },
@@ -4343,6 +4343,18 @@
         "boardWidth320": 274,
         "humanDeviceReview": "pending"
       }
+    },
+    "geometryPaperAudit": {
+      "version": "GP2",
+      "status": "ci-pending",
+      "lessonPlanPages": 64,
+      "tangramPages": 17,
+      "mazePages": 4,
+      "totalPages": 85,
+      "books": 14,
+      "physicalPrint": "pending",
+      "visualReview": "pending",
+      "publicationApproved": false
     }
   }
 }
