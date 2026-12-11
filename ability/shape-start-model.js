@@ -23,6 +23,13 @@ const paths1=[[[0,1],["right"]],[[2,1],["left"]],[[1,0],["down"]],[[1,2],["up"]]
 const paths2=[[[1,1],["right","down"]],[[3,3],["left","up"]],[[0,2],["right","right"]],[[2,4],["up","left"]],[[4,1],["down","left"]],[[2,0],["down","right"]],[[3,4],["left","up","up"]],[[0,0],["right","down","right"]]];
 const addedTopics=["connect","copy","parts","view"];
 const segment=(a,b)=>[a.join(","),b.join(",")].sort().join("~"),segmentKey=edges=>[...edges].sort().join("|");
+// Equality of drawn line coverage, not equality of the individual strokes.
+// Split integer-coordinate segments at every lattice point; the primitive
+// intervals are uniquely determined, even for diagonal lines.
+function segmentCoverage(raw,n){if(typeof raw!=="string"||!Number.isInteger(n)||n<2||n>8||raw.length>20000)return null;if(!raw)return "";const out=new Set(),gcd=(a,b)=>b?gcd(b,a%b):a;
+ for(const e of raw.split("|")){if(!/^\d+,\d+~\d+,\d+$/.test(e))return null;const [a,b]=e.split("~").map(p=>p.split(",").map(Number));if(!valid(a,n)||!valid(b,n))return null;const dx=b[0]-a[0],dy=b[1]-a[1],k=gcd(Math.abs(dx),Math.abs(dy));if(!k)return null;for(let i=0;i<k;i++){const p=[a[0]+dx/k*i,a[1]+dy/k*i],q=[a[0]+dx/k*(i+1),a[1]+dy/k*(i+1)];out.add(segment(p,q))}}
+ return segmentKey(out)
+}
 const linkPaths1=[[[0,0],[2,0],[2,1]],[[0,2],[0,0],[1,0]],[[2,2],[0,2],[1,0]],[[0,0],[1,2],[2,2]],[[0,1],[1,0],[2,1]],[[0,2],[1,1],[2,0],[2,2]],[[0,0],[0,2],[2,2],[1,1]],[[1,0],[2,1],[1,2],[0,1]]];
 const linkPaths2=[[[0,0],[3,0],[3,3],[1,3]],[[1,0],[4,2],[2,4],[0,2]],[[0,4],[0,1],[2,1],[4,3]],[[0,0],[4,4],[4,0],[2,2]],[[2,0],[4,2],[2,4],[0,2],[2,0]],[[0,1],[1,3],[3,3],[4,1],[2,0]],[[1,4],[1,1],[3,1],[3,4],[1,4]],[[0,0],[4,0],[2,2],[4,4],[0,4]]];
 const copySmall=[[[0,0],[1,0],[0,1]],[[1,0],[2,0],[2,1]],[[0,1],[0,2],[1,2]],[[1,1],[2,1],[2,2]],[[0,0],[1,1],[2,2]],[[2,0],[1,1],[0,2]],[[0,0],[2,0],[1,2]],[[1,0],[0,1],[2,1],[1,2]]];
@@ -49,6 +56,6 @@ function question(topic,level,index){if(!topics.some(t=>t.id===topic)||!levels.i
  const command={cw:"右へ 90°",ccw:"左へ 90°",half:"半分 まわす（180°）",flipX:"たての 折り目",flipY:"よこの 折り目"}[op];
  return {id,topic,level,index,n,prompt:topic==="turn"?"まわした かたちを えらぼう":"折り返した かたちを えらぼう",source,op,command,choices,target,answer,hint:meta.hint,explain:topic==="turn"?"まわしても、マスの数やつながり方は変わらないよ。":"折り目からの距離は同じ。向きは反対になるよ。"}
 }
-function correct(q,raw){if(q.topic==="parts"){const ids=String(raw).split(",").filter(Boolean).map(Number);if(ids.length!==2||new Set(ids).size!==2||ids.some(i=>!Number.isInteger(i)||i<0||i>=q.parts.length))return false;const r=partResult(q,ids);return !r.overlap.length&&key(r.cells)===key(q.target)}return String(raw)===q.answer}
-return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,partResult,silhouette,addedTopics};
+function correct(q,raw){if(q.topic==="connect"){const drawn=segmentCoverage(raw,q.n),expected=segmentCoverage(q.answer,q.n);return drawn!==null&&expected!==null&&drawn===expected}if(q.topic==="parts"){const ids=String(raw).split(",").filter(Boolean).map(Number);if(ids.length!==2||new Set(ids).size!==2||ids.some(i=>!Number.isInteger(i)||i<0||i>=q.parts.length))return false;const r=partResult(q,ids);return !r.overlap.length&&key(r.cells)===key(q.target)}return String(raw)===q.answer}
+return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,partResult,silhouette,addedTopics};
 });

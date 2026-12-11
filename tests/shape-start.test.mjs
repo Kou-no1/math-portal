@@ -21,3 +21,8 @@ test("SF2 64 new stable conditions: edges, painted cells, unique two-part unions
  if(topic==="view"){const cells=new Set();for(let y=0;y<q.n;y++)for(let x=0;x<q.n;x++)for(let z=0;z<q.heights[y][x];z++)cells.add((q.side==="front"?x:y)+","+(q.n-1-z));assert.equal(key(q.target),[...cells].sort().join(";"));assert.equal(key(q.choices[Number(q.answer)]),key(q.target));assert.equal(new Set(q.choices.map(key)).size,4)}
  }assert.equal(ids.size,64)
 });
+
+test("SF2a all sixteen connect figures accept split, reversed and redundant equivalent strokes, but reject missing, extra or invalid coverage",()=>{let splitCases=0;for(const l of S.levels)for(let i=0;i<8;i++){const q=S.question("connect",l,i),primitive=S.segmentCoverage(q.answer,q.n),parts=primitive.split("|");assert.ok(S.correct(q,primitive));assert.ok(S.correct(q,parts.map(e=>e.split("~").reverse().join("~")).reverse().join("|")));assert.ok(S.correct(q,q.answer+"|"+primitive));assert.equal(S.correct(q,parts.slice(1).join("|")),false);assert.equal(S.correct(q,q.answer+"|0,0~9,9"),false);assert.equal(S.correct(q,q.answer+"|1,1~1,1"),false);assert.equal(S.correct(q,q.answer+"|"),false);if(primitive!==q.answer)splitCases++;
+ const extras=[];for(let y=0;y<q.n;y++)for(let x=0;x<q.n-1;x++){const e=S.segment([x,y],[x+1,y]);if(!parts.includes(e))extras.push(e)}assert.ok(extras.length);assert.equal(S.correct(q,primitive+"|"+extras[0]),false)}
+ assert.ok(splitCases>=10);assert.equal(S.segmentCoverage("0,0~2,2",3),S.segmentCoverage("0,0~1,1|1,1~2,2",3));assert.notEqual(S.segmentCoverage("0,0~2,2",3),S.segmentCoverage("0,0~1,2|1,2~2,2",3));assert.equal(S.segmentCoverage("0,0~0,0",3),null);assert.equal(S.segmentCoverage("0,0~2.5,2",4),null);assert.equal(S.segmentCoverage("",3),"")
+});
