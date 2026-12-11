@@ -802,5 +802,17 @@ function route(goal){const g=parseGoal(goal),selected=new Set();function visit(i
 function stageGroups(goal){const selected=route(goal);return stages.map(s=>({...s,lessons:selected.filter(l=>l.stage===s.id)})).filter(s=>s.lessons.length)}
 function plan(goal,start,count){const list=route(goal),n=counts.includes(count)?count:3,i=Math.max(0,list.findIndex(l=>l.id===start));return list.slice(i,i+n)}
 function parseStart(goal,raw){const list=route(goal);return list.some(l=>l.id===raw)?raw:list[0]?.id||null}
-return {version,stages,goals,lessons,counts,lesson,parseGoal,route,stageGroups,plan,parseStart};
+// A short review plan ends at the requested lesson. Prefer its direct prerequisites,
+// then the nearest earlier prerequisites of those lessons, never unrelated topics.
+function prerequisitePlan(goal,start,count){
+ const list=route(goal),target=lesson(parseStart(goal,start));if(!target)return [];
+ const n=counts.includes(count)?count:3,ancestors=new Set();
+ function visit(id){if(ancestors.has(id))return;const l=lesson(id);if(!l)return;ancestors.add(id);for(const p of l.prerequisites)visit(p)}
+ for(const p of target.prerequisites)visit(p);
+ const direct=list.filter(l=>target.prerequisites.includes(l.id)),chosen=new Set(direct.slice(-Math.max(0,n-1)).map(l=>l.id));
+ if(n===1)chosen.clear();
+ for(const l of [...list].reverse()){if(chosen.size>=n-1)break;if(ancestors.has(l.id))chosen.add(l.id)}
+ return [...list.filter(l=>chosen.has(l.id)),target];
+}
+return {version,stages,goals,lessons,counts,lesson,parseGoal,route,stageGroups,plan,parseStart,prerequisitePlan};
 });

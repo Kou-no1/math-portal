@@ -41,5 +41,7 @@ function report(rows,answers){const details=grade(rows,answers),resultGroups=gro
  const review=[...byLesson.values()].sort((a,b)=>(a.status==="review"?0:1)-(b.status==="review"?0:1)||R.lessons.findIndex(l=>l.id===a.lesson)-R.lessons.findIndex(l=>l.id===b.lesson));
  return {total:details.length,correct:details.filter(d=>d.correct).length,unanswered:details.filter(d=>!d.answered).length,groups:resultGroups,details,review};
 }
-return {version,forms,modes,modeNames,groups,parseForm,parseMode,make,session,validate,grade,report};
+// Use only the current round's non-correct items, keeping errors before blanks.
+function retryRows(rows,answers){const details=grade(rows,answers),byId=new Map(rows.map(q=>[q.id,q]));return ["review","unanswered"].flatMap(status=>details.filter(d=>d.status===status).map(d=>byId.get(d.id)))}
+return {version,forms,modes,modeNames,groups,parseForm,parseMode,make,session,validate,grade,report,retryRows};
 });
