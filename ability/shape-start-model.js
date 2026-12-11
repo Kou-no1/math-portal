@@ -80,6 +80,10 @@ function transformationFrame(q,stage){
  const polygons=q.source.map(([x,y])=>[[x,y],[x+1,y],[x+1,y+1],[x,y+1]].map(move)),p=q.source[tracked];
  return {stage,angle,axis,center:[c,c],polygons,tracked,marker:move([p[0]+.5,p[1]+.5])};
 }
+// Position matching and routes are separate from relative-direction questions.
+function positionGuide(q,stage){if(!q||!["position","path"].includes(q.topic)||!Number.isInteger(stage))throw RangeError("position guide");const steps=q.topic==="position"?[]:q.steps,path=q.topic==="position"?q.source:trace(q.source[0],steps,q.n),last=q.topic==="position"?2:steps.length;if(stage<0||stage>last)throw RangeError("position guide stage");
+ const [x,y]=q.source[0],point=q.topic==="position"?[x,y]:path[stage];return {stage,last,point:[...point],path:path.slice(0,q.topic==="position"?1:stage+1).map(p=>[...p]),direction:q.topic==="path"&&stage?steps[stage-1]:null,row:point[1]+1,column:point[0]+1,showRow:q.topic==="position"&&stage>=1,showColumn:q.topic==="position"&&stage>=2};
+}
 function constructionReview(q,raw){
  let actual,expected,overlap=[];
  if(q.topic==="connect"){const a=segmentCoverage(raw,q.n),b=segmentCoverage(q.answer,q.n);if(a===null||b===null)return null;actual=a?a.split("|"):[];expected=b?b.split("|"):[]}
@@ -90,5 +94,5 @@ function constructionReview(q,raw){
  return {matching:[...b].filter(k=>a.has(k)).sort(),missing:[...b].filter(k=>!a.has(k)).sort(),extra:[...a].filter(k=>!b.has(k)).sort(),overlap}
 }
 function correct(q,raw){if(q.topic==="connect"){const drawn=segmentCoverage(raw,q.n),expected=segmentCoverage(q.answer,q.n);return drawn!==null&&expected!==null&&drawn===expected}if(q.topic==="parts"){const ids=String(raw).split(",").filter(Boolean).map(Number);if(ids.length!==2||new Set(ids).size!==2||ids.some(i=>!Number.isInteger(i)||i<0||i>=q.parts.length))return false;const r=partResult(q,ids);return !r.overlap.length&&key(r.cells)===key(q.target)}return String(raw)===q.answer}
-return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,constructionReview,transformationFrame,partResult,silhouette,projectionColumn,projectionFrame,addedTopics};
+return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,constructionReview,transformationFrame,partResult,silhouette,projectionColumn,projectionFrame,positionGuide,addedTopics};
 });
