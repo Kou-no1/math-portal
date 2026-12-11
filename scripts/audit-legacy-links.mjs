@@ -15,10 +15,19 @@ export function auditTargets(c){
  if(rows.length!==85||new Set(rows.map(x=>x.url)).size!==85||new Set(rows.map(x=>x.id)).size!==85)throw Error("unexpected inventory");
  return rows
 }
-export async function checkTarget(item,transport=fetch){
- const start=Date.now();let response;
+// Only follow the one observed, exact HTTPS host migration. Never follow an
+// arbitrary Location, alternate path, credentials, query string or further hop.
+export function approvedRedirect(item,location){
+ if(typeof location!=="string")return null;
+ const u=new URL(item.url);
+ if(u.origin!=="https://kou-no1.github.io"||u.search||u.hash||!/^\/math-portal-0[1-6]\/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.html$/.test(u.pathname))return null;
+ const expected="https://manabitane.jp"+u.pathname;
+ return location===expected?expected:null
+}
+async function observe(url,transport){
+ let response;
  try{
-  response=await transport(item.url,{method:"GET",redirect:"manual",headers:{Range:"bytes=0-8191",Accept:"text/html"},signal:AbortSignal.timeout(8000)});
+  response=await transport(url,{method:"GET",redirect:"manual",headers:{Range:"bytes=0-8191",Accept:"text/html"},signal:AbortSignal.timeout(8000)});
   const status=response.status,type=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase(),location=response.headers.get("location");
   let result="http-other";
   if(status>=300&&status<400)result="redirect-review";
@@ -31,16 +40,21 @@ export async function checkTarget(item,transport=fetch){
    result=type==="text/html"&&/<!doctype\s+html|<html(?:\s|>)/i.test(prefix)?"html-reachable":"content-review";
   }
   if(response.body&&!response.body.locked)await response.body.cancel().catch(()=>{});
-  return {...item,status,contentType:type,redirect:location||null,result,elapsedMs:Date.now()-start}
- }catch(e){if(response?.body&&!response.body.locked)await response.body.cancel().catch(()=>{});return {...item,status:null,contentType:null,redirect:null,result:"network-unverified",error:String(e.name||"Error"),elapsedMs:Date.now()-start}}
+  return {url,status,contentType:type,redirect:location||null,result}
+ }catch(e){if(response?.body&&!response.body.locked)await response.body.cancel().catch(()=>{});return {url,status:null,contentType:null,redirect:null,result:"network-unverified",error:String(e.name||"Error")}}
+}
+export async function checkTarget(item,transport=fetch){
+ const start=Date.now(),first=await observe(item.url,transport),target=[301,302,307,308].includes(first.status)?approvedRedirect(item,first.redirect):null;
+ const second=target?await observe(target,transport):null,final=second||first;
+ return {...item,status:first.status,contentType:first.contentType,redirect:first.redirect,followed:!!second,finalUrl:final.url,finalStatus:final.status,finalContentType:final.contentType,finalRedirect:second?.redirect||null,result:final.result,chain:second?[first,second]:[first],elapsedMs:Date.now()-start}
 }
 async function main(){
  const root=resolve(fileURLToPath(new URL("../",import.meta.url))),out=resolve(process.env.LEGACY_AUDIT_OUTPUT||join(root,".legacy-audit"));
  const c=JSON.parse(await readFile(join(root,"catalog.json"),"utf8")),targets=auditTargets(c),rows=new Array(targets.length);let cursor=0;
- await Promise.all(Array.from({length:5},async()=>{while(cursor<targets.length){const i=cursor++;rows[i]=await checkTarget(targets[i]);console.log(rows[i].id,rows[i].status,rows[i].result)}}));
+ await Promise.all(Array.from({length:5},async()=>{while(cursor<targets.length){const i=cursor++;rows[i]=await checkTarget(targets[i]);console.log(rows[i].id,rows[i].status,rows[i].followed?"→ "+rows[i].finalStatus:"",rows[i].result)}}));
  const counts={};for(const x of rows)counts[x.result]=(counts[x.result]||0)+1;
- await mkdir(out,{recursive:true});await writeFile(join(out,"legacy-live-audit.json"),JSON.stringify({version:"LA1",checkedAt:new Date().toISOString(),scope:"HTTP response and HTML prefix only; no runtime or rights verification",sourceHead:process.env.LEGACY_AUDIT_HEAD||null,targets:rows.length,counts,publicationApproved:false,rights:"unverified",runtime:"pending",rows},null,2)+"\n");
- const csv=v=>'"'+String(v??"").replaceAll('"','""')+'"';await writeFile(join(out,"legacy-live-audit.csv"),"\uFEFF"+["id,grade,url,http_status,content_type,result,redirect,rights,runtime",...rows.map(x=>[x.id,x.grade,x.url,x.status,x.contentType,x.result,x.redirect,"unverified","pending"].map(csv).join(","))].join("\r\n")+"\r\n");
+ await mkdir(out,{recursive:true});await writeFile(join(out,"legacy-live-audit.json"),JSON.stringify({version:"LA2",checkedAt:new Date().toISOString(),scope:"HTTP status and HTML prefix; at most one exact same-path HTTPS redirect to manabitane.jp; no runtime or rights verification",sourceHead:process.env.LEGACY_AUDIT_HEAD||null,targets:rows.length,counts,followed:rows.filter(x=>x.followed).length,publicationApproved:false,rights:"unverified",runtime:"pending",rows},null,2)+"\n");
+ const csv=v=>'"'+String(v??"").replaceAll('"','""')+'"';await writeFile(join(out,"legacy-live-audit.csv"),"\uFEFF"+["id,grade,url,http_status,redirect,followed,final_url,final_status,final_content_type,final_redirect,result,rights,runtime",...rows.map(x=>[x.id,x.grade,x.url,x.status,x.redirect,x.followed,x.finalUrl,x.finalStatus,x.finalContentType,x.finalRedirect,x.result,"unverified","pending"].map(csv).join(","))].join("\r\n")+"\r\n");
  console.log("Legacy HTTP audit:",JSON.stringify(counts),"; observations only, no publishing.");
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)await main();

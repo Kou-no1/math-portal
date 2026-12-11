@@ -132,7 +132,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Observe 85 legacy HTTP links without following redirects
+      - name: Observe 85 legacy links and one verified same-path host redirect
         env:
           LEGACY_AUDIT_OUTPUT: ${{ runner.temp }}/math-portal-legacy-audit
           LEGACY_AUDIT_HEAD: ${{ github.event.pull_request.head.sha }}

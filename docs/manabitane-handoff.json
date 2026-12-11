@@ -223,8 +223,22 @@
     "pinnedSourceMatches": 85,
     "sourceTreeMissing": 0,
     "sourceTreeMismatch": 0,
-    "liveHttp": "pending",
+    "liveHttp": "final-probe-pending",
     "rights": "unverified",
-    "note": "Pinned source verification does not establish current HTTP availability, functionality or permission."
+    "note": "Pinned source verification does not establish current HTTP availability, functionality or permission.",
+    "lastObserved": {
+      "version": "LA1",
+      "sourceHead": "22f20d8393ce8094d02fe9482a0097e1be413002",
+      "runId": 48700468508,
+      "artifactId": 16481755881,
+      "checkedAt": "2026-12-11T02:44:28.486Z",
+      "targets": 85,
+      "status301": 85,
+      "exactSamePathToManabitane": 85,
+      "finalResponses": "not-yet-probed",
+      "rights": "unverified",
+      "runtime": "pending",
+      "scope": "observed first response only; source and target lesson files not rehosted or altered"
+    }
   }
 }

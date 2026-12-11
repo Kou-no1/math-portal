@@ -4018,13 +4018,27 @@
     "approval": "pending",
     "productionUrl": null,
     "legacyAudit": {
-      "version": "LA1",
+      "version": "LA2",
       "sourceLedger": "docs/legacy-source-audit.json",
       "pinnedSourceMatches": 85,
-      "http": "pending-external-audit",
+      "http": "exact-redirect-observed-final-probe-pending",
       "rights": "unverified",
       "runtime": "pending",
-      "publishable": false
+      "publishable": false,
+      "lastObserved": {
+        "version": "LA1",
+        "sourceHead": "22f20d8393ce8094d02fe9482a0097e1be413002",
+        "runId": 48700468508,
+        "artifactId": 16481755881,
+        "checkedAt": "2026-12-11T02:44:28.486Z",
+        "targets": 85,
+        "status301": 85,
+        "exactSamePathToManabitane": 85,
+        "finalResponses": "not-yet-probed",
+        "rights": "unverified",
+        "runtime": "pending",
+        "scope": "observed first response only; source and target lesson files not rehosted or altered"
+      }
     }
   }
 }
