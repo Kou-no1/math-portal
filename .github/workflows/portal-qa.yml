@@ -104,6 +104,7 @@ jobs:
           node scripts/record-tutorials.mjs
           node scripts/build-tutorial-preview.mjs
           node scripts/verify-tutorial-preview.mjs
+          python3 scripts/test-preview-launcher.py "$TUTORIAL_OUTPUT/preview-site"
       - name: Upload review-only videos and site overlay
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

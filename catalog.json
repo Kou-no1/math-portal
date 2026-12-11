@@ -3931,30 +3931,42 @@
       "captions": "Japanese-burned-in",
       "audio": "none",
       "source": "actual-browser-recording",
-      "status": "preview-build-and-new-capture-pending",
+      "status": "verified-local-preview-historical",
       "fallback": "static-transcripts-and-local-links",
       "binaryPublication": "not-approved",
       "lastVerified": {
-        "commit": "257c8a2ffa783b0fbad956aedf2afad8dc5aed75",
-        "run": 48681375641,
-        "artifact": 16472233930,
+        "commit": "5afc27e82bb252b3fe37177d8e954e607e966949",
+        "run": 48688512295,
+        "artifact": 16476231845,
+        "previewArtifact": 16475507393,
         "clips": 6,
         "durationsSeconds": [
-          8.5,
-          9.6,
-          13.5,
-          12.3,
-          9.5,
-          12.3
+          12.9,
+          15.5,
+          22,
+          19.3,
+          16.5,
+          23.2
         ],
-        "visualReview": "24 sampled frames; all six representative sequences",
-        "notes": "captions readable; pace too fast for some parents"
+        "offlineAssets": 147,
+        "videoHashes": "all-match",
+        "visualReview": "18 representative frames checked; continuous playback visual review pending"
       },
       "preview": {
         "build": "scripts/build-tutorial-preview.mjs",
         "verification": "scripts/verify-tutorial-preview.mjs",
         "cache": "opt-in scoped MP4 range support",
-        "publication": "not-approved"
+        "publication": "not-approved",
+        "portableBundle": {
+          "version": "V3-RC1",
+          "launcher": "launch-preview.py",
+          "windows": "start-preview.bat",
+          "manifest": "preview-integrity.json",
+          "binding": "127.0.0.1 only",
+          "python": "3.9+",
+          "production": "not-approved",
+          "ci": "pending-current-commit"
+        }
       }
     }
   }

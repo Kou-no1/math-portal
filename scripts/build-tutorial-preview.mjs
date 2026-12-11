@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir,copyFile,stat} from "node:fs/promises";
+import {readFile,writeFile,mkdir,copyFile,stat,readdir,rm} from "node:fs/promises";
 import {resolve,join,dirname,sep} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
@@ -12,12 +12,20 @@ assert.equal(m.sourceCommit,head,"video recording must use this exact checkout")
 const worker=await read("sw.js"),list=worker.split("const ASSETS=[")[1].split("];")[0],assets=[...list.matchAll(/"([^"]+)"/g)].map(x=>x[1]),media=[];
 assert.ok(assets.includes("guide/tutorials.html")&&assets.includes("index.html"));
 async function copy(from,to,path){assert.ok(!path.startsWith("/")&&!path.split("/").includes(".."),path);const dst=resolve(to,path);assert.ok(dst.startsWith(to+sep));await mkdir(dirname(dst),{recursive:true});await copyFile(join(from,path),dst)}
+await rm(site,{recursive:true,force:true});
 for(const path of [...assets,"catalog.json"])await copy(root,site,path);
 for(const v of m.videos){assert.match(v.id,/^[a-z]+$/);assert.equal(v.file,"guide/media/"+v.id+".mp4");assert.equal(v.poster,"guide/media/"+v.id+".jpg");const movie=await readFile(join(overlay,v.file)),poster=await readFile(join(overlay,v.poster));assert.equal(movie.length,v.bytes);assert.equal(hash(movie),v.sha256);assert.equal(hash(poster),v.posterSha256);for(const p of [v.file,v.poster]){await copy(overlay,site,p);media.push(p)}}
 const videoPage=await readFile(join(overlay,"guide/tutorials.html"),"utf8");assert.equal([...videoPage.matchAll(/<video\b/g)].length,6);assert.ok(!videoPage.includes("tv-pending"));for(const v of m.videos)assert.ok(videoPage.includes('src="./media/'+v.id+'.mp4"')&&videoPage.includes('poster="./media/'+v.id+'.jpg"'));
 await writeFile(join(site,"guide/tutorials.html"),videoPage);
 const previewWorker=worker.replace(/const VERSION="([^"]+)";/,'const VERSION="$1-video-preview";').replace("const ASSETS=[","const ASSETS=[\n"+media.map(p=>"  "+JSON.stringify(p)+",").join("\n")+"\n");assert.notEqual(previewWorker,worker);await writeFile(join(site,"sw.js"),previewWorker);
 const cat=JSON.parse(await read("catalog.json"));cat.userGuide.tutorials.status="local-preview-media-integrated";cat.userGuide.tutorials.binaryPublication="not-approved";cat.userGuide.tutorials.offlineVideo="explicit-opt-in-preview-cache";cat.userGuide.tutorials.recordedCommit=m.sourceCommit;await writeFile(join(site,"catalog.json"),JSON.stringify(cat,null,2)+"\n");
-await writeFile(join(site,"PREVIEW-README.txt"),"開発確認用サイトです。公開済みではありません。フォルダをローカルHTTPサーバーで配信してください（例：このフォルダで python -m http.server 8000）。http://localhost:8000/guide/tutorials.html から全6本を確認できます。オフライン利用はトップの明示的準備が必要です。外部教材の利用条件は別途確認してください。");
+await writeFile(join(site,"PREVIEW-README.txt"),await read("scripts/preview-readme.txt"));
+await copyFile(join(root,"scripts/preview-launcher.py"),join(site,"launch-preview.py"));
+await copyFile(join(root,"scripts/start-preview.bat"),join(site,"start-preview.bat"));
 await writeFile(join(site,"tutorial-manifest.json"),JSON.stringify(m,null,2)+"\n");
 console.log("Integrated local preview: "+assets.length+" base cache assets + "+media.length+" verified video/poster assets; source checkout unchanged.");
+
+async function inventory(dir,relative=""){const rows=[];for(const e of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){const path=relative+e.name;if(e.isDirectory())rows.push(...await inventory(join(dir,e.name),path+"/"));else{assert.ok(e.isFile());const b=await readFile(join(dir,e.name));rows.push({path,bytes:b.length,sha256:hash(b)})}}return rows}
+const files=await inventory(site);assert.equal(new Set(files.map(f=>f.path)).size,files.length);
+await writeFile(join(site,"preview-integrity.json"),JSON.stringify({version:"V3-RC1",sourceHead:m.sourceHead,sourceCommit:m.sourceCommit,files},null,2)+"\n");
+console.log("V3-RC1 inventory: "+files.length+" files; includes local launchers and complete integrity checks.");
