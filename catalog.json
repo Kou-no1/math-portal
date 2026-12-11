@@ -3544,6 +3544,16 @@
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
+    "shapePaths": {
+      "version": "SH1",
+      "url": "./ability/shape-paths.html",
+      "purposes": 8,
+      "linkSlots": 24,
+      "counts": [1, 2, 3],
+      "recording": "none",
+      "gating": false,
+      "reviewStatus": "teacher-review-pending"
+    },
     "numberRoute": {
       "version": "NR1",
       "url": "./admissions/number-route.html",

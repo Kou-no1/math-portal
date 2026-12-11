@@ -97,7 +97,8 @@
     "shapeWorkshop": "./ability/shape-workshop.html",
     "shapePuzzle": "./ability/shape-puzzle.html",
     "tangramStudio": "./ability/tangram-studio.html",
-    "tangramPaper": "./ability/tangram-studio.html?mode=paper"
+    "tangramPaper": "./ability/tangram-studio.html?mode=paper",
+    "shapePaths": "./ability/shape-paths.html"
   },
   "features": {
     "legacyLinks": {
@@ -128,7 +129,9 @@
       "workshopConditions": 48,
       "puzzleConditions": 40,
       "tangramFreeCreation": true,
-      "tangramPaperFigures": 8
+      "tangramPaperFigures": 8,
+      "shapeLearningPurposes": 8,
+      "shapeLearningLinks": 24
     },
     "homePack": {
       "questionSlots": 72,
