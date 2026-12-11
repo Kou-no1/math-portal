@@ -29,6 +29,33 @@ function scene(topic,raw,stage){if(!Number.isInteger(stage)||stage<0||stage>last
  return {topic,q,stage,outline,cut,parts,assembled,visible,resultOutline,area,wholeArea,copied,formula,explain,dimensions,caption,name:names[topic]};
 }
 function hOf(q){return q.h||0}
+
+ // Dimension lines measure the true horizontal base and perpendicular height.
+ // They are annotations only; never participate in the dissection or its area.
+ function measurements(s,source){
+  if(!source&&s.stage<2)return [];
+  const q=s.q, out=[];
+  function horizontal(id,x1,x2,y,offset){
+   const yy=y+offset, direction=Math.sign(offset);
+   out.push({id,length:x2-x1,from:[x1,yy],to:[x2,yy],label:[(x1+x2)/2,yy+direction*.42],extensions:[[[x1,y],[x1,yy]],[[x2,y],[x2,yy]]],rightAngle:null});
+  }
+  function vertical(id,x,y1,y2,offset,topX,bottomX,perpendicular=false){
+   const xx=x+offset, direction=Math.sign(offset);
+   out.push({id,length:y2-y1,from:[xx,y1],to:[xx,y2],label:[xx+direction*.53,(y1+y2)/2],extensions:[[[topX,y1],[xx,y1]],[[bottomX,y2],[xx,y2]]],rightAngle:perpendicular?[[xx,y2-.24],[xx+.24,y2-.24],[xx+.24,y2]]:null});
+  }
+  if(s.topic==="l"){
+   if(source){horizontal("width",0,q.w,q.h,.28);vertical("height",0,0,q.h,-.42,0,0);horizontal("cut-width",q.w-q.cutW,q.w,0,-.28);vertical("cut-height",q.w,0,q.cutH,.42,q.w-q.cutW,q.w)}
+   return out;
+  }
+  const left=source?0:s.topic==="para"?q.s:0;
+  const base=source?q.b:s.topic==="trap"?q.a+q.b:q.b;
+  const topLeft=q.s;
+  horizontal("base",left,left+base,q.h,.28);
+  vertical("height",left,0,q.h,-.42,topLeft,left,true);
+  if(source&&s.topic==="trap")horizontal("top",q.s,q.s+q.a,0,-.28);
+  return out;
+ }
+
 function parseTopic(raw){return topics.some(t=>t.id===raw)?raw:"para"}
-return {version,topics,fields,lastStage,initial,config,change,scene,area2,parseTopic};
+return {version,topics,fields,lastStage,initial,config,change,scene,area2,measurements,parseTopic};
 });
