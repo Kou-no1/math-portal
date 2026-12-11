@@ -36,7 +36,7 @@ async function scaleCheck(page,figures,scale){
  const dims=await page.locator(figures).evaluateAll(es=>es.map(e=>({actual:e.getBoundingClientRect().width,mm:Number(e.dataset.widthMm)})));
  const rules=await page.locator(scale).evaluateAll(es=>es.map(e=>e.getBoundingClientRect().width));
  assert.ok(dims.length>0&&dims.every(x=>Math.abs(x.actual-x.mm*96/25.4)<1),"figure size");
- assert.equal(rules.length,dims.length);assert.ok(rules.every(w=>Math.abs(w-50*96/25.4)<1),"50mm ruler");
+ assert.equal(rules.length,dims.length);assert.ok(rules.every(w=>Math.abs(w-50*96/25.4)<1),"50mm ruler: "+JSON.stringify(rules));
  await page.emulateMedia({media:"screen"});return dims.map(x=>x.mm);
 }
 try{
