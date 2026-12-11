@@ -1,6 +1,6 @@
 "use strict";
 // Scoped, explicitly enabled offline cache for this app only.
-const VERSION="3z-20261211-maze-print-footer-fix";
+const VERSION="3z-20261211-geometry-experiment1";
 const ROOT=new URL(self.registration.scope),PREFIX="math-portal-offline:"+ROOT.href+":",CACHE=PREFIX+VERSION;
 const ASSETS=[
   "guide/index.html",
@@ -13,6 +13,10 @@ const ASSETS=[
   "guide/geometry-demo-model.js",
   "guide/geometry-demo.js",
   "guide/geometry-demo.css",
+  "guide/geometry-experiment.html",
+  "guide/geometry-experiment-model.js",
+  "guide/geometry-experiment.js",
+  "guide/geometry-experiment.css",
   "guide/tutorials.html",
   "guide/tutorials.css",
   "ability/index.html",

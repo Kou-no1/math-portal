@@ -3788,6 +3788,18 @@
       "projectionDisplay": true,
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
+    },
+    "geometryExperiment": {
+      "version": "GE1",
+      "url": "./guide/geometry-experiment.html",
+      "topics": 3,
+      "freeCreation": true,
+      "shapeBoard": 5,
+      "cubeBoard": 3,
+      "maxStackHeight": 3,
+      "newQuestionConditions": 0,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
     }
   },
   "homePurpose": {
@@ -3984,6 +3996,10 @@
           {
             "title": "大型画面で図形を演示",
             "url": "./geometry-demo.html"
+          },
+          {
+            "title": "図形の自由実験",
+            "url": "./geometry-experiment.html"
           }
         ]
       },

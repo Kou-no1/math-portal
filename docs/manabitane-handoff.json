@@ -104,7 +104,8 @@
     "robotRoutePlus": "./ability/robot-route-plus.html",
     "robotMaze": "./ability/robot-maze.html",
     "geometryLessons": "./guide/geometry-lessons.html",
-    "geometryDemo": "./guide/geometry-demo.html"
+    "geometryDemo": "./guide/geometry-demo.html",
+    "geometryExperiment": "./guide/geometry-experiment.html"
   },
   "features": {
     "legacyLinks": {
@@ -146,7 +147,8 @@
       "robotMazePaper": true,
       "lessonPlanConditions": 64,
       "demoReusedConditions": 128,
-      "demoStages": 580
+      "demoStages": 580,
+      "experimentFreeCreation": true
     },
     "homePack": {
       "questionSlots": 72,
