@@ -58,6 +58,16 @@ function question(topic,level,index){if(!topics.some(t=>t.id===topic)||!levels.i
 }
 // Comparison of the actual constructed shape to the target, independent of stroke order.
 // Used only after the child checks the answer; no saved state or new problem IDs.
+// Five manual stages of a rigid rotation or orthographic projection of a reflection.
+// Cell corners are expressed in board coordinates; the central point is n/2.
+function transformationFrame(q,stage){
+ if(!q||!["turn","mirror"].includes(q.topic)||!Number.isInteger(stage)||stage<0||stage>4)throw RangeError("transformation stage");
+ const c=q.n/2,axis=q.op==="flipX"?"vertical":q.op==="flipY"?"horizontal":null,angle=(axis?180:q.op==="half"?180:q.op==="ccw"?-90:90)*stage/4,a=angle*Math.PI/180,clean=v=>Math.abs(v)<1e-12?0:Math.abs(v-1)<1e-12?1:Math.abs(v+1)<1e-12?-1:v,cos=clean(Math.cos(a)),sin=clean(Math.sin(a));
+ const move=([x,y])=>{const u=x-c,v=y-c;if(axis==="vertical")return [c+u*cos,y];if(axis==="horizontal")return [x,c+v*cos];return [c+u*cos-v*sin,c+u*sin+v*cos]};
+ const tracked=q.source.reduce((best,p,i)=>{const d=(p[0]+.5-c)**2+(p[1]+.5-c)**2;return d>best.d?{i,d}:best},{i:0,d:-1}).i;
+ const polygons=q.source.map(([x,y])=>[[x,y],[x+1,y],[x+1,y+1],[x,y+1]].map(move)),p=q.source[tracked];
+ return {stage,angle,axis,center:[c,c],polygons,tracked,marker:move([p[0]+.5,p[1]+.5])};
+}
 function constructionReview(q,raw){
  let actual,expected,overlap=[];
  if(q.topic==="connect"){const a=segmentCoverage(raw,q.n),b=segmentCoverage(q.answer,q.n);if(a===null||b===null)return null;actual=a?a.split("|"):[];expected=b?b.split("|"):[]}
@@ -68,5 +78,5 @@ function constructionReview(q,raw){
  return {matching:[...b].filter(k=>a.has(k)).sort(),missing:[...b].filter(k=>!a.has(k)).sort(),extra:[...a].filter(k=>!b.has(k)).sort(),overlap}
 }
 function correct(q,raw){if(q.topic==="connect"){const drawn=segmentCoverage(raw,q.n),expected=segmentCoverage(q.answer,q.n);return drawn!==null&&expected!==null&&drawn===expected}if(q.topic==="parts"){const ids=String(raw).split(",").filter(Boolean).map(Number);if(ids.length!==2||new Set(ids).size!==2||ids.some(i=>!Number.isInteger(i)||i<0||i>=q.parts.length))return false;const r=partResult(q,ids);return !r.overlap.length&&key(r.cells)===key(q.target)}return String(raw)===q.answer}
-return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,constructionReview,partResult,silhouette,addedTopics};
+return {version,topics,levels,arrows,directionNames,parseTopic,parseLevel,question,transform,trace,key,valid,correct,segment,segmentKey,segmentCoverage,constructionReview,transformationFrame,partResult,silhouette,addedTopics};
 });
