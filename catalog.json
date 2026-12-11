@@ -3595,11 +3595,39 @@
       "version": "RM2",
       "url": "./ability/robot-maze.html",
       "freeCreation": true,
-      "boardSizes": [4, 5],
+      "boardSizes": [
+        4,
+        5
+      ],
       "maxCheckpoints": 2,
       "maxCommands": 24,
       "layoutCode": true,
-      "paper": {"parts": ["questions", "answers"], "cellMM": 20, "paperSize": "A4", "monochrome": true},
+      "paper": {
+        "parts": [
+          "questions",
+          "answers"
+        ],
+        "cellMM": 20,
+        "paperSize": "A4",
+        "monochrome": true
+      },
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "geometryLessons": {
+      "version": "GL1",
+      "url": "./guide/geometry-lessons.html",
+      "purposes": 8,
+      "contexts": 2,
+      "minutes": [
+        5,
+        10,
+        20,
+        45
+      ],
+      "planConditions": 64,
+      "newQuestionConditions": 0,
+      "print": "A4",
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
@@ -3930,6 +3958,14 @@
           {
             "title": "ロボットみちパズル 発展編",
             "url": "../ability/robot-route-plus.html"
+          },
+          {
+            "title": "授業・家庭の活用プラン",
+            "url": "./geometry-lessons.html"
+          },
+          {
+            "title": "ロボット迷路工房・プリント",
+            "url": "../ability/robot-maze.html"
           }
         ]
       },
