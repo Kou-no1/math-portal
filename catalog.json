@@ -3522,12 +3522,14 @@
       "reviewStatus": "teacher-review-pending"
     },
     "shapePuzzle": {
-      "version": "SP1",
+      "version": "SP2",
       "url": "./ability/shape-puzzle.html",
-      "topics": 3,
+      "topics": 4,
       "levels": 2,
       "perLevel": 4,
-      "conditions": 24,
+      "conditions": 32,
+      "originalConditions": 24,
+      "tangramConditions": 8,
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
     },
