@@ -3800,6 +3800,17 @@
       "newQuestionConditions": 0,
       "recording": "none",
       "reviewStatus": "teacher-review-pending"
+    },
+    "areaExperiment": {
+      "version": "AE1",
+      "url": "./guide/area-experiment.html",
+      "topics": 4,
+      "stages": 4,
+      "dimensionConditions": 1110,
+      "freeCreation": true,
+      "newQuestionConditions": 0,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
     }
   },
   "homePurpose": {
@@ -4000,6 +4011,10 @@
           {
             "title": "図形の自由実験",
             "url": "./geometry-experiment.html"
+          },
+          {
+            "title": "面積・等積変形の自由実験",
+            "url": "./area-experiment.html"
           }
         ]
       },

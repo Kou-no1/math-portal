@@ -105,7 +105,8 @@
     "robotMaze": "./ability/robot-maze.html",
     "geometryLessons": "./guide/geometry-lessons.html",
     "geometryDemo": "./guide/geometry-demo.html",
-    "geometryExperiment": "./guide/geometry-experiment.html"
+    "geometryExperiment": "./guide/geometry-experiment.html",
+    "areaExperiment": "./guide/area-experiment.html"
   },
   "features": {
     "legacyLinks": {
@@ -148,7 +149,9 @@
       "lessonPlanConditions": 64,
       "demoReusedConditions": 128,
       "demoStages": 580,
-      "experimentFreeCreation": true
+      "experimentFreeCreation": true,
+      "areaExperimentTopics": 4,
+      "areaExperimentDimensionConditions": 1110
     },
     "homePack": {
       "questionSlots": 72,
