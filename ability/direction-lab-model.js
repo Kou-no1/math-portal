@@ -1,0 +1,17 @@
+(function(root,factory){const m=factory();if(typeof module==="object"&&module.exports)module.exports=m;else root.MathDirectionLab=m})(globalThis,function(){
+"use strict";
+const version="DL1",levels=[1,2],perLevel=8,topics=[{id:"relative",title:"ロボットの 左・右",desc:"ロボットが向いている方を基準に考える"},{id:"viewpoint",title:"見る ばしょを 変える",desc:"見る人の向きに合わせて、同じ場所を探す"}];
+const headings=["north","east","south","west"],forward=[[0,-1],[1,0],[0,1],[-1,0]],names={north:"上",east:"右",south:"下",west:"左"},arrows={north:"↑",east:"→",south:"↓",west:"←"},relativeNames={left:"左",right:"右",front:"前",back:"うしろ"};
+const sides=["front","right","back","left"],sideNames={front:"下側",right:"右側",back:"上側",left:"左側"},valid=(p,n)=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isInteger(v)&&v>=0&&v<n);
+function relativeVector(heading,direction){const i=headings.indexOf(heading),offset={front:0,right:1,back:2,left:3}[direction];if(i<0||offset===undefined)throw RangeError("direction");return [...forward[(i+offset)%4]]}
+function relativePath(origin,heading,direction,count,n){if(!valid(origin,n)||![1,2].includes(count))throw RangeError("path");const [dx,dy]=relativeVector(heading,direction),out=Array.from({length:count+1},(_,i)=>[origin[0]+i*dx,origin[1]+i*dy]);if(!out.every(p=>valid(p,n)))throw RangeError("outside");return out}
+function fromView(p,n,side){if(!valid(p,n)||!sides.includes(side))throw RangeError("viewpoint");const [x,y]=p,m=n-1;return side==="front"?[x,y]:side==="right"?[m-y,x]:side==="back"?[m-x,m-y]:[y,m-x]}
+function toWorld(p,n,side){return fromView(p,n,sides[(4-sides.indexOf(side))%4])}
+function question(topic,level,index){if(!topics.some(t=>t.id===topic)||!levels.includes(level)||!Number.isInteger(index)||index<0||index>=perLevel)throw RangeError("direction question");const n=level===1?3:5,id=version+"-"+topic+"-"+level+"-"+(index+1);
+ if(topic==="relative"){const heading=headings[Math.floor(index/2)],direction=level===1?(index%2?"right":"left"):(index%2?"back":"front"),origin=[Math.floor(n/2),Math.floor(n/2)],count=level,path=relativePath(origin,heading,direction,count,n),target=path.at(-1);return {id,topic,level,index,n,heading,direction,origin,count,path,target,answer:target.join(","),prompt:"ロボットの "+relativeNames[direction]+"へ "+count+"マスは どこ？",hint:"じぶんの向きではなく、ロボットの顔の向きが前だよ。"}}
+ const side=sides[Math.floor(index/2)],points=level===1?[[0,0],[2,1],[1,0],[0,2],[2,0],[1,2],[2,2],[0,1]]:[[0,1],[3,4],[1,0],[4,2],[0,3],[2,4],[4,0],[1,3]],star=points[index],anchor=level===2?[2,2]:null,target=fromView(star,n,side);return {id,topic,level,index,n,side,star,anchor,target,answer:target.join(","),prompt:"見る人の ばしょから、星は どのマス？",hint:"見る人が下になるように、方眼を回して考えよう。"}}
+function correct(q,raw){return typeof raw==="string"&&raw===q.answer}
+function parseTopic(raw){return topics.some(t=>t.id===raw)?raw:"relative"}function parseLevel(raw){return Number(raw)===2?2:1}
+function review(q){if(q.topic==="relative"){const d=relativeVector(q.heading,q.direction),world=headings[forward.findIndex(p=>p.join(",")===d.join(","))];return {path:q.path.map(p=>[...p]),direction:world,label:relativeNames[q.direction]+"は、このロボットでは画面の"+names[world]+"。"+q.count+"マス進むよ。"}}return {turn:sides.indexOf(q.side)*90,target:fromView(q.star,q.n,q.side),anchor:q.anchor?fromView(q.anchor,q.n,q.side):null,label:"見る人を下にそろえると、星の位置は上から"+(q.target[1]+1)+"、左から"+(q.target[0]+1)+"ばん目になるよ。"}}
+return {version,levels,perLevel,topics,headings,names,arrows,relativeNames,sides,sideNames,valid,relativeVector,relativePath,fromView,toWorld,question,correct,parseTopic,parseLevel,review};
+});

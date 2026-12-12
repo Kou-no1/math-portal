@@ -1,0 +1,4425 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-08",
+  "title": "算数アタック！",
+  "sourceStatus": "existing-repository-indexes; live lessons and rights not verified",
+  "topics": [
+    {
+      "id": "calc",
+      "label": "数・計算",
+      "action": "数や計算をれんしゅうする",
+      "preview": "36 + 27",
+      "detail": "たし算・九九・小数・分数"
+    },
+    {
+      "id": "shape",
+      "label": "図形",
+      "action": "図形のしくみを学ぶ",
+      "preview": "△　□　○",
+      "detail": "形・角・対称・立体"
+    },
+    {
+      "id": "measure",
+      "label": "長さ・時間・かさ",
+      "action": "はかってくらべる",
+      "preview": "1 m = 100 cm",
+      "detail": "時計・長さ・かさ"
+    },
+    {
+      "id": "area",
+      "label": "面積・体積",
+      "action": "広さや体積をもとめる",
+      "preview": "3 × 4 = 12",
+      "detail": "面積・体積・円周"
+    },
+    {
+      "id": "ratio",
+      "label": "変わり方・割合",
+      "action": "数の関係を考える",
+      "preview": "2 : 3",
+      "detail": "比例・割合・比・文字式"
+    },
+    {
+      "id": "data",
+      "label": "グラフ・考える力",
+      "action": "表やデータを読みとく",
+      "preview": "▂ ▅ ▃ ▇",
+      "detail": "グラフ・平均・考える力"
+    }
+  ],
+  "grades": [
+    {
+      "grade": 1,
+      "repository": "Kou-no1/math-portal-01",
+      "commit": "7ad9979e1f77adc8f6ec83f1b778c1135e557db5",
+      "indexUrl": "https://kou-no1.github.io/math-portal-01/index.html",
+      "summary": "かず・とけい・かたち",
+      "preview": "8 + 5",
+      "lessons": [
+        {
+          "id": "g1-06seiri",
+          "grade": 1,
+          "number": "06",
+          "file": "06seiri.html",
+          "title": "わかりやすくせいりしよう",
+          "description": "グラフのもとになるかんがえ",
+          "topic": "data",
+          "preview": "▂ ▅ ▃",
+          "url": "https://kou-no1.github.io/math-portal-01/06seiri.html",
+          "sourceBlob": "34fdfd589f90d40f429765c472b11eefac96dba9",
+          "bytes": 1478476,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-07ookii",
+          "grade": 1,
+          "number": "07",
+          "file": "07ookii.html",
+          "title": "10よりおおきいかず",
+          "description": "じゅういちからにじゅうまで",
+          "topic": "calc",
+          "preview": "10 + 4",
+          "url": "https://kou-no1.github.io/math-portal-01/07ookii.html",
+          "sourceBlob": "45705771bc2e2e9d45ebbdd35753e34de66c1e73",
+          "bytes": 1455273,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-08nanji",
+          "grade": 1,
+          "number": "08",
+          "file": "08nanji.html",
+          "title": "なんじ なんじはん",
+          "description": "とけいをよもう",
+          "topic": "measure",
+          "preview": "3:30",
+          "url": "https://kou-no1.github.io/math-portal-01/08nanji.html",
+          "sourceBlob": "ea398044006dc6e05bbcf6af02399b5a71e1056b",
+          "bytes": 549967,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-09mittsu",
+          "grade": 1,
+          "number": "09",
+          "file": "09mittsu.html",
+          "title": "3つのかずのけいさん",
+          "description": "じゅんにけいさんしよう",
+          "topic": "calc",
+          "preview": "2 + 3 + 4",
+          "url": "https://kou-no1.github.io/math-portal-01/09mittsu.html",
+          "sourceBlob": "4ce9bfe966e6013b64c5ab08bd409930f50ee8d9",
+          "bytes": 377405,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-10ooi",
+          "grade": 1,
+          "number": "10",
+          "file": "10ooi.html",
+          "title": "どちらがおおい",
+          "description": "かさをくらべよう",
+          "topic": "measure",
+          "preview": "どちらが おおい？",
+          "url": "https://kou-no1.github.io/math-portal-01/10ooi.html",
+          "sourceBlob": "05a910e69fdf3842f4172dd9d095013cea45b46b",
+          "bytes": 705921,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-11tashizan",
+          "grade": 1,
+          "number": "11",
+          "file": "11tashizan.html",
+          "title": "たしざん",
+          "description": "くりあがりのあるたしざん",
+          "topic": "calc",
+          "preview": "8 + 5",
+          "url": "https://kou-no1.github.io/math-portal-01/11tashizan.html",
+          "sourceBlob": "ca0b88ff308fb15d693b6ea13784622160d10c98",
+          "bytes": 469691,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-12katachi",
+          "grade": 1,
+          "number": "12",
+          "file": "12katachi.html",
+          "title": "かたちあそび",
+          "description": "いろいろなかたちであそぼう",
+          "topic": "shape",
+          "preview": "△ □ ○",
+          "url": "https://kou-no1.github.io/math-portal-01/12katachi.html",
+          "sourceBlob": "9b9937022148d3d579f626ac5d26a15f849c0718",
+          "bytes": 478200,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-13hikizan",
+          "grade": 1,
+          "number": "13",
+          "file": "13hikizan.html",
+          "title": "ひきざん",
+          "description": "くりさがりのあるひきざん",
+          "topic": "calc",
+          "preview": "13 − 6",
+          "url": "https://kou-no1.github.io/math-portal-01/13hikizan.html",
+          "sourceBlob": "3c4e7f46db7077b5ff7e23e91173439ca7ed81ba",
+          "bytes": 450344,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-14ookii",
+          "grade": 1,
+          "number": "14",
+          "file": "14ookii.html",
+          "title": "おおきいかず",
+          "description": "100くらいまでのかず",
+          "topic": "calc",
+          "preview": "10・20・30",
+          "url": "https://kou-no1.github.io/math-portal-01/14ookii.html",
+          "sourceBlob": "1454faf3ee5671d8ae209038fc59ae38ed6369c3",
+          "bytes": 3314111,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-15hirosa",
+          "grade": 1,
+          "number": "15",
+          "file": "15hirosa.html",
+          "title": "どちらがひろい",
+          "description": "ひろさをくらべよう",
+          "topic": "area",
+          "preview": "□ □ □",
+          "url": "https://kou-no1.github.io/math-portal-01/15hirosa.html",
+          "sourceBlob": "9104d2a8e276b9eff12819edab4854f7ac28cfca",
+          "bytes": 1084801,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-16jikan",
+          "grade": 1,
+          "number": "16",
+          "file": "16jikan.html",
+          "title": "なんじなんぷん",
+          "description": "とけいをよもう（ふんもよめる）",
+          "topic": "measure",
+          "preview": "7:15",
+          "url": "https://kou-no1.github.io/math-portal-01/16jikan.html",
+          "sourceBlob": "0b739482540693603a06d3ef4337ce66ee494c23",
+          "bytes": 869811,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-17tashihiki",
+          "grade": 1,
+          "number": "17",
+          "file": "17tashihiki.html",
+          "title": "たしざんとひきざん",
+          "description": "いろいろなけいさん",
+          "topic": "calc",
+          "preview": "9 + 6 − 4",
+          "url": "https://kou-no1.github.io/math-portal-01/17tashihiki.html",
+          "sourceBlob": "fc3ad9b465d7263a914e9786fa5a65d00f7a2d67",
+          "bytes": 4072462,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g1-18katachi",
+          "grade": 1,
+          "number": "18",
+          "file": "18katachi.html",
+          "title": "かたちづくり",
+          "description": "いたやぼうでかたちをつくろう",
+          "topic": "shape",
+          "preview": "△ + △",
+          "url": "https://kou-no1.github.io/math-portal-01/18katachi.html",
+          "sourceBlob": "f1a6318aecd6e84bd9433edecc621aaff2083ef5",
+          "bytes": 1377889,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        }
+      ]
+    },
+    {
+      "grade": 2,
+      "repository": "Kou-no1/math-portal-02",
+      "commit": "a97c9342158e9421f33333e30fe8975a78a015e5",
+      "indexUrl": "https://kou-no1.github.io/math-portal-02/index.html",
+      "summary": "ひっ算・九九・長さ",
+      "preview": "3 × 4",
+      "lessons": [
+        {
+          "id": "g2-01gurafu",
+          "grade": 2,
+          "number": "01",
+          "file": "01gurafu.html",
+          "title": "グラフとひょう",
+          "description": "ぐらふとひょう",
+          "topic": "data",
+          "preview": "▂ ▅ ▃ ▇",
+          "url": "https://kou-no1.github.io/math-portal-02/01gurafu.html",
+          "sourceBlob": "9e5b07893a8334477977ff1c9bd4b961637dc5c0",
+          "bytes": 4615022,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-02tasizan",
+          "grade": 2,
+          "number": "02",
+          "file": "02tasizan.html",
+          "title": "たし算のひっ算",
+          "description": "たしざんのひっさん",
+          "topic": "calc",
+          "preview": "28 + 46",
+          "url": "https://kou-no1.github.io/math-portal-02/02tasizan.html",
+          "sourceBlob": "7ac39b6a9c0f733c9515333019aaa7ef36808d39",
+          "bytes": 5033190,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-03hikizan",
+          "grade": 2,
+          "number": "03",
+          "file": "03hikizan.html",
+          "title": "ひき算のひっ算",
+          "description": "ひきざんのひっさん",
+          "topic": "calc",
+          "preview": "72 − 38",
+          "url": "https://kou-no1.github.io/math-portal-02/03hikizan.html",
+          "sourceBlob": "b51b65cd82c5b4151ac38395a8cd5031fe97beb9",
+          "bytes": 5657534,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-04nagasa",
+          "grade": 2,
+          "number": "04",
+          "file": "04nagasa.html",
+          "title": "長さのたんい",
+          "description": "ながさのたんい",
+          "topic": "measure",
+          "preview": "1 cm = 10 mm",
+          "url": "https://kou-no1.github.io/math-portal-02/04nagasa.html",
+          "sourceBlob": "f92f9c4a16a011118cd81ab6b5d2e2c252d70c25",
+          "bytes": 3789262,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-053keta",
+          "grade": 2,
+          "number": "05",
+          "file": "053keta.html",
+          "title": "３けたの数",
+          "description": "3けたのかず",
+          "topic": "calc",
+          "preview": "100 + 20 + 3",
+          "url": "https://kou-no1.github.io/math-portal-02/053keta.html",
+          "sourceBlob": "faed8a94033c6170418542ffd436ef570748d032",
+          "bytes": 12137344,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-06mizu",
+          "grade": 2,
+          "number": "06",
+          "file": "06mizu.html",
+          "title": "水のかさのたんい",
+          "description": "みずのかさのたんい",
+          "topic": "measure",
+          "preview": "1 L = 10 dL",
+          "url": "https://kou-no1.github.io/math-portal-02/06mizu.html",
+          "sourceBlob": "4be778442358d64f0bf066959ff7c9f55af5670d",
+          "bytes": 6674212,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-07tokei",
+          "grade": 2,
+          "number": "07",
+          "file": "07tokei.html",
+          "title": "時こくと時間",
+          "description": "とけい・じかんの計算",
+          "topic": "measure",
+          "preview": "8:10 → 8:40",
+          "url": "https://kou-no1.github.io/math-portal-02/07tokei.html",
+          "sourceBlob": "9a3cbf571dacf10cad8686c17e5f2e24c55ad20b",
+          "bytes": 3596102,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-08keisan",
+          "grade": 2,
+          "number": "08",
+          "file": "08keisan.html",
+          "title": "計算のくふう",
+          "description": "けいさんのくふう",
+          "topic": "calc",
+          "preview": "29 + 31",
+          "url": "https://kou-no1.github.io/math-portal-02/08keisan.html",
+          "sourceBlob": "aa5b2ba456fb7ed070f41d59dc7b9309a5a7ba66",
+          "bytes": 1559035,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-09hissan",
+          "grade": 2,
+          "number": "09",
+          "file": "09hissan.html",
+          "title": "たし算とひき算のひっ算",
+          "description": "2・3けたのひっさん",
+          "topic": "calc",
+          "preview": "126 − 48",
+          "url": "https://kou-no1.github.io/math-portal-02/09hissan.html",
+          "sourceBlob": "8eb7c9c1351ef66cc44ecca96677a809f74bf069",
+          "bytes": 5707097,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-10chouhoukei",
+          "grade": 2,
+          "number": "10",
+          "file": "10chouhoukei.html",
+          "title": "長方形と正方形",
+          "description": "ちょうほうけいとせいほうけい",
+          "topic": "shape",
+          "preview": "▭　□",
+          "url": "https://kou-no1.github.io/math-portal-02/10chouhoukei.html",
+          "sourceBlob": "1c3cfbd8348055cc8d7bfe14c7bf5335904b547a",
+          "bytes": 20191089,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-11kakezan1",
+          "grade": 2,
+          "number": "11",
+          "file": "11kakezan1.html",
+          "title": "かけ算（１）",
+          "description": "2〜6のだん 九九",
+          "topic": "calc",
+          "preview": "3 × 4",
+          "url": "https://kou-no1.github.io/math-portal-02/11kakezan1.html",
+          "sourceBlob": "7399d6295217491336d367eb3e34800b9be948a7",
+          "bytes": 6960334,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-12kakezan2",
+          "grade": 2,
+          "number": "12",
+          "file": "12kakezan2.html",
+          "title": "かけ算（２）",
+          "description": "7〜9・1のだん 九九",
+          "topic": "calc",
+          "preview": "7 × 8",
+          "url": "https://kou-no1.github.io/math-portal-02/12kakezan2.html",
+          "sourceBlob": "a1d017e9dcd28cb5711c36c14e7d9b41d60704de",
+          "bytes": 15431958,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-134keta",
+          "grade": 2,
+          "number": "13",
+          "file": "134keta.html",
+          "title": "４けたの数",
+          "description": "4けたのかず",
+          "topic": "calc",
+          "preview": "1,234",
+          "url": "https://kou-no1.github.io/math-portal-02/134keta.html",
+          "sourceBlob": "4c50e2a9542c848eb98d5f9493f0daec8941cf5e",
+          "bytes": 5128524,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-14nagasa",
+          "grade": 2,
+          "number": "14",
+          "file": "14nagasa.html",
+          "title": "長いものの長さのたんい",
+          "description": "m・km の長さ",
+          "topic": "measure",
+          "preview": "1 m = 100 cm",
+          "url": "https://kou-no1.github.io/math-portal-02/14nagasa.html",
+          "sourceBlob": "2017426023bf827ee8918b961823e82f9b50e19e",
+          "bytes": 1256135,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-15tashizan",
+          "grade": 2,
+          "number": "15",
+          "file": "15tashizan.html",
+          "title": "たし算とひき算",
+          "description": "たしざんとひきざん",
+          "topic": "calc",
+          "preview": "56 + 19",
+          "url": "https://kou-no1.github.io/math-portal-02/15tashizan.html",
+          "sourceBlob": "2685e1178062ce496d3fc122f52557bfc471287b",
+          "bytes": 2147153,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-16bunsu",
+          "grade": 2,
+          "number": "16",
+          "file": "16bunsu.html",
+          "title": "分数",
+          "description": "ぶんすう",
+          "topic": "calc",
+          "preview": "1/2",
+          "url": "https://kou-no1.github.io/math-portal-02/16bunsu.html",
+          "sourceBlob": "4276e62e1c36f813f49c51630e8cbceaca8d5cc3",
+          "bytes": 1575007,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g2-17hako",
+          "grade": 2,
+          "number": "17",
+          "file": "17hako.html",
+          "title": "はこの形",
+          "description": "面・辺・頂点",
+          "topic": "shape",
+          "preview": "面・辺・頂点",
+          "url": "https://kou-no1.github.io/math-portal-02/17hako.html",
+          "sourceBlob": "5093df20146f8164b47943d365d07148f4bc91c9",
+          "bytes": 3015297,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        }
+      ]
+    },
+    {
+      "grade": 3,
+      "repository": "Kou-no1/math-portal-03",
+      "commit": "d1028810d7d5519f3316e525cd47f6723e9f4005",
+      "indexUrl": "https://kou-no1.github.io/math-portal-03/index.html",
+      "summary": "わり算・ぼうグラフ・暗算",
+      "preview": "23 ÷ 4",
+      "lessons": [
+        {
+          "id": "g3-01kuku",
+          "grade": 3,
+          "number": "01",
+          "file": "01kuku.html",
+          "title": "かけ算（九九）",
+          "description": "九九の練習・かけ算の意味",
+          "topic": "calc",
+          "preview": "6 × 7",
+          "url": "https://kou-no1.github.io/math-portal-03/01kuku.html",
+          "sourceBlob": "70b57470451b964e66929d57a108404b0ef2c69e",
+          "bytes": 3019296,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g3-02jikoku",
+          "grade": 3,
+          "number": "02",
+          "file": "02jikoku.html",
+          "title": "時こくと時間のもとめ方",
+          "description": "時刻・時間の求め方",
+          "topic": "measure",
+          "preview": "9:20 → 10:05",
+          "url": "https://kou-no1.github.io/math-portal-03/02jikoku.html",
+          "sourceBlob": "d7b0712a30c17c3dbeb39ff80fbf7a7a1a6eb2e7",
+          "bytes": 1063324,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g3-03warizan",
+          "grade": 3,
+          "number": "03",
+          "file": "03warizan.html",
+          "title": "わり算",
+          "description": "等分・包含除・余りのあるわり算",
+          "topic": "calc",
+          "preview": "23 ÷ 4",
+          "url": "https://kou-no1.github.io/math-portal-03/03warizan.html",
+          "sourceBlob": "8a2003c814be0aa9037239f6e3df3cc7612aafaa",
+          "bytes": 3955539,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g3-04tashizan",
+          "grade": 3,
+          "number": "04",
+          "file": "04tashizan.html",
+          "title": "たし算とひき算の筆算",
+          "description": "くり上がり・くり下がりの筆算",
+          "topic": "calc",
+          "preview": "346 + 287",
+          "url": "https://kou-no1.github.io/math-portal-03/04tashizan.html",
+          "sourceBlob": "c819868c7e1c9bf98e774d39e4411d448887a080",
+          "bytes": 1703851,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g3-05nagasa",
+          "grade": 3,
+          "number": "05",
+          "file": "05nagasa.html",
+          "title": "長いものの長さのはかり方と表し方",
+          "description": "mm・cm・m・km の換算",
+          "topic": "measure",
+          "preview": "1 km = 1,000 m",
+          "url": "https://kou-no1.github.io/math-portal-03/05nagasa.html",
+          "sourceBlob": "372e5b1b79406d64e071ce96e85f0cc6fd09fd11",
+          "bytes": 4959669,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g3-06bougurahu",
+          "grade": 3,
+          "number": "06",
+          "file": "06bougurahu.html",
+          "title": "ぼうグラフと表",
+          "description": "棒グラフの読み方・かき方",
+          "topic": "data",
+          "preview": "▂ ▅ ▃ ▇",
+          "url": "https://kou-no1.github.io/math-portal-03/06bougurahu.html",
+          "sourceBlob": "a3e464f7017791c6ae480b54b17756f9ad85c27f",
+          "bytes": 7028004,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g3-07anzan",
+          "grade": 3,
+          "number": "07",
+          "file": "07anzan.html",
+          "title": "暗算",
+          "description": "くり上がり・くり下がりの暗算",
+          "topic": "calc",
+          "preview": "48 + 32",
+          "url": "https://kou-no1.github.io/math-portal-03/07anzan.html",
+          "sourceBlob": "fafe50039e754ad56d44347b489848dd0c94917b",
+          "bytes": 262470,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        }
+      ]
+    },
+    {
+      "grade": 4,
+      "repository": "Kou-no1/math-portal-04",
+      "commit": "a83475d430467f71062d5e0527a07a8256b72d45",
+      "indexUrl": "https://kou-no1.github.io/math-portal-04/index.html",
+      "summary": "大きな数・角・面積",
+      "preview": "90°",
+      "lessons": [
+        {
+          "id": "g4-01ookiiiazu",
+          "grade": 4,
+          "number": "01",
+          "file": "01ookiiiazu.html",
+          "title": "大きい数のしくみ",
+          "description": "おおきいかずのしくみ",
+          "topic": "calc",
+          "preview": "1,000,000",
+          "url": "https://kou-no1.github.io/math-portal-04/01ookiiiazu.html",
+          "sourceBlob": "852cf8aaa7244d44c5886547f2588da8543f6f66",
+          "bytes": 5023757,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-02oresen",
+          "grade": 4,
+          "number": "02",
+          "file": "02oresen.html",
+          "title": "折れ線グラフと表",
+          "description": "グラフの読み方・かき方",
+          "topic": "data",
+          "preview": "↗ → ↘",
+          "url": "https://kou-no1.github.io/math-portal-04/02oresen.html",
+          "sourceBlob": "d98c14848ce5fbc1222a281499778638e589f7a7",
+          "bytes": 3071323,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-03warizan",
+          "grade": 4,
+          "number": "03",
+          "file": "03warizan.html",
+          "title": "わり算のひっ算①",
+          "description": "わりざんのひっさん",
+          "topic": "calc",
+          "preview": "84 ÷ 4",
+          "url": "https://kou-no1.github.io/math-portal-04/03warizan.html",
+          "sourceBlob": "45212d2027badc156ef23eaa9479ad03df221dc5",
+          "bytes": 4655437,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-04kaku",
+          "grade": 4,
+          "number": "04",
+          "file": "04kaku.html",
+          "title": "角の大きさ",
+          "description": "分度器・角の測り方",
+          "topic": "shape",
+          "preview": "90°　45°",
+          "url": "https://kou-no1.github.io/math-portal-04/04kaku.html",
+          "sourceBlob": "2ecccfc636cae26868a10a69d0af1f4811c5cedf",
+          "bytes": 5664063,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-05.shousuhtml",
+          "grade": 4,
+          "number": "05",
+          "file": "05.shousuhtml.html",
+          "title": "小数のしくみ",
+          "description": "しょうすうのしくみ",
+          "topic": "calc",
+          "preview": "0.1 + 0.2",
+          "url": "https://kou-no1.github.io/math-portal-04/05.shousuhtml.html",
+          "sourceBlob": "69e00d8f32d4798e7b07b54efd77fdb3a8a07a9e",
+          "bytes": 15186140,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-06warihissan",
+          "grade": 4,
+          "number": "06",
+          "file": "06warihissan.html",
+          "title": "わり算のひっ算を考えよう",
+          "description": "2けた÷2けた",
+          "topic": "calc",
+          "preview": "96 ÷ 12",
+          "url": "https://kou-no1.github.io/math-portal-04/06warihissan.html",
+          "sourceBlob": "0bdb11a61e3bac41c2cef2a24a6d081e6cd29753",
+          "bytes": 1557100,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-07gaisu",
+          "grade": 4,
+          "number": "07",
+          "file": "07gaisu.html",
+          "title": "およその数の使い方と表し方",
+          "description": "四捨五入・がい数",
+          "topic": "calc",
+          "preview": "398 ≈ 400",
+          "url": "https://kou-no1.github.io/math-portal-04/07gaisu.html",
+          "sourceBlob": "6f0301180c43edf21b4f0988d81620845039a54d",
+          "bytes": 4095098,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-08keisan",
+          "grade": 4,
+          "number": "08",
+          "file": "08keisan.html",
+          "title": "計算のやくそくを調べよう",
+          "description": "計算のきまり・順序",
+          "topic": "calc",
+          "preview": "2 + 3 × 4",
+          "url": "https://kou-no1.github.io/math-portal-04/08keisan.html",
+          "sourceBlob": "60f3bd715a91031640633a8772a37ee682e6143c",
+          "bytes": 652131,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-09suichoku",
+          "grade": 4,
+          "number": "09",
+          "file": "09suichoku.html",
+          "title": "垂直、平行と四角形",
+          "description": "垂直・平行・四角形の性質",
+          "topic": "shape",
+          "preview": "⊥　∥",
+          "url": "https://kou-no1.github.io/math-portal-04/09suichoku.html",
+          "sourceBlob": "b727b08e3fe59bda90713e362d88b740d7bbf6a2",
+          "bytes": 7430008,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-10kawarikata",
+          "grade": 4,
+          "number": "10",
+          "file": "10kawarikata.html",
+          "title": "変わり方調べ",
+          "description": "表と式で表す",
+          "topic": "ratio",
+          "preview": "1 → 2 → 3",
+          "url": "https://kou-no1.github.io/math-portal-04/10kawarikata.html",
+          "sourceBlob": "3ed467593756f70a591d2e6ae5be7770a5473c56",
+          "bytes": 2341957,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-11menseki",
+          "grade": 4,
+          "number": "11",
+          "file": "11menseki.html",
+          "title": "面積のはかり方と表し方",
+          "description": "㎠・㎡・㎢",
+          "topic": "area",
+          "preview": "4 cm × 5 cm",
+          "url": "https://kou-no1.github.io/math-portal-04/11menseki.html",
+          "sourceBlob": "0cc17d5da75df192bad8e0a10baacebe0afd80c1",
+          "bytes": 2060224,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-12suichoku",
+          "grade": 4,
+          "number": "12",
+          "file": "12suichoku.html",
+          "title": "垂直・平行と四角形",
+          "description": "台形・平行四辺形・ひし形",
+          "topic": "shape",
+          "preview": "▱　◇",
+          "url": "https://kou-no1.github.io/math-portal-04/12suichoku.html",
+          "sourceBlob": "c110a3561c974341b90ccbaae0b6988f9a4733da",
+          "bytes": 12438934,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-13shosu",
+          "grade": 4,
+          "number": "13",
+          "file": "13shosu.html",
+          "title": "小数のかけ算とわり算",
+          "description": "小数×整数・小数÷整数",
+          "topic": "calc",
+          "preview": "2.4 × 3",
+          "url": "https://kou-no1.github.io/math-portal-04/13shosu.html",
+          "sourceBlob": "4142aa9d4a1561a958b743f44b4f12d1550e0c76",
+          "bytes": 3926916,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g4-14chokuhoutai",
+          "grade": 4,
+          "number": "14",
+          "file": "14chokuhoutai.html",
+          "title": "直方体と立方体",
+          "description": "面・辺・頂点・展開図",
+          "topic": "shape",
+          "preview": "面・辺・頂点",
+          "url": "https://kou-no1.github.io/math-portal-04/14chokuhoutai.html",
+          "sourceBlob": "4de654414b14362e7ec033c3b0975b29cc82fd43",
+          "bytes": 2851221,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        }
+      ]
+    },
+    {
+      "grade": 5,
+      "repository": "Kou-no1/math-portal-05",
+      "commit": "f485279e391e51d61612d0a7c4b49ee13f71c667",
+      "indexUrl": "https://kou-no1.github.io/math-portal-05/index.html",
+      "summary": "小数・分数・割合",
+      "preview": "1/2 + 1/3",
+      "lessons": [
+        {
+          "id": "g5-01seisu",
+          "grade": 5,
+          "number": "01",
+          "file": "01seisu.html",
+          "title": "整数と小数のしくみをまとめよう",
+          "description": "十進数のしくみ",
+          "topic": "calc",
+          "preview": "1 → 0.1 → 0.01",
+          "url": "https://kou-no1.github.io/math-portal-05/01seisu.html",
+          "sourceBlob": "8b3107a3dfc12996974e857c7fd2372f3d89090e",
+          "bytes": 5218541,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-02rittai",
+          "grade": 5,
+          "number": "02",
+          "file": "02rittai.html",
+          "title": "直方体・立方体のかさ",
+          "description": "体積の比べ方と表し方",
+          "topic": "area",
+          "preview": "2 × 3 × 4",
+          "url": "https://kou-no1.github.io/math-portal-05/02rittai.html",
+          "sourceBlob": "a34e7332f7a28807833cf5c83ed7fab0f452e9e3",
+          "bytes": 6904601,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-03kawarikata",
+          "grade": 5,
+          "number": "03",
+          "file": "03kawarikata.html",
+          "title": "変わり方を調べよう",
+          "description": "表と式で表す",
+          "topic": "ratio",
+          "preview": "1 → 3、2 → 6",
+          "url": "https://kou-no1.github.io/math-portal-05/03kawarikata.html",
+          "sourceBlob": "e3cfb902801a4ed1c1fded2a8535f36ea7394a2f",
+          "bytes": 3482638,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-04kakezan",
+          "grade": 5,
+          "number": "04",
+          "file": "04kakezan.html",
+          "title": "かけ算の世界を広げよう",
+          "description": "小数のかけ算",
+          "topic": "calc",
+          "preview": "2.4 × 1.5",
+          "url": "https://kou-no1.github.io/math-portal-05/04kakezan.html",
+          "sourceBlob": "3f819526ad27fbc60dbbad202f4751f6fb0e7e94",
+          "bytes": 6803985,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-05-1warizan",
+          "grade": 5,
+          "number": "05①",
+          "file": "05-1warizan.html",
+          "title": "わり算の世界を広げよう",
+          "description": "小数のわり算",
+          "topic": "calc",
+          "preview": "3.6 ÷ 1.2",
+          "url": "https://kou-no1.github.io/math-portal-05/05-1warizan.html",
+          "sourceBlob": "7970215387aa458f293c6f6f5e728b3da08868b2",
+          "bytes": 5503171,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-05-2shousu",
+          "grade": 5,
+          "number": "05②",
+          "file": "05-2shousu.html",
+          "title": "小数の倍",
+          "description": "小数倍の意味",
+          "topic": "ratio",
+          "preview": "10 × 1.5",
+          "url": "https://kou-no1.github.io/math-portal-05/05-2shousu.html",
+          "sourceBlob": "96019b3be3cd5af989e318a0bdce7140c05e9dc0",
+          "bytes": 4317579,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-06godo",
+          "grade": 5,
+          "number": "06",
+          "file": "06godo.html",
+          "title": "形も大きさも同じ図形",
+          "description": "合同な図形",
+          "topic": "shape",
+          "preview": "△ ≅ △",
+          "url": "https://kou-no1.github.io/math-portal-05/06godo.html",
+          "sourceBlob": "2cdf0e6f1cb864cbaa1075d70181509cc601bef5",
+          "bytes": 3621781,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-07zukeinokaku",
+          "grade": 5,
+          "number": "07",
+          "file": "07zukeinokaku.html",
+          "title": "図形の角",
+          "description": "三角形・多角形の角の和",
+          "topic": "shape",
+          "preview": "60° + 60° + 60°",
+          "url": "https://kou-no1.github.io/math-portal-05/07zukeinokaku.html",
+          "sourceBlob": "104d1e3508231e63c75853cbe6efddec9458af73",
+          "bytes": 3466041,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-08baisu",
+          "grade": 5,
+          "number": "08",
+          "file": "08baisu.html",
+          "title": "偶数と奇数・倍数と約数",
+          "description": "公倍数・公約数",
+          "topic": "calc",
+          "preview": "2・4・6・8",
+          "url": "https://kou-no1.github.io/math-portal-05/08baisu.html",
+          "sourceBlob": "f241a96dfcdb2e023cc92d354c0ef30f8ba57fc1",
+          "bytes": 6927630,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-09-1bunsushousu",
+          "grade": 5,
+          "number": "09",
+          "file": "09-1bunsushousu.html",
+          "title": "分数と小数・整数の関係",
+          "description": "分数と小数の変換",
+          "topic": "calc",
+          "preview": "1/2 = 0.5",
+          "url": "https://kou-no1.github.io/math-portal-05/09-1bunsushousu.html",
+          "sourceBlob": "43acada8e199b67274711971fab48fc1b7dd6eec",
+          "bytes": 3600342,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-09-2kangaerutikara",
+          "grade": 5,
+          "number": "09②",
+          "file": "09-2kangaerutikara.html",
+          "title": "考える力をのばそう",
+          "description": "思考力・応用問題",
+          "topic": "data",
+          "preview": "条件を整理",
+          "url": "https://kou-no1.github.io/math-portal-05/09-2kangaerutikara.html",
+          "sourceBlob": "e31431128268f9f5a4340bf7d6e48add04c1d45d",
+          "bytes": 1291715,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-09-3yomitoko",
+          "grade": 5,
+          "number": "09③",
+          "file": "09-3yomitoko.html",
+          "title": "算数で読みとこう",
+          "description": "データを読み解く",
+          "topic": "data",
+          "preview": "▂ ▅ ▃ ▇",
+          "url": "https://kou-no1.github.io/math-portal-05/09-3yomitoko.html",
+          "sourceBlob": "62599869e37083fa8fcd035326a0a522c7ce3333",
+          "bytes": 1370625,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-10bunsu",
+          "grade": 5,
+          "number": "10",
+          "file": "10bunsu.html",
+          "title": "分数のたし算とひき算",
+          "description": "通分・約分",
+          "topic": "calc",
+          "preview": "1/2 + 1/3",
+          "url": "https://kou-no1.github.io/math-portal-05/10bunsu.html",
+          "sourceBlob": "c5fdfafb485dfcd22a84f0d397dc20c57bd9f66f",
+          "bytes": 3899996,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-11ave",
+          "grade": 5,
+          "number": "11",
+          "file": "11ave.html",
+          "title": "平均",
+          "description": "平均の意味と求め方",
+          "topic": "data",
+          "preview": "(2 + 4 + 6) ÷ 3",
+          "url": "https://kou-no1.github.io/math-portal-05/11ave.html",
+          "sourceBlob": "0eeb34b79026caa0893f89dbef66a63fc9e1fbfb",
+          "bytes": 3162668,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-12taniryo",
+          "grade": 5,
+          "number": "12",
+          "file": "12taniryo.html",
+          "title": "単位量あたりの大きさ",
+          "description": "人口密度・速さ",
+          "topic": "ratio",
+          "preview": "120 km ÷ 2 h",
+          "url": "https://kou-no1.github.io/math-portal-05/12taniryo.html",
+          "sourceBlob": "ab5951061601744c8e797342497f91e04628bbcd",
+          "bytes": 8099992,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-13menseki",
+          "grade": 5,
+          "number": "13",
+          "file": "13menseki.html",
+          "title": "四角形と三角形の面積",
+          "description": "面積の求め方",
+          "topic": "area",
+          "preview": "底辺 × 高さ ÷ 2",
+          "url": "https://kou-no1.github.io/math-portal-05/13menseki.html",
+          "sourceBlob": "f292ed4b7039a70c0cbc163d7bfcdca79ebb08bf",
+          "bytes": 2006634,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-14wariai",
+          "grade": 5,
+          "number": "14",
+          "file": "14wariai.html",
+          "title": "割合",
+          "description": "百分率・歩合",
+          "topic": "ratio",
+          "preview": "25% = 0.25",
+          "url": "https://kou-no1.github.io/math-portal-05/14wariai.html",
+          "sourceBlob": "b891ea7b3bb014ad41d27533143ef6884e615263",
+          "bytes": 1003303,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-15gurahu",
+          "grade": 5,
+          "number": "15",
+          "file": "15gurahu.html",
+          "title": "帯グラフと円グラフ",
+          "description": "割合のグラフ",
+          "topic": "data",
+          "preview": "25%・75%",
+          "url": "https://kou-no1.github.io/math-portal-05/15gurahu.html",
+          "sourceBlob": "41a84d7c39bb748f6d5724a0ed7c59f8215124f0",
+          "bytes": 4056482,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-16kawarikata",
+          "grade": 5,
+          "number": "16",
+          "file": "16kawarikata.html",
+          "title": "変わり方調べ",
+          "description": "比例の関係",
+          "topic": "ratio",
+          "preview": "x が2倍 → yも2倍",
+          "url": "https://kou-no1.github.io/math-portal-05/16kawarikata.html",
+          "sourceBlob": "843a0168c4dbbca3798a7b2608a1a09e3bd506ef",
+          "bytes": 726481,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g5-17enshu",
+          "grade": 5,
+          "number": "17",
+          "file": "17enshu.html",
+          "title": "正多角形と円周の長さ",
+          "description": "円周率・円周の計算",
+          "topic": "area",
+          "preview": "直径 × 3.14",
+          "url": "https://kou-no1.github.io/math-portal-05/17enshu.html",
+          "sourceBlob": "69bb3a45b2d4d496cf2868bd2db440e88f5e9f6e",
+          "bytes": 2005686,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "repository": "Kou-no1/math-portal-06",
+      "commit": "dff02064f6f91f7eed308516017d07e7c7d2fd0b",
+      "indexUrl": "https://kou-no1.github.io/math-portal-06/index.html",
+      "summary": "比・比例・円・体積",
+      "preview": "2 : 3",
+      "lessons": [
+        {
+          "id": "g6-01taisyo",
+          "grade": 6,
+          "number": "01",
+          "file": "01taisyo.html",
+          "title": "対称な図形",
+          "description": "線対称・点対称",
+          "topic": "shape",
+          "preview": "左右を折り重ねる",
+          "url": "https://kou-no1.github.io/math-portal-06/01taisyo.html",
+          "sourceBlob": "977b3a0268f29ed59352f070d445c5d90d0b461a",
+          "bytes": 5428857,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-02moji",
+          "grade": 6,
+          "number": "02",
+          "file": "02moji.html",
+          "title": "文字と式",
+          "description": "xをつかった式",
+          "topic": "ratio",
+          "preview": "x + 5",
+          "url": "https://kou-no1.github.io/math-portal-06/02moji.html",
+          "sourceBlob": "9205cd39bdb43052662ea774e44ff02b9a45c0ca",
+          "bytes": 2374271,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-03bunsukakezan",
+          "grade": 6,
+          "number": "03",
+          "file": "03bunsukakezan.html",
+          "title": "分数×整数、 分数÷整数、 分数×分数",
+          "description": "分数のかけ算",
+          "topic": "calc",
+          "preview": "2/3 × 3/4",
+          "url": "https://kou-no1.github.io/math-portal-06/03bunsukakezan.html",
+          "sourceBlob": "82df2a47f24a7ac4dd3efd655c25001c04632f5f",
+          "bytes": 3581855,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-04bunsuwarizan",
+          "grade": 6,
+          "number": "04",
+          "file": "04bunsuwarizan.html",
+          "title": "分数÷分数",
+          "description": "分数のわり算",
+          "topic": "calc",
+          "preview": "2/3 ÷ 1/4",
+          "url": "https://kou-no1.github.io/math-portal-06/04bunsuwarizan.html",
+          "sourceBlob": "52915291aacdd3b6474318d7df345e482b02b8c0",
+          "bytes": 3005243,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-05hi",
+          "grade": 6,
+          "number": "05",
+          "file": "05hi.html",
+          "title": "比",
+          "description": "比の値・等しい比",
+          "topic": "ratio",
+          "preview": "2 : 3 = 4 : 6",
+          "url": "https://kou-no1.github.io/math-portal-06/05hi.html",
+          "sourceBlob": "e324bafe1c459b70e93d1b59aec31317f2f1bf96",
+          "bytes": 2371608,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-06kakudaizu",
+          "grade": 6,
+          "number": "06",
+          "file": "06kakudaizu.html",
+          "title": "拡大図と縮図",
+          "description": "拡大・縮小の関係",
+          "topic": "shape",
+          "preview": "1 : 2 の縮尺",
+          "url": "https://kou-no1.github.io/math-portal-06/06kakudaizu.html",
+          "sourceBlob": "5b11e7c8c8b74bd2f2fdbf030829e3fd0c395ebc",
+          "bytes": 4376621,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-07datasirabe",
+          "grade": 6,
+          "number": "07",
+          "file": "07datasirabe.html",
+          "title": "データの調べ方",
+          "description": "他教科との関連：英語",
+          "topic": "data",
+          "preview": "▂ ▅ ▃ ▇",
+          "url": "https://kou-no1.github.io/math-portal-06/07datasirabe.html",
+          "sourceBlob": "19c59d67ccb7d8492ee4098b86c6a426c75194d5",
+          "bytes": 3118142,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-08kakuchumenseki",
+          "grade": 6,
+          "number": "08",
+          "file": "08kakuchumenseki.html",
+          "title": "円の面積",
+          "description": "半径×半径×3.14",
+          "topic": "area",
+          "preview": "半径 × 半径 × 3.14",
+          "url": "https://kou-no1.github.io/math-portal-06/08kakuchumenseki.html",
+          "sourceBlob": "70290326eca93d3642567d70e72d1f5e4bfbe515",
+          "bytes": 3211961,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-09kakuchutaiseki",
+          "grade": 6,
+          "number": "09",
+          "file": "09kakuchutaiseki.html",
+          "title": "角柱と円柱の 体積",
+          "description": "底面積×高さ",
+          "topic": "area",
+          "preview": "底面積 × 高さ",
+          "url": "https://kou-no1.github.io/math-portal-06/09kakuchutaiseki.html",
+          "sourceBlob": "1fc3239ba74e95c477dfee8b485f889817fc7ec8",
+          "bytes": 2696095,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-10oyoso",
+          "grade": 6,
+          "number": "10",
+          "file": "10oyoso.html",
+          "title": "およその面積と 体積",
+          "description": "がい数で求める",
+          "topic": "area",
+          "preview": "およその広さ",
+          "url": "https://kou-no1.github.io/math-portal-06/10oyoso.html",
+          "sourceBlob": "a0e063f99720e63278a5773a6bfe64cd8b498a16",
+          "bytes": 2440299,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-11hirei",
+          "grade": 6,
+          "number": "11",
+          "file": "11hirei.html",
+          "title": "比例と反比例",
+          "description": "グラフと関係式",
+          "topic": "ratio",
+          "preview": "y = 2x",
+          "url": "https://kou-no1.github.io/math-portal-06/11hirei.html",
+          "sourceBlob": "3d0537550ae9c3ef5831edd80a9380a99b0f6274",
+          "bytes": 8371338,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-12narabekata",
+          "grade": 6,
+          "number": "12",
+          "file": "12narabekata.html",
+          "title": "並べ方と 組み合わせ方",
+          "description": "順列・組合せ",
+          "topic": "data",
+          "preview": "A・B・C の並べ方",
+          "url": "https://kou-no1.github.io/math-portal-06/12narabekata.html",
+          "sourceBlob": "bf7ccddaa1bc0d9bbdf10e7cff1ac9844966f95d",
+          "bytes": 1619863,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-12-2data",
+          "grade": 6,
+          "number": "12-2",
+          "file": "12-2data.html",
+          "title": "データを使って 生活を見なおそう",
+          "description": "算数で読みとこう",
+          "topic": "data",
+          "preview": "表から考える",
+          "url": "https://kou-no1.github.io/math-portal-06/12-2data.html",
+          "sourceBlob": "5a6c68a47944c1a3e636918709124ffafa6a0309",
+          "bytes": 3228731,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        },
+        {
+          "id": "g6-13siage",
+          "grade": 6,
+          "number": "13",
+          "file": "13siage.html",
+          "title": "算数のしあげ",
+          "description": "総まとめ問題",
+          "topic": "data",
+          "preview": "6年間のまとめ",
+          "url": "https://kou-no1.github.io/math-portal-06/13siage.html",
+          "sourceBlob": "5b446626be60e0b3676a3e1cfd1a80b796e2aa83",
+          "bytes": 444351,
+          "rightsStatus": "unverified",
+          "migrationStatus": "linked"
+        }
+      ]
+    }
+  ],
+  "learningPaths": [
+    {
+      "id": "numbers",
+      "title": "数のしくみを見なおす",
+      "preview": "10 → 100 → 1,000",
+      "description": "数をまとまりで考え、位取りやおよその数へ進む。",
+      "steps": [
+        "g1-07ookii",
+        "g1-14ookii",
+        "g2-053keta",
+        "g2-134keta",
+        "g4-01ookiiiazu",
+        "g4-07gaisu",
+        "g4-05.shousuhtml",
+        "g5-01seisu"
+      ]
+    },
+    {
+      "id": "addition",
+      "title": "たし算・ひき算を見なおす",
+      "preview": "8 + 5　→　346 + 287",
+      "description": "くり上がり・くり下がりから、筆算や暗算へつなげる。",
+      "steps": [
+        "g1-09mittsu",
+        "g1-11tashizan",
+        "g1-13hikizan",
+        "g1-17tashihiki",
+        "g2-02tasizan",
+        "g2-03hikizan",
+        "g2-08keisan",
+        "g2-09hissan",
+        "g2-15tashizan",
+        "g3-04tashizan",
+        "g3-07anzan",
+        "g4-08keisan"
+      ]
+    },
+    {
+      "id": "multiplication",
+      "title": "九九・わり算を見なおす",
+      "preview": "3 × 4　→　24 ÷ 6",
+      "description": "九九を土台に、わり算の意味や筆算を練習する。",
+      "steps": [
+        "g2-11kakezan1",
+        "g2-12kakezan2",
+        "g3-01kuku",
+        "g3-03warizan",
+        "g4-03warizan",
+        "g4-06warihissan",
+        "g4-13shosu",
+        "g5-04kakezan",
+        "g5-05-1warizan"
+      ]
+    },
+    {
+      "id": "fractions",
+      "title": "分数を見なおす",
+      "preview": "1/2　→　1/2 + 1/3",
+      "description": "分数の意味から、約分・通分、分数のかけ算とわり算へ。",
+      "steps": [
+        "g2-16bunsu",
+        "g5-08baisu",
+        "g5-09-1bunsushousu",
+        "g5-10bunsu",
+        "g6-03bunsukakezan",
+        "g6-04bunsuwarizan"
+      ]
+    },
+    {
+      "id": "decimals",
+      "title": "小数を見なおす",
+      "preview": "0.1　→　2.4 × 1.5",
+      "description": "小数のしくみを確認し、整数・小数の計算と小数倍へ進む。",
+      "steps": [
+        "g4-05.shousuhtml",
+        "g4-13shosu",
+        "g5-01seisu",
+        "g5-04kakezan",
+        "g5-05-1warizan",
+        "g5-05-2shousu",
+        "g5-09-1bunsushousu"
+      ]
+    },
+    {
+      "id": "shapes",
+      "title": "図形を見なおす",
+      "preview": "△　□　→　90°",
+      "description": "身近な形から、角・四角形・立体・合同・対称へ。",
+      "steps": [
+        "g1-12katachi",
+        "g1-18katachi",
+        "g2-10chouhoukei",
+        "g2-17hako",
+        "g4-04kaku",
+        "g4-09suichoku",
+        "g4-12suichoku",
+        "g4-14chokuhoutai",
+        "g5-06godo",
+        "g5-07zukeinokaku",
+        "g6-01taisyo",
+        "g6-06kakudaizu"
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "時計と時間を見なおす",
+      "preview": "3:30　→　4:15",
+      "description": "時計の読み方から、時こくと時間の計算へ。",
+      "steps": [
+        "g1-08nanji",
+        "g1-16jikan",
+        "g2-07tokei",
+        "g3-02jikoku"
+      ]
+    },
+    {
+      "id": "measure",
+      "title": "長さ・かさを見なおす",
+      "preview": "1 cm = 10 mm",
+      "description": "くらべる体験から、長さや水のかさの単位へ。",
+      "steps": [
+        "g1-10ooi",
+        "g2-04nagasa",
+        "g2-06mizu",
+        "g2-14nagasa",
+        "g3-05nagasa"
+      ]
+    },
+    {
+      "id": "area",
+      "title": "面積・体積を見なおす",
+      "preview": "4 × 5　→　4 × 5 × 3",
+      "description": "広さをくらべるところから、面積・体積・円の学習へ。",
+      "steps": [
+        "g1-15hirosa",
+        "g4-11menseki",
+        "g4-14chokuhoutai",
+        "g5-02rittai",
+        "g5-13menseki",
+        "g5-17enshu",
+        "g6-08kakuchumenseki",
+        "g6-09kakuchutaiseki",
+        "g6-10oyoso"
+      ]
+    },
+    {
+      "id": "ratio",
+      "title": "割合・比例・比を見なおす",
+      "preview": "25%　→　2 : 3",
+      "description": "表と式、小数倍、単位量あたり、割合から比例や比へ。",
+      "steps": [
+        "g4-10kawarikata",
+        "g5-03kawarikata",
+        "g5-05-2shousu",
+        "g5-12taniryo",
+        "g5-14wariai",
+        "g5-16kawarikata",
+        "g6-02moji",
+        "g6-05hi",
+        "g6-11hirei"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "表とグラフを見なおす",
+      "preview": "▂ ▅ ▃ ▇　→　↗",
+      "description": "整理・表・グラフから、平均やデータの活用へ。",
+      "steps": [
+        "g1-06seiri",
+        "g2-01gurafu",
+        "g3-06bougurahu",
+        "g4-02oresen",
+        "g5-09-3yomitoko",
+        "g5-11ave",
+        "g5-15gurahu",
+        "g6-07datasirabe",
+        "g6-12-2data"
+      ]
+    },
+    {
+      "id": "thinking",
+      "title": "考える力をのばす",
+      "preview": "A・B・C　→　？",
+      "description": "条件を整理し、式や並べ方、学習のまとめに取り組む。",
+      "steps": [
+        "g4-08keisan",
+        "g5-09-2kangaerutikara",
+        "g6-02moji",
+        "g6-12narabekata",
+        "g6-13siage"
+      ]
+    }
+  ],
+  "learningPathStatus": "proposed cross-grade review routes based on existing catalog titles; educator review pending; not complete curriculum or mandatory prerequisites",
+  "originalModules": [
+    {
+      "id": "lab-fractions",
+      "title": "分数をくらべる",
+      "url": "./lab/#fractions",
+      "grades": [
+        2,
+        5,
+        6
+      ],
+      "pathId": "fractions",
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams",
+      "questionCount": 10,
+      "cta": "分数を動かす"
+    },
+    {
+      "id": "lab-clock",
+      "title": "時計を動かす",
+      "url": "./lab/#clock",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "pathId": "clock",
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams",
+      "questionCount": 10,
+      "cta": "時計を動かす"
+    },
+    {
+      "id": "lab-area",
+      "title": "面積を数える",
+      "url": "./lab/#area",
+      "grades": [
+        4,
+        5
+      ],
+      "pathId": "area",
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams",
+      "questionCount": 10,
+      "cta": "面積を動かす"
+    },
+    {
+      "id": "lab-place",
+      "title": "位取りブロックを動かす",
+      "url": "./lab/#place",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "pathId": "numbers",
+      "cta": "位取りを動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-angle",
+      "title": "分度器で角度を測る",
+      "url": "./lab/#angle",
+      "grades": [
+        4,
+        5
+      ],
+      "pathId": "shapes",
+      "cta": "角度を測る",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-ratio",
+      "title": "100マスで割合を考える",
+      "url": "./lab/#ratio",
+      "grades": [
+        5,
+        6
+      ],
+      "pathId": "ratio",
+      "cta": "割合を動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-column",
+      "title": "筆算を一桁ずつ考える",
+      "url": "./lab/#column",
+      "grades": [
+        2,
+        3
+      ],
+      "pathId": "addition",
+      "cta": "筆算の途中を確かめる",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-numberline",
+      "title": "数直線で小数と分数をつなぐ",
+      "url": "./lab/#numberline",
+      "grades": [
+        3,
+        4,
+        5
+      ],
+      "pathId": "decimals",
+      "cta": "数直線を動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-volume",
+      "title": "立方体を積んで体積を求める",
+      "url": "./lab/#volume",
+      "grades": [
+        5,
+        6
+      ],
+      "pathId": "area",
+      "cta": "立方体を積み上げる",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-net",
+      "title": "展開図を折って立方体をつくる",
+      "url": "./lab/#net",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "pathId": "shapes",
+      "cta": "展開図を折り上げる",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-relation",
+      "title": "比例・反比例のグラフを動かす",
+      "url": "./lab/#relation",
+      "grades": [
+        5,
+        6
+      ],
+      "pathId": "ratio",
+      "cta": "比例・反比例を試す",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    },
+    {
+      "id": "lab-graphs",
+      "title": "棒グラフ・折れ線グラフをつくる",
+      "url": "./lab/#graphs",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "pathId": "data",
+      "cta": "グラフを動かす",
+      "questionCount": 10,
+      "status": "draft",
+      "rights": "original-code-and-mathematical-diagrams"
+    }
+  ],
+  "curriculumReference": {
+    "id": "mext-2017-math",
+    "title": "文部科学省 小学校学習指導要領（平成29年告示）第2章 第3節 算数",
+    "url": "https://www.mext.go.jp/content/1413522_001.pdf#page=66",
+    "checkedAt": "2026-12-09",
+    "scope": "学年別の大枠を参照。各教材の問題・内容・配当・教科書順の完全照合は未実施。",
+    "alignmentStatus": "recommended"
+  },
+  "gradeGuidance": [
+    {
+      "grade": 1,
+      "goal": "10までの かず、あわせる・へらす けいさん、かたちやとけいを学ぼう。",
+      "recommended": [
+        "g1-07ookii",
+        "g1-11tashizan",
+        "g1-08nanji"
+      ],
+      "moduleIds": [
+        "lab-clock"
+      ],
+      "gap": "既存13ページに、前半の数・計算・長さを学ぶ新しい補助教材6種類を追加。まだすべての学習内容を網羅してはいません。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 2,
+      "goal": "大きな数、ひっ算、九九、長さや形を学ぼう。",
+      "recommended": [
+        "g2-053keta",
+        "g2-02tasizan",
+        "g2-11kakezan1"
+      ],
+      "moduleIds": [
+        "lab-place",
+        "lab-column",
+        "lab-clock"
+      ],
+      "gap": "既存17ページと、新しい図解・練習教材3種類を収録。学校の学習順に合わせて選ぼう。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 3,
+      "goal": "わり算、かけ算、筆算、小数・分数、重さや図形、表やグラフを学ぼう。",
+      "recommended": [
+        "g3-01kuku",
+        "g3-03warizan",
+        "g3-04tashizan"
+      ],
+      "moduleIds": [
+        "lab-column",
+        "lab-numberline",
+        "lab-clock",
+        "lab-graphs"
+      ],
+      "gap": "既存7ページに、数・計算・重さ・図形などの新しい補助教材9種類を追加。そろばんは数の読み方が中心です。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 4,
+      "goal": "大きな数、小数、わり算の筆算、角や面積を学ぼう。",
+      "recommended": [
+        "g4-03warizan",
+        "g4-04kaku",
+        "g4-11menseki"
+      ],
+      "moduleIds": [
+        "lab-angle",
+        "lab-area",
+        "lab-numberline",
+        "lab-net",
+        "lab-graphs"
+      ],
+      "gap": "既存14ページと、新しい図解・練習教材3種類を収録。学校の学習順に合わせて選ぼう。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 5,
+      "goal": "小数・分数の計算、体積、図形の面積や割合を学ぼう。",
+      "recommended": [
+        "g5-10bunsu",
+        "g5-13menseki",
+        "g5-14wariai"
+      ],
+      "moduleIds": [
+        "lab-fractions",
+        "lab-ratio",
+        "lab-volume",
+        "lab-net",
+        "lab-relation"
+      ],
+      "gap": "既存20ページと、新しい図解・練習教材3種類を収録。学校の学習順に合わせて選ぼう。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "grade": 6,
+      "goal": "分数の計算、比や比例、対称な図形、面積・体積を学ぼう。",
+      "recommended": [
+        "g6-03bunsukakezan",
+        "g6-05hi",
+        "g6-11hirei"
+      ],
+      "moduleIds": [
+        "lab-fractions",
+        "lab-ratio",
+        "lab-volume",
+        "lab-relation",
+        "lab-net"
+      ],
+      "gap": "既存14ページと、新しい図解・練習教材3種類を収録。学校の学習順に合わせて選ぼう。",
+      "alignmentStatus": "recommended",
+      "sourceRef": "mext-2017-math",
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "supplementReference": {
+    "title": "小学校学習指導要領（平成29年告示）解説 算数編",
+    "url": "https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=18",
+    "pages": "12–13（図1）",
+    "checkedAt": "2026-12-09",
+    "scope": "1年・3年の領域構成を参照し、部分的な補助教材を新規制作。個別問題・指導順の教員レビュー未実施。"
+  },
+  "supplementalUnits": [
+    {
+      "id": "count",
+      "grade": 1,
+      "title": "10までの かずを かぞえよう",
+      "preview": "● ● ● ●",
+      "goal": "ものを一つずつ数え、数と個数をつなげる。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#count",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "order",
+      "grade": 1,
+      "title": "なんばんめ？",
+      "preview": "● ● ★ ● ●",
+      "goal": "左・右から数えた順番を考える。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#order",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "make-ten",
+      "grade": 1,
+      "title": "10の まとまりを つくろう",
+      "preview": "7 ＋ □ ＝ 10",
+      "goal": "10になる数の組み合わせを見つける。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#make-ten",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "first-add",
+      "grade": 1,
+      "title": "あわせて いくつ？",
+      "preview": "3 ＋ 2",
+      "goal": "合わせる場面と足し算をつなげる。",
+      "domain": "A(2)",
+      "path": "addition",
+      "url": "./foundation/#first-add",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "first-sub",
+      "grade": 1,
+      "title": "のこりは いくつ？",
+      "preview": "8 − 3",
+      "goal": "取り去る場面と引き算をつなげる。",
+      "domain": "A(2)",
+      "path": "addition",
+      "url": "./foundation/#first-sub",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "compare-length",
+      "grade": 1,
+      "title": "どちらが ながい？",
+      "preview": "▰▰▰　▰▰",
+      "goal": "端をそろえ、同じ単位で長さを比べる。",
+      "domain": "C(1)",
+      "path": "measure",
+      "url": "./foundation/#compare-length",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "large-number",
+      "grade": 3,
+      "title": "万の位を読み取ろう",
+      "preview": "2万 3000",
+      "goal": "万・千・百・十・一のまとまりを読む。",
+      "domain": "A(1)",
+      "path": "numbers",
+      "url": "./foundation/#large-number",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "multiply",
+      "grade": 3,
+      "title": "大きな数のかけ算",
+      "preview": "23 × 4",
+      "goal": "十の位と一の位などに分けて積を求める。",
+      "domain": "A(3)",
+      "path": "multiplication",
+      "url": "./foundation/#multiply",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "decimal",
+      "grade": 3,
+      "title": "小数のしくみと計算",
+      "preview": "1.2 ＋ 0.4",
+      "goal": "0.1を単位に小数の足し算・引き算を考える。",
+      "domain": "A(5)",
+      "path": "decimals",
+      "url": "./foundation/#decimal",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "fraction",
+      "grade": 3,
+      "title": "分数のしくみと計算",
+      "preview": "2/5 ＋ 1/5",
+      "goal": "同じ分母の分数を単位分数の個数で考える。",
+      "domain": "A(6)",
+      "path": "fractions",
+      "url": "./foundation/#fraction",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "unknown",
+      "grade": 3,
+      "title": "□を使った式",
+      "preview": "□ ＋ 18 ＝ 43",
+      "goal": "式の関係を使って未知の数を求める。",
+      "domain": "A(7)",
+      "path": "thinking",
+      "url": "./foundation/#unknown",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "abacus",
+      "grade": 3,
+      "title": "そろばんで数を表そう",
+      "preview": "五珠 ＋ 一珠",
+      "goal": "五珠と一珠の組み合わせから数を読む。",
+      "domain": "A(8)",
+      "path": "numbers",
+      "url": "./foundation/#abacus",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "triangle",
+      "grade": 3,
+      "title": "三角形のなかま",
+      "preview": "△　△",
+      "goal": "辺の長さの関係から正三角形・二等辺三角形を考える。",
+      "domain": "B(1)",
+      "path": "shapes",
+      "url": "./foundation/#triangle",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "circle",
+      "grade": 3,
+      "title": "円の半径と直径",
+      "preview": "○ ──",
+      "goal": "中心から円周までの長さと直径の関係を考える。",
+      "domain": "B(1)",
+      "path": "shapes",
+      "url": "./foundation/#circle",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "mass",
+      "grade": 3,
+      "title": "重さの単位を考えよう",
+      "preview": "1kg ＝ 1000g",
+      "goal": "gとkgの関係を使って換算・比較する。",
+      "domain": "C(1)",
+      "path": "measure",
+      "url": "./foundation/#mass",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "capacity",
+      "grade": 2,
+      "title": "水のかさをくらべよう",
+      "preview": "1L＝1000mL",
+      "goal": "L・dL・mLの関係を使って量を表そう。",
+      "domain": "C 量と測定",
+      "path": "measure",
+      "url": "./foundation/#capacity",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "time-gap",
+      "grade": 2,
+      "title": "時こくと時間を考えよう",
+      "preview": "9:15 → 10:00",
+      "goal": "2つの時こくの間に何分あるか考えよう。",
+      "domain": "C 量と測定",
+      "path": "clock",
+      "url": "./foundation/#time-gap",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "groups",
+      "grade": 2,
+      "title": "かけ算を場面で考えよう",
+      "preview": "●●● × 4",
+      "goal": "同じ数のまとまりがいくつあるか、式で表そう。",
+      "domain": "A 数と計算",
+      "path": "multiplication",
+      "url": "./foundation/#groups",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "mixed-fraction",
+      "grade": 4,
+      "title": "分数のたし算・ひき算",
+      "preview": "5/4 − 2/4",
+      "goal": "同じ分母の分数を、1をこえる場合も計算しよう。",
+      "domain": "A 数と計算",
+      "path": "fractions",
+      "url": "./foundation/#mixed-fraction",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "rounding",
+      "grade": 4,
+      "title": "およその数を求めよう",
+      "preview": "374 → 約400",
+      "goal": "数直線で最も近い十・百・千のまとまりを考えよう。",
+      "domain": "A 数と計算",
+      "path": "numbers",
+      "url": "./foundation/#rounding",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "quadrilateral",
+      "grade": 4,
+      "title": "四角形のなかまを見分けよう",
+      "preview": "◇ ▱ ▭",
+      "goal": "平行な辺・等しい辺・直角に着目して図形を見分けよう。",
+      "domain": "B 図形",
+      "path": "shapes",
+      "url": "./foundation/#quadrilateral",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "unit-rate",
+      "grade": 5,
+      "title": "単位量あたりの大きさ",
+      "preview": "360円 ÷ 4個",
+      "goal": "1個あたりの値段を求めて比べる土台をつくろう。",
+      "domain": "C 変化と関係",
+      "path": "ratio",
+      "url": "./foundation/#unit-rate",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "triangle-area",
+      "grade": 5,
+      "title": "三角形と平行四辺形の面積",
+      "preview": "底辺 × 高さ ÷ 2",
+      "goal": "底辺と高さの関係から面積を求めよう。",
+      "domain": "B 図形",
+      "path": "area",
+      "url": "./foundation/#triangle-area",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "common-number",
+      "grade": 5,
+      "title": "公倍数・公約数を求めよう",
+      "preview": "6 と 8 → 24",
+      "goal": "2つの数の最小公倍数・最大公約数を考えよう。",
+      "domain": "A 数と計算",
+      "path": "numbers",
+      "url": "./foundation/#common-number",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "ratio-share",
+      "grade": 6,
+      "title": "比を使って分けよう",
+      "preview": "2 : 3",
+      "goal": "全体を比に合わせて分ける方法を考えよう。",
+      "domain": "C 変化と関係",
+      "path": "ratio",
+      "url": "./foundation/#ratio-share",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "circle-area",
+      "grade": 6,
+      "title": "円の面積を求めよう",
+      "preview": "半径 × 半径 × 3.14",
+      "goal": "半径を使って円の面積を求めよう。",
+      "domain": "B 図形",
+      "path": "area",
+      "url": "./foundation/#circle-area",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    },
+    {
+      "id": "median",
+      "grade": 6,
+      "title": "データの中央値を求めよう",
+      "preview": "3・5・7・9・12",
+      "goal": "データを小さい順に並べ、中央の値を考えよう。",
+      "domain": "D データの活用",
+      "path": "data",
+      "url": "./foundation/#median",
+      "alignmentStatus": "recommended",
+      "questionCount": 10,
+      "source": "original",
+      "status": "draft"
+    }
+  ],
+  "specialistApps": [
+    {
+      "id": "keisan-no-hoshi",
+      "name": "けいさんのほし",
+      "purpose": "九九や四則計算をゲーム感覚で繰り返し練習する",
+      "preview": "7 × 8",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "repo": "manabitane/keisan-no-hoshi",
+      "sourcePath": "README.md",
+      "url": "https://manabitane.jp/math-planet/",
+      "urlStatus": "repository-documented",
+      "liveStatus": "unverified",
+      "childVisible": false,
+      "note": "公開先はREADME記載。各モードの学年対応・本番アクセスは未確認。",
+      "checkedAt": "2026-12-09",
+      "alignmentStatus": "recommended",
+      "recordSharing": "none",
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "katachi-no-hoshi",
+      "name": "カタチのほし",
+      "purpose": "図形の回転・対称・展開図・空間認識を操作して学ぶ",
+      "preview": "△ → ◇",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "repo": "Kou-no1/katachi-no-hoshi",
+      "sourcePath": "README.md",
+      "url": "https://manabitane.jp/katachi-no-hoshi/",
+      "urlStatus": "repository-documented",
+      "liveStatus": "unverified",
+      "childVisible": false,
+      "note": "公開先はREADME記載。小学生向けの学習入口はあるが、全学年の本番対応は未確認。",
+      "checkedAt": "2026-12-09",
+      "alignmentStatus": "recommended",
+      "recordSharing": "none",
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "kazu-no-tane",
+      "name": "かずのたね",
+      "purpose": "就学前の親子向け。具体物を数えて数量の基礎を育てる",
+      "preview": "● ● ●",
+      "grades": [
+        1
+      ],
+      "repo": "Kou-no1/kazu-no-tane",
+      "sourcePath": "README.md",
+      "url": null,
+      "urlStatus": "candidate-only",
+      "liveStatus": "unverified",
+      "childVisible": false,
+      "note": "READMEでは候補URLを未公開・未確認と記載。児童向け外部リンクは設定しない。",
+      "checkedAt": "2026-12-09",
+      "alignmentStatus": "recommended",
+      "recordSharing": "none",
+      "publicationApproval": "pending"
+    }
+  ],
+  "storyPractice": {
+    "url": "./story/",
+    "families": [
+      {
+        "id": "join",
+        "grade": 1,
+        "title": "あわせて いくつ",
+        "preview": "3＋4",
+        "related": "../foundation/#first-add"
+      },
+      {
+        "id": "take",
+        "grade": 1,
+        "title": "のこりは いくつ",
+        "preview": "9−3",
+        "related": "../foundation/#first-sub"
+      },
+      {
+        "id": "compare",
+        "grade": 1,
+        "title": "ちがいは いくつ",
+        "preview": "8−5",
+        "related": "../foundation/#count"
+      },
+      {
+        "id": "groups",
+        "grade": 2,
+        "title": "同じ数ずつのまとまり",
+        "preview": "4×6",
+        "related": "../foundation/#groups"
+      },
+      {
+        "id": "shopping",
+        "grade": 2,
+        "title": "買い物のおつり",
+        "preview": "100−30−20",
+        "related": "../lab/#column"
+      },
+      {
+        "id": "duration",
+        "grade": 2,
+        "title": "何分かかったかな",
+        "preview": "9:20 → 10:05",
+        "related": "../foundation/#time-gap"
+      },
+      {
+        "id": "sharing",
+        "grade": 3,
+        "title": "同じ数ずつ分ける",
+        "preview": "36÷4",
+        "related": "../#path-multiplication"
+      },
+      {
+        "id": "remainder",
+        "grade": 3,
+        "title": "あまりも入れる",
+        "preview": "25÷4 → 7箱",
+        "related": "../review/?grade=3&topic=division"
+      },
+      {
+        "id": "decimal-length",
+        "grade": 3,
+        "title": "長さをつなぐ",
+        "preview": "1.2＋2.4",
+        "related": "../foundation/#decimal"
+      },
+      {
+        "id": "rectangle",
+        "grade": 4,
+        "title": "花だんの広さ",
+        "preview": "8×6",
+        "related": "../lab/#area"
+      },
+      {
+        "id": "seat-groups",
+        "grade": 4,
+        "title": "班に分ける",
+        "preview": "156÷12",
+        "related": "../review/?grade=4&topic=longdiv"
+      },
+      {
+        "id": "fraction-left",
+        "grade": 4,
+        "title": "分数で残りを考える",
+        "preview": "1−3/8",
+        "related": "../foundation/#mixed-fraction"
+      },
+      {
+        "id": "unit-price",
+        "grade": 5,
+        "title": "1個あたりで比べる",
+        "preview": "360÷4",
+        "related": "../foundation/#unit-rate"
+      },
+      {
+        "id": "discount",
+        "grade": 5,
+        "title": "値引き後の値段",
+        "preview": "800×0.75",
+        "related": "../lab/#ratio"
+      },
+      {
+        "id": "box",
+        "grade": 5,
+        "title": "箱に入る立方体",
+        "preview": "4×5×6",
+        "related": "../lab/#volume"
+      },
+      {
+        "id": "ratio",
+        "grade": 6,
+        "title": "比に合わせて分ける",
+        "preview": "40÷5×2",
+        "related": "../foundation/#ratio-share"
+      },
+      {
+        "id": "scale",
+        "grade": 6,
+        "title": "縮尺から実際の長さ",
+        "preview": "3×1000",
+        "related": "../#path-ratio"
+      },
+      {
+        "id": "work",
+        "grade": 6,
+        "title": "反比例する時間",
+        "preview": "24÷6",
+        "related": "../lab/#relation"
+      }
+    ],
+    "levels": [
+      "basic",
+      "challenge"
+    ],
+    "variantsPerFamilyPerLevel": 10,
+    "generatedConditions": 360,
+    "status": "draft",
+    "alignmentStatus": "recommended"
+  },
+  "admissions": {
+    "status": "draft",
+    "alignmentStatus": "recommended",
+    "technique": {
+      "url": "./admissions/#technique",
+      "topics": [
+        {
+          "id": "sumdiff",
+          "title": "合計と差（和差算）",
+          "preview": "A ━━━━━━ / B ━━━━",
+          "grades": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "tool": "線分図",
+          "desc": "同じ部分と差の部分を自分で描く"
+        },
+        {
+          "id": "ratio",
+          "title": "比で分ける",
+          "preview": "A 2：B 3",
+          "grades": [
+            5,
+            6
+          ],
+          "tool": "線分図",
+          "desc": "比に対応する等しい長さを作る"
+        },
+        {
+          "id": "times",
+          "title": "何倍と合計（倍数算）",
+          "preview": "A 3倍：B 1倍",
+          "grades": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "tool": "線分図",
+          "desc": "1つ分の長さをそろえて倍を表す"
+        },
+        {
+          "id": "crane",
+          "title": "つるかめ算の面積図",
+          "preview": "▥ ＋ ▥",
+          "grades": [
+            4,
+            5,
+            6
+          ],
+          "tool": "面積図",
+          "desc": "全体の匹数と足の数を長方形で表す"
+        },
+        {
+          "id": "travel",
+          "title": "速さのダイヤグラム",
+          "preview": "↗ × ↘",
+          "grades": [
+            5,
+            6
+          ],
+          "tool": "ダイヤグラム",
+          "desc": "時間と位置のグラフに2人の動きを描く"
+        },
+        {
+          "id": "cases",
+          "title": "場合の数の樹形図",
+          "preview": "枝 → 枝 → 枝",
+          "grades": [
+            4,
+            5,
+            6
+          ],
+          "tool": "樹形図",
+          "desc": "選択肢を枝にして、重複や抜けを防ぐ"
+        },
+        {
+          "id": "venn",
+          "title": "ベン図をつくる",
+          "preview": "A ○∩○ B",
+          "grades": [
+            4,
+            5,
+            6
+          ],
+          "tool": "ベン図",
+          "desc": "重なる部分と重ならない部分に人数を入れる"
+        },
+        {
+          "id": "reverse-line",
+          "title": "二重数直線をつくる",
+          "preview": "量と割合をそろえる",
+          "grades": [
+            5,
+            6
+          ],
+          "tool": "数直線",
+          "desc": "1の位置と分かっている量の位置を設定して全体を逆算"
+        }
+      ],
+      "conditions": 240
+    },
+    "exam": {
+      "url": "./admissions/#exam",
+      "topics": [
+        {
+          "id": "sumdiff",
+          "title": "和差算",
+          "preview": "合計と差",
+          "tool": "線分図"
+        },
+        {
+          "id": "ratio",
+          "title": "比・比例配分",
+          "preview": "2：3",
+          "tool": "線分図"
+        },
+        {
+          "id": "times",
+          "title": "倍数算",
+          "preview": "3倍と合計",
+          "tool": "線分図"
+        },
+        {
+          "id": "crane",
+          "title": "つるかめ算",
+          "preview": "2本・4本の足",
+          "tool": "面積図・差"
+        },
+        {
+          "id": "travel",
+          "title": "旅人算",
+          "preview": "→　←",
+          "tool": "速さと時間"
+        },
+        {
+          "id": "work",
+          "title": "仕事算",
+          "preview": "1日分の仕事",
+          "tool": "最小公倍数"
+        },
+        {
+          "id": "sequence",
+          "title": "規則性",
+          "preview": "3, 7, 11, …",
+          "tool": "表・数列"
+        },
+        {
+          "id": "cases",
+          "title": "場合の数",
+          "preview": "3×4×2",
+          "tool": "樹形図・積"
+        },
+        {
+          "id": "salt",
+          "title": "食塩水の濃度",
+          "preview": "200g × 8%",
+          "tool": "割合・保存量"
+        },
+        {
+          "id": "passage",
+          "title": "通過算",
+          "preview": "列車の長さ＋橋の長さ",
+          "tool": "距離・速さ・時間"
+        },
+        {
+          "id": "age",
+          "title": "年齢算",
+          "preview": "年齢差は一定",
+          "tool": "線分図・表"
+        },
+        {
+          "id": "equivalent",
+          "title": "相当算",
+          "preview": "残りは全体の何分のいくつ",
+          "tool": "割合・逆算"
+        },
+        {
+          "id": "similarity",
+          "title": "相似と長さ・面積",
+          "preview": "△ → △",
+          "tool": "相似・平行線"
+        },
+        {
+          "id": "area-ratio",
+          "title": "三角形の面積比",
+          "preview": "△ 2：3",
+          "tool": "共通の高さ"
+        },
+        {
+          "id": "auxiliary",
+          "title": "補助線で求める面積",
+          "preview": "L字形を分ける",
+          "tool": "長方形への分割"
+        },
+        {
+          "id": "divisors",
+          "title": "約数の個数・公約数",
+          "preview": "2×2×3×5",
+          "tool": "素因数分解"
+        },
+        {
+          "id": "remainders",
+          "title": "余りと周期",
+          "preview": "□÷4 余り2",
+          "tool": "周期・最小公倍数"
+        },
+        {
+          "id": "painted-cube",
+          "title": "色を塗った立方体",
+          "preview": "立体→小立方体",
+          "tool": "面・辺・頂点"
+        },
+        {
+          "id": "ordering",
+          "title": "論理的推理・順序",
+          "preview": "A→□→C",
+          "tool": "条件整理"
+        },
+        {
+          "id": "venn",
+          "title": "集合と重なり",
+          "preview": "○∩○",
+          "tool": "ベン図"
+        },
+        {
+          "id": "reverse-line",
+          "title": "数直線で割合を逆算",
+          "preview": "0 ━●━ 1",
+          "tool": "二重数直線"
+        },
+        {
+          "id": "sliding-area",
+          "title": "図形の移動と重なり",
+          "preview": "▭ → ▭",
+          "tool": "共通部分・面積"
+        },
+        {
+          "id": "rotation-path",
+          "title": "回転する点の道のり",
+          "preview": "● ↻",
+          "tool": "円・中心角"
+        },
+        {
+          "id": "prism-cut",
+          "title": "立体の切断と体積",
+          "preview": "直方体 → 三角柱",
+          "tool": "断面・底面積"
+        },
+        {
+          "id": "water-level",
+          "title": "水そうの水位変化",
+          "preview": "水位 ↑",
+          "tool": "体積保存・底面積"
+        },
+        {
+          "id": "stream",
+          "title": "流水算",
+          "preview": "船の速さ ± 流れ",
+          "tool": "速さ・和差算"
+        },
+        {
+          "id": "clock-angle",
+          "title": "時計算",
+          "preview": "長針6°・短針0.5°",
+          "tool": "角度・相対速度"
+        },
+        {
+          "id": "newton",
+          "title": "ニュートン算",
+          "preview": "増える量と減る量",
+          "tool": "差・仕事算"
+        },
+        {
+          "id": "profit",
+          "title": "損益算",
+          "preview": "原価 → 定価 → 売価",
+          "tool": "割合・逆算"
+        },
+        {
+          "id": "salt-mix",
+          "title": "食塩水の混合・濃縮",
+          "preview": "食塩の量を保つ",
+          "tool": "割合・質量保存"
+        },
+        {
+          "id": "multiple-count",
+          "title": "倍数の個数と重なり",
+          "preview": "共通の倍数を一度だけ",
+          "tool": "最小公倍数・集合"
+        },
+        {
+          "id": "grouped-sequence",
+          "title": "群数列と積み上げ",
+          "preview": "1｜1,2｜1,2,3…",
+          "tool": "三角数・累計・逆算"
+        },
+        {
+          "id": "lattice-path",
+          "title": "格子の最短経路",
+          "preview": "→ ↑　経由・通行不可",
+          "tool": "場合の数・表"
+        },
+        {
+          "id": "similarity-area",
+          "title": "相似の面積比・逆算",
+          "preview": "長さ比 p:q → 面積比 p²:q²",
+          "tool": "相似・面積差"
+        },
+        {
+          "id": "trapezoid-cross",
+          "title": "台形の対角線と面積比",
+          "preview": "4つの三角形を比較",
+          "tool": "相似・共通の高さ"
+        },
+        {
+          "id": "tunnel-volume",
+          "title": "立体の交差する穴と体積",
+          "preview": "2方向の穴・重複",
+          "tool": "体積・重なり・逆算"
+        }
+      ],
+      "conditions": 1080,
+      "levels": [
+        "basic",
+        "standard",
+        "advanced"
+      ],
+      "solutionBook": "./admissions/answers.html",
+      "explanationCoverage": {
+        "answer": 1080,
+        "steps": 1080,
+        "alternativeOrViewpoint": 1080,
+        "verification": 1080,
+        "diagramTopics": 21,
+        "reviewStatus": "teacher-review-pending",
+        "tableTopics": 8
+      }
+    },
+    "science": {
+      "url": "./admissions/#science",
+      "sets": [
+        {
+          "id": "lever",
+          "title": "てこの実験から規則を見つける",
+          "domain": "物理・数量関係",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
+        },
+        {
+          "id": "solubility",
+          "title": "水温と溶ける量を読み取る",
+          "domain": "化学・実験条件",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "chemistry"
+        },
+        {
+          "id": "cooling",
+          "title": "保温方法を比べて提案する",
+          "domain": "熱・データ比較",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
+        },
+        {
+          "id": "plant",
+          "title": "植物の成長を公平に調べる",
+          "domain": "生物・条件制御",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "biology"
+        },
+        {
+          "id": "electric",
+          "title": "消費電力と利用時間を考える",
+          "domain": "電気・数量モデル",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
+        },
+        {
+          "id": "rain",
+          "title": "雨水タンクの使い方を計画する",
+          "domain": "算数・環境・資料活用",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "environment"
+        },
+        {
+          "id": "pendulum",
+          "title": "振り子の長さと周期",
+          "domain": "物理・実験と比例でない関係",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "bar",
+          "category": "physics"
+        },
+        {
+          "id": "shadow",
+          "title": "太陽の高さと影の長さ",
+          "domain": "地学・時系列のグラフ",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "line",
+          "category": "earth"
+        },
+        {
+          "id": "sediment",
+          "title": "流水の速さと粒の移動",
+          "domain": "地学・流水・実験条件",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "bar",
+          "category": "earth"
+        },
+        {
+          "id": "germination",
+          "title": "発芽の条件を比較する",
+          "domain": "生物・条件制御・割合",
+          "questionCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "bar",
+          "category": "biology"
+        },
+        {
+          "id": "solar-plan",
+          "title": "太陽光発電と教室の電気利用",
+          "domain": "電気・環境・複数資料",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "environment"
+        },
+        {
+          "id": "water-filter",
+          "title": "水をこす装置の性能を比べる",
+          "domain": "化学・数量比較・複数資料",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "chemistry"
+        },
+        {
+          "id": "electromagnet",
+          "title": "電磁石の強さと条件を調べる",
+          "domain": "物理・条件制御・複数資料",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "category": "physics"
+        },
+        {
+          "id": "buoyancy",
+          "title": "水に浮く物体と沈む物体",
+          "domain": "物理・浮力・密度",
+          "category": "physics",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "dew-point",
+          "title": "空気中の水と結露",
+          "domain": "地学・気象・条件比較",
+          "category": "earth",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "crystal-recovery",
+          "title": "溶けた物質を取り出す計画",
+          "domain": "化学・溶解・質量保存",
+          "category": "chemistry",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending",
+          "chart": "line"
+        },
+        {
+          "id": "transpiration",
+          "title": "葉のどの面から水が失われるか",
+          "domain": "生物・蒸散・反復測定",
+          "category": "biology",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "strata",
+          "title": "地層の位置を2地点で比べる",
+          "domain": "地学・地層・標高",
+          "category": "earth",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "spring-scale",
+          "title": "ばねの測定から未知の重さを調べる",
+          "domain": "物理・比例・測定の限界",
+          "category": "physics",
+          "questionCount": 4,
+          "materialCount": 2,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "insect-survey",
+          "title": "校庭の昆虫観察を公平に比べる",
+          "domain": "生物・観察・割合・比較条件",
+          "category": "biology",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "school-shade-plan",
+          "title": "校庭の地面の温度を下げる計画",
+          "domain": "数理・環境・熱・条件の比較",
+          "category": "environment",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "pulley-work",
+          "title": "かっ車の仕組みと仕事の量を比べる",
+          "domain": "物理・力と距離・条件選択",
+          "category": "physics",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "gas-yield",
+          "title": "発生する気体の量と実験条件",
+          "domain": "化学・反応する量・反復測定",
+          "category": "chemistry",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "pollination-fruit",
+          "title": "花粉と実のでき方を調べる",
+          "domain": "生物・受粉・割合・対照実験",
+          "category": "biology",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "river-rain-lag",
+          "title": "雨がやんだ後の川の水位を読み取る",
+          "domain": "地学・気象・時系列・観測の限界",
+          "category": "earth",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        },
+        {
+          "id": "lunch-waste",
+          "title": "給食の食べ残しを減らす計画を評価する",
+          "domain": "数理・環境・単位量・公平な比較",
+          "category": "environment",
+          "questionCount": 4,
+          "materialCount": 3,
+          "dataStatus": "original-simulated",
+          "reviewStatus": "teacher-review-pending"
+        }
+      ],
+      "reference": "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/secondary_school/about",
+      "referenceCheckedAt": "2026-12-09",
+      "officialResources": [
+        {
+          "id": "koishikawa",
+          "name": "東京都立小石川中等教育学校",
+          "url": "https://www.metro.ed.jp/koishikawa-s/guide/test.html",
+          "coverage": "令和5〜8年度",
+          "type": "適性検査Ⅰ・Ⅱ・Ⅲ、出題方針、解答用紙、解答例",
+          "checkedAt": "2026-12-09",
+          "source": "official-school",
+          "rights": "link-only",
+          "downloaded": false
+        },
+        {
+          "id": "oshukan",
+          "name": "東京都立桜修館中等教育学校",
+          "url": "https://www.metro.ed.jp/oshukan-s/guide/test.html",
+          "coverage": "令和5〜8年度",
+          "type": "適性検査Ⅰ・Ⅱ等、出題方針、解答例",
+          "checkedAt": "2026-12-09",
+          "source": "official-school",
+          "rights": "link-only",
+          "downloaded": false
+        },
+        {
+          "id": "minamitama",
+          "name": "東京都立南多摩中等教育学校",
+          "url": "https://www.metro.ed.jp/minamitama-s/guide/test.html",
+          "coverage": "令和4〜8年度",
+          "type": "適性検査Ⅰ・Ⅱ、出題方針、解答用紙、解答例",
+          "checkedAt": "2026-12-09",
+          "source": "official-school",
+          "rights": "link-only",
+          "downloaded": false
+        }
+      ],
+      "solutionBook": "./admissions/answers.html?mode=science",
+      "writtenAnswerNotes": 26,
+      "multiSourceSets": 16,
+      "categories": [
+        {
+          "id": "physics",
+          "label": "物理・電気・力"
+        },
+        {
+          "id": "chemistry",
+          "label": "化学・物質"
+        },
+        {
+          "id": "biology",
+          "label": "生物・植物"
+        },
+        {
+          "id": "earth",
+          "label": "地学・気象"
+        },
+        {
+          "id": "environment",
+          "label": "数理・環境"
+        }
+      ]
+    },
+    "normReferenced": false,
+    "challenge": {
+      "url": "./admissions/challenge.html",
+      "mixedTopics": 36,
+      "mixedConditions": 1080,
+      "originalCompoundQuestions": 18,
+      "counts": {
+        "mixed": [
+          10,
+          15
+        ],
+        "compound": [
+          6,
+          12,
+          18
+        ]
+      },
+      "answers": "all",
+      "normReferenced": false,
+      "reviewStatus": "teacher-review-pending",
+      "compoundBook": "./admissions/compound-book.html"
+    },
+    "studyPlan": {
+      "url": "./admissions/plan.html",
+      "storageKey": "math-portal:v1:admissions-progress",
+      "optIn": true,
+      "stores": "latest-category-only",
+      "mathTopics": 36,
+      "techniques": 8,
+      "scienceSets": 26,
+      "compoundQuestions": 18,
+      "sessionOptions": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "minutes": [
+        15,
+        25,
+        40
+      ],
+      "records": [
+        "math",
+        "technique",
+        "science",
+        "compound"
+      ],
+      "normReferenced": false,
+      "status": "draft"
+    },
+    "mock": {
+      "url": "./admissions/mock.html",
+      "book": "./admissions/mock-book.html",
+      "version": "A1",
+      "forms": 30,
+      "questionsPerForm": 15,
+      "reusedDistinctConditions": 450,
+      "groups": 5,
+      "perGroup": 3,
+      "levelsPerForm": {
+        "basic": 5,
+        "standard": 5,
+        "advanced": 5
+      },
+      "minutes": [
+        20,
+        30,
+        45
+      ],
+      "automaticSubmission": true,
+      "hints": false,
+      "normReferenced": false,
+      "reviewStatus": "teacher-review-pending",
+      "record": "opt-in existing admissions outcome categories only"
+    },
+    "focusReview": {
+      "url": "./admissions/challenge.html?mode=focus",
+      "strategies": [
+        "retry",
+        "variant",
+        "manual"
+      ],
+      "counts": [
+        5,
+        10
+      ],
+      "variants": "same-topic-level, exclude enabled recorded prompts and previous result or timed form prompts",
+      "recording": "existing opt-in key only",
+      "status": "draft"
+    },
+    "parentReport": {
+      "url": "./admissions/report.html",
+      "source": "current opted-in latest outcome records only",
+      "print": true,
+      "history": false,
+      "normReferenced": false,
+      "status": "draft"
+    },
+    "scienceExam": {
+      "url": "./admissions/science-exam.html",
+      "book": "./admissions/science-exam-book.html",
+      "version": "B1",
+      "forms": 6,
+      "casesPerForm": 3,
+      "reusedDistinctCases": 18,
+      "subquestions": 63,
+      "numeric": 45,
+      "written": 18,
+      "multiSourceCases": 9,
+      "minutes": [
+        20,
+        30,
+        45
+      ],
+      "automaticSubmission": true,
+      "hints": false,
+      "assessment": {
+        "numeric": "exact-numeric",
+        "written": "explicit-self-check",
+        "combinedScore": false
+      },
+      "record": "session-only, no existing science record update",
+      "normReferenced": false,
+      "reviewStatus": "teacher-review-pending"
+    },
+    "learningPacks": {
+      "version": "P1",
+      "url": "./admissions/learning-pack.html",
+      "packs": [
+        {
+          "id": "diagram",
+          "units": 8,
+          "questions": 24
+        },
+        {
+          "id": "special",
+          "units": 5,
+          "questions": 15
+        },
+        {
+          "id": "science",
+          "units": 5,
+          "questions": 20
+        }
+      ],
+      "parts": [
+        "questions",
+        "hints",
+        "solutions",
+        "guide"
+      ],
+      "originalSource": "existing-original-problems",
+      "recording": "none",
+      "publication": "draft",
+      "reviewStatus": "teacher-review-pending",
+      "sales": "not-approved",
+      "paperLookup": {
+        "url": "./admissions/paper.html",
+        "unitIds": 18,
+        "itemIds": 59,
+        "qr": "local-v5-L-preview",
+        "productionUrlApproved": false,
+        "sales": "not-approved",
+        "privacy": "no-recording"
+      },
+      "edition": "P1.1",
+      "hints": {
+        "items": 59,
+        "steps": 118,
+        "separate": true
+      },
+      "visualTopics": 5,
+      "observationGuides": 18,
+      "transfer": {
+        "version": "T1",
+        "url": "./admissions/transfer.html",
+        "pairs": 18,
+        "tasks": 36,
+        "numeric": 36,
+        "written": 10,
+        "original": "fixed-new-contexts",
+        "recording": "none",
+        "reviewStatus": "teacher-review-pending",
+        "transferValidated": false
+      }
+    },
+    "strategy": {
+      "version": "R1",
+      "url": "./admissions/strategy.html",
+      "topics": [
+        "sumdiff",
+        "multiple-count",
+        "grouped-sequence",
+        "lattice-path",
+        "similarity-area",
+        "trapezoid-cross",
+        "tunnel-volume",
+        "auxiliary"
+      ],
+      "conditions": 72,
+      "source": "existing-1080-conditions",
+      "multipleMethods": true,
+      "auxiliaryLines": [
+        "vertical",
+        "horizontal",
+        "complete",
+        "diagonal"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
+    },
+    "geometryBuilder": {
+      "version": "G1",
+      "url": "./admissions/geometry-builder.html",
+      "topics": [
+        "l-three",
+        "same-height",
+        "parallel-bands",
+        "trapezoid-diagonals"
+      ],
+      "conditions": 80,
+      "numericFields": 300,
+      "construction": "two-endpoint-segments",
+      "ranges": [
+        "small",
+        "large"
+      ],
+      "support": [
+        "guide",
+        "independent"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
+    },
+    "solidThinking": {
+      "version": "V1",
+      "url": "./admissions/solid-thinking.html",
+      "topics": [
+        "stacks",
+        "three-views",
+        "cross-holes",
+        "sections"
+      ],
+      "conditions": 80,
+      "numericFields": 260,
+      "constructionConditions": 20,
+      "views": [
+        "iso",
+        "top",
+        "front",
+        "right"
+      ],
+      "rotationAngles": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "sectionAxes": [
+        "z",
+        "x",
+        "y"
+      ],
+      "ranges": [
+        "small",
+        "large"
+      ],
+      "support": [
+        "guide",
+        "predict"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
+    },
+    "spatialAdvanced": {
+      "version": "V2",
+      "url": "./admissions/spatial-advanced.html",
+      "cutTopics": [
+        "corner-cut",
+        "vertical-cut"
+      ],
+      "cutConditions": 40,
+      "cutNumericFields": 100,
+      "netTypes": 11,
+      "oppositeFaceConditions": 66,
+      "cornerFaceConditions": 264,
+      "conditions": 370,
+      "netSource": "existing-11-net-model",
+      "cutPlaneFamilies": [
+        "x+y+z=t",
+        "x+y=t"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "normReferenced": false
+    },
+    "geometryRoute": {
+      "version": "GR1",
+      "url": "./admissions/geometry-route.html",
+      "stages": 6,
+      "lessons": 36,
+      "goals": [
+        "all",
+        "plane",
+        "solid",
+        "entrance"
+      ],
+      "planCounts": [
+        1,
+        2,
+        3
+      ],
+      "source": "existing-modules",
+      "abilityMapping": "provisional",
+      "recording": "none",
+      "gating": false,
+      "reviewStatus": "teacher-review-pending"
+    },
+    "geometryCheck": {
+      "version": "GC1",
+      "url": "./admissions/geometry-check.html",
+      "forms": [
+        "A",
+        "B"
+      ],
+      "perForm": 12,
+      "conditions": 24,
+      "newNumericConditions": 22,
+      "reusedNetConditions": 2,
+      "groups": 6,
+      "modes": {
+        "all": 12,
+        "plane": 7,
+        "solid": 5
+      },
+      "recording": "none",
+      "normReferenced": false,
+      "equated": false,
+      "reviewStatus": "teacher-review-pending"
+    },
+    "geometryPractice": {
+      "version": "GP1",
+      "url": "./admissions/geometry-check.html#gc-practice",
+      "topics": 12,
+      "levels": 3,
+      "perLevel": 2,
+      "conditions": 72,
+      "newNumericConditions": 66,
+      "reusedNetConditions": 6,
+      "paperParts": [
+        "questions",
+        "answers"
+      ],
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "shapeStart": {
+      "version": "SF2",
+      "url": "./ability/shape-start.html",
+      "topics": 8,
+      "levels": 2,
+      "perLevel": 8,
+      "conditions": 128,
+      "originalConditions": 64,
+      "addedConditions": 64,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "shapeWorkshop": {
+      "version": "SW1",
+      "url": "./ability/shape-workshop.html",
+      "topics": 3,
+      "levels": 2,
+      "perLevel": 8,
+      "conditions": 48,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "shapePuzzle": {
+      "version": "SP3",
+      "url": "./ability/shape-puzzle.html",
+      "topics": 5,
+      "levels": 2,
+      "perLevel": 4,
+      "conditions": 40,
+      "originalConditions": 24,
+      "tangramConditions": 8,
+      "figureConditions": 8,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "tangramStudio": {
+      "version": "TS1",
+      "url": "./ability/tangram-studio.html",
+      "freeCreation": true,
+      "paperFigures": 8,
+      "reusesPuzzleConditions": true,
+      "printUnitMM": 20,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "shapePaths": {
+      "version": "SH2",
+      "url": "./ability/shape-paths.html",
+      "purposes": 8,
+      "linkSlots": 24,
+      "returnContext": true,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "recording": "none",
+      "gating": false,
+      "reviewStatus": "teacher-review-pending"
+    },
+    "directionLab": {
+      "version": "DL1",
+      "url": "./ability/direction-lab.html",
+      "topics": 2,
+      "levels": 2,
+      "perLevel": 8,
+      "conditions": 32,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "robotRoute": {
+      "version": "RR1",
+      "url": "./ability/robot-route.html",
+      "levels": 3,
+      "perLevel": 8,
+      "conditions": 24,
+      "maxCommands": 24,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "robotRoutePlus": {
+      "version": "RR2",
+      "url": "./ability/robot-route-plus.html",
+      "topics": 3,
+      "perTopic": 8,
+      "conditions": 24,
+      "newMaps": 8,
+      "reusedMaps": 16,
+      "maxExpandedCommands": 24,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "robotMaze": {
+      "version": "RM2",
+      "url": "./ability/robot-maze.html",
+      "freeCreation": true,
+      "boardSizes": [
+        4,
+        5
+      ],
+      "maxCheckpoints": 2,
+      "maxCommands": 24,
+      "layoutCode": true,
+      "paper": {
+        "parts": [
+          "questions",
+          "answers"
+        ],
+        "cellMM": 20,
+        "paperSize": "A4",
+        "monochrome": true
+      },
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "geometryLessons": {
+      "version": "GL1",
+      "url": "./guide/geometry-lessons.html",
+      "purposes": 8,
+      "contexts": 2,
+      "minutes": [
+        5,
+        10,
+        20,
+        45
+      ],
+      "planConditions": 64,
+      "newQuestionConditions": 0,
+      "print": "A4",
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "printAudit": "GP2-verified-historical"
+    },
+    "numberRoute": {
+      "version": "NR1",
+      "url": "./admissions/number-route.html",
+      "stages": 6,
+      "lessons": 35,
+      "goals": [
+        "all",
+        "number",
+        "pattern",
+        "logic"
+      ],
+      "planCounts": [
+        1,
+        2,
+        3
+      ],
+      "source": "existing-modules",
+      "abilityMapping": "provisional",
+      "recording": "none",
+      "gating": false,
+      "print": "visual-cues-and-writing-grid",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "reasoningCenter": {
+      "version": "NRX1",
+      "url": "./admissions/reasoning.html",
+      "check": {
+        "forms": 2,
+        "perForm": 12,
+        "conditions": 24
+      },
+      "lab": {
+        "topics": 4,
+        "conditionsPerTopic": 20,
+        "distinctConditionsPerTopic": 20
+      },
+      "compound": {
+        "topics": 6,
+        "conditionsPerTopic": 20,
+        "slots": 120,
+        "practiceBands": {
+          "names": [
+            "small",
+            "standard",
+            "large"
+          ],
+          "conditionsPerBand": 10,
+          "distinctConditionsPerTopic": 30,
+          "calibratedDifficulty": false
+        },
+        "hintSteps": 2
+      },
+      "print": {
+        "packs": 5,
+        "parts": [
+          "questions",
+          "hints",
+          "answers",
+          "guide"
+        ]
+      },
+      "science": {
+        "cases": 6,
+        "numeric": 18,
+        "written": 6,
+        "materials": 12
+      },
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending",
+      "review": {
+        "areas": 12,
+        "forms": 2,
+        "stages": [
+          "base",
+          "variant",
+          "transfer"
+        ],
+        "newFixedTasks": 48,
+        "reusedGeneratorVariants": 24,
+        "conditionSlots": 72,
+        "source": "session-check-or-free-choice",
+        "assessment": "first-and-latest-response-support-separated",
+        "recording": "none",
+        "masteryValidated": false,
+        "paper": {
+          "version": "NRP1",
+          "scopes": [
+            "topic",
+            "group",
+            "all"
+          ],
+          "topicPacks": 24,
+          "groupPacks": 12,
+          "completePacks": 2,
+          "questions": 72,
+          "parts": [
+            "questions",
+            "hints",
+            "answers",
+            "guide"
+          ],
+          "visualSource": "canonical-question-values",
+          "links": "development-local-exact-form-kind-stage",
+          "productionQR": "not-approved",
+          "recording": "none",
+          "publication": "draft",
+          "reviewStatus": "teacher-review-pending",
+          "edition": "NRP1.1",
+          "pagination": {
+            "questions": 2,
+            "hints": 2,
+            "answers": 2,
+            "guide": 1,
+            "perTopic": true,
+            "completeSetPages": 84,
+            "totalPagesBothSets": 168,
+            "physicalPageCheck": "pdftotext-page-marker-and-question-ids",
+            "visualReview": "pending",
+            "pathLayout": "side-by-side-diagram-and-workspace-for-base-and-variant",
+            "lastFailedAudit": {
+              "run": 48551521270,
+              "book": "A-questions",
+              "expected": 24,
+              "actual": 25,
+              "cause": "path-first-page-split"
+            }
+          },
+          "lastVerifiedPrint": {
+            "commit": "bc24bdf580d511c0f3107d051a4dc240d35dd0ce",
+            "run": 48675118069,
+            "artifact": 16469019691,
+            "physicalPages": 168,
+            "books": 8,
+            "ci": "passed",
+            "overviewImageReview": "168-page-contact-sheets-inspected",
+            "textBounds": "168-pages-within-22pt-inset",
+            "fullSizeVisualReview": "representative-only",
+            "physicalTestPrint": "pending",
+            "note": "Historical verification of pinned commit; changes after this commit require fresh review."
+          },
+          "answerPresentation": "canonical-unit-and-worked-numeric-explanation"
+        }
+      }
+    },
+    "geometryDemo": {
+      "version": "GD1",
+      "url": "./guide/geometry-demo.html",
+      "topics": 8,
+      "levels": 2,
+      "perLevel": 8,
+      "reusedConditions": 128,
+      "newQuestionConditions": 0,
+      "manualStages": 580,
+      "projectionDisplay": true,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "geometryExperiment": {
+      "version": "GE1",
+      "url": "./guide/geometry-experiment.html",
+      "topics": 3,
+      "freeCreation": true,
+      "shapeBoard": 5,
+      "cubeBoard": 3,
+      "maxStackHeight": 3,
+      "newQuestionConditions": 0,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    },
+    "areaExperiment": {
+      "version": "AE1",
+      "url": "./guide/area-experiment.html",
+      "topics": 4,
+      "stages": 4,
+      "dimensionConditions": 1110,
+      "freeCreation": true,
+      "newQuestionConditions": 0,
+      "recording": "none",
+      "reviewStatus": "teacher-review-pending"
+    }
+  },
+  "homePurpose": {
+    "version": "V3",
+    "groups": [
+      {
+        "id": "home-find",
+        "title": "単元名・内容から探す",
+        "links": []
+      },
+      {
+        "id": "home-basics",
+        "title": "基礎から学び直す",
+        "links": [
+          "./ability/",
+          "./foundation/",
+          "#map",
+          "./lab/",
+          "./review/",
+          "./story/",
+          "./progress/"
+        ]
+      },
+      {
+        "id": "home-geometry",
+        "title": "図形を強くする",
+        "links": [
+          "./admissions/geometry-route.html",
+          "./admissions/geometry-builder.html",
+          "./admissions/solid-thinking.html",
+          "./admissions/spatial-advanced.html",
+          "./admissions/geometry-check.html"
+        ]
+      },
+      {
+        "id": "home-reasoning",
+        "title": "数・規則・論理",
+        "links": [
+          "./admissions/number-route.html",
+          "./admissions/reasoning.html",
+          "./admissions/reasoning.html?mode=review"
+        ]
+      },
+      {
+        "id": "home-exams",
+        "title": "受験に挑戦する",
+        "links": [
+          "./admissions/#technique",
+          "./admissions/strategy.html",
+          "./admissions/#exam",
+          "./admissions/#science",
+          "./admissions/reasoning.html?mode=science",
+          "./admissions/plan.html",
+          "./admissions/challenge.html",
+          "./admissions/mock.html",
+          "./admissions/science-exam.html"
+        ]
+      },
+      {
+        "id": "home-paper",
+        "title": "プリントで練習する",
+        "links": [
+          "./print/",
+          "./admissions/reasoning.html?mode=print&pack=review",
+          "./admissions/learning-pack.html"
+        ]
+      }
+    ],
+    "legacyDirectEntries": 24,
+    "newDirectEntries": 3,
+    "gradeFirst": true,
+    "status": "development-candidate"
+  },
+  "userGuide": {
+    "version": "UG1",
+    "url": "./guide/",
+    "audience": [
+      "parent",
+      "teacher"
+    ],
+    "routes": [
+      {
+        "id": "grade",
+        "title": "学校の授業を復習する",
+        "steps": [
+          {
+            "title": "学年・単元を選ぶ",
+            "url": "../#home"
+          },
+          {
+            "title": "操作して確かめる",
+            "url": "../lab/"
+          },
+          {
+            "title": "分野別の練習",
+            "url": "../review/"
+          }
+        ],
+        "additionalLinks": []
+      },
+      {
+        "id": "foundation",
+        "title": "前の学年・基礎に戻る",
+        "steps": [
+          {
+            "title": "できるところから選ぶ",
+            "url": "../ability/"
+          },
+          {
+            "title": "基礎を試す",
+            "url": "../foundation/"
+          },
+          {
+            "title": "学び直しの順番",
+            "url": "../#map"
+          }
+        ],
+        "additionalLinks": []
+      },
+      {
+        "id": "geometry",
+        "title": "図形・空間を理解する",
+        "steps": [
+          {
+            "title": "学習順を選ぶ",
+            "url": "../admissions/geometry-route.html"
+          },
+          {
+            "title": "図を操作する",
+            "url": "../admissions/geometry-builder.html"
+          },
+          {
+            "title": "図形の総合確認",
+            "url": "../admissions/geometry-check.html"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "立体図形思考ラボ",
+            "url": "../admissions/solid-thinking.html"
+          },
+          {
+            "title": "空間発見ラボ",
+            "url": "../admissions/spatial-advanced.html"
+          },
+          {
+            "title": "かたちの基礎ラボ",
+            "url": "../ability/shape-start.html"
+          },
+          {
+            "title": "図形類題・図解プリント",
+            "url": "../admissions/geometry-check.html#gc-practice"
+          },
+          {
+            "title": "かたちの工房",
+            "url": "../ability/shape-workshop.html"
+          },
+          {
+            "title": "かたちのパズル",
+            "url": "../ability/shape-puzzle.html"
+          },
+          {
+            "title": "タングラム自由工房",
+            "url": "../ability/tangram-studio.html"
+          },
+          {
+            "title": "紙のタングラム",
+            "url": "../ability/tangram-studio.html?mode=paper"
+          },
+          {
+            "title": "かたちの学びナビ",
+            "url": "../ability/shape-paths.html"
+          },
+          {
+            "title": "ロボットの左右・見る向き",
+            "url": "../ability/direction-lab.html?topic=relative"
+          },
+          {
+            "title": "ロボットみちパズル",
+            "url": "../ability/robot-route.html"
+          },
+          {
+            "title": "ロボットみちパズル 発展編",
+            "url": "../ability/robot-route-plus.html"
+          },
+          {
+            "title": "授業・家庭の活用プラン",
+            "url": "./geometry-lessons.html"
+          },
+          {
+            "title": "ロボット迷路工房・プリント",
+            "url": "../ability/robot-maze.html"
+          },
+          {
+            "title": "大型画面で図形を演示",
+            "url": "./geometry-demo.html"
+          },
+          {
+            "title": "図形の自由実験",
+            "url": "./geometry-experiment.html"
+          },
+          {
+            "title": "面積・等積変形の自由実験",
+            "url": "./area-experiment.html"
+          }
+        ]
+      },
+      {
+        "id": "reasoning",
+        "title": "数・規則・論理を学び直す",
+        "steps": [
+          {
+            "title": "数・規則・論理の学習ナビ",
+            "url": "../admissions/number-route.html"
+          },
+          {
+            "title": "総合チェック",
+            "url": "../admissions/reasoning.html?mode=check"
+          },
+          {
+            "title": "学び直し・定着確認",
+            "url": "../admissions/reasoning.html?mode=review"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "論理思考ラボ",
+            "url": "../admissions/reasoning.html?mode=lab"
+          },
+          {
+            "title": "複合問題",
+            "url": "../admissions/reasoning.html?mode=compound"
+          }
+        ]
+      },
+      {
+        "id": "admissions",
+        "title": "中学受験・適性検査に取り組む",
+        "steps": [
+          {
+            "title": "学習計画",
+            "url": "../admissions/plan.html"
+          },
+          {
+            "title": "算数の技法・分野別問題",
+            "url": "../admissions/#exam"
+          },
+          {
+            "title": "資料型・理数横断",
+            "url": "../admissions/#science"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "解法発見ラボ",
+            "url": "../admissions/strategy.html"
+          },
+          {
+            "title": "理数横断・追加6大問",
+            "url": "../admissions/reasoning.html?mode=science"
+          },
+          {
+            "title": "算数総合テスト",
+            "url": "../admissions/mock.html"
+          },
+          {
+            "title": "理数総合テスト",
+            "url": "../admissions/science-exam.html"
+          }
+        ]
+      },
+      {
+        "id": "paper",
+        "title": "紙のプリントで練習する",
+        "steps": [
+          {
+            "title": "プリントを選ぶ",
+            "url": "../print/"
+          },
+          {
+            "title": "図解家庭学習パック",
+            "url": "../admissions/reasoning.html?mode=print&pack=review"
+          },
+          {
+            "title": "家庭用ガイド",
+            "url": "../admissions/reasoning.html?mode=print&pack=review&part=guide"
+          }
+        ],
+        "additionalLinks": [
+          {
+            "title": "作図・特殊算・理数の学習パック",
+            "url": "../admissions/learning-pack.html"
+          },
+          {
+            "title": "紙のタングラム",
+            "url": "../ability/tangram-studio.html?mode=paper"
+          }
+        ]
+      }
+    ],
+    "schoolExample": "45-minute-optional",
+    "homeExample": "15-minute-optional",
+    "recording": "none",
+    "status": "development-candidate",
+    "tutorials": {
+      "version": "TV2",
+      "url": "./guide/tutorials.html",
+      "chapters": [
+        {
+          "id": "grade",
+          "title": "学年と単元を選ぶ",
+          "href": "../#home"
+        },
+        {
+          "id": "foundation",
+          "title": "基礎からじっくり学ぶ",
+          "href": "../foundation/#make-ten"
+        },
+        {
+          "id": "geometry",
+          "title": "補助線で図形を考える",
+          "href": "../admissions/geometry-builder.html?topic=l-three&range=large&support=independent&n=4"
+        },
+        {
+          "id": "reasoning",
+          "title": "つまずきから学び直す",
+          "href": "../admissions/reasoning.html?mode=review&reviewForm=A&reviewKind=ratio&reviewStage=base"
+        },
+        {
+          "id": "admissions",
+          "title": "資料を読んで理数を考える",
+          "href": "../admissions/reasoning.html?mode=science"
+        },
+        {
+          "id": "paper",
+          "title": "図解プリントを印刷する",
+          "href": "../admissions/reasoning.html?mode=print&pack=review&paperForm=A&paperKind=ratio"
+        },
+        {
+          "id": "shapenav",
+          "title": "かたちの学びナビで選ぶ",
+          "href": "../ability/shape-paths.html"
+        },
+        {
+          "id": "tangram",
+          "title": "タングラムを動かす・印刷する",
+          "href": "../ability/tangram-studio.html"
+        }
+      ],
+      "format": "mp4-h264-1280x720-24fps",
+      "captions": "Japanese-burned-in",
+      "audio": "none",
+      "source": "actual-browser-recording",
+      "status": "TV2.1-verified-historical",
+      "fallback": "static-transcripts-and-local-links",
+      "binaryPublication": "not-approved",
+      "lastVerified": {
+        "commit": "4258cc67109e3c5ce11c673773498e8c1cb0734e",
+        "run": 48755391491,
+        "artifact": 16507725684,
+        "previewArtifact": 16507900599,
+        "clips": 8,
+        "durationsSeconds": [
+          12.9,
+          15.5,
+          23,
+          19.3,
+          16.5,
+          23.1,
+          24.5,
+          36.4
+        ],
+        "videoHashes": "all-match",
+        "visualReview": "continuous playback visual review pending"
+      },
+      "preview": {
+        "build": "scripts/build-tutorial-preview.mjs",
+        "verification": "scripts/verify-tutorial-preview.mjs",
+        "cache": "opt-in scoped MP4 range support",
+        "publication": "not-approved",
+        "portableBundle": {
+          "version": "V3-RC1",
+          "launcher": "launch-preview.py",
+          "windows": "start-preview.bat",
+          "manifest": "preview-integrity.json",
+          "binding": "127.0.0.1 only",
+          "python": "3.9+",
+          "production": "not-approved",
+          "ci": "pending-current-commit",
+          "lastVerified": {
+            "commit": "907fcbb623b72cd02e2cdcb3046d5598196c6cb0",
+            "run": 48689885079,
+            "files": 153,
+            "artifact": 16475318183,
+            "launcher": "passed-linux-ci",
+            "windowsRealDevice": "pending"
+          }
+        }
+      },
+      "contextualHelp": {
+        "version": "TV2.1",
+        "chapters": [
+          "shapenav",
+          "tangram"
+        ],
+        "entryLinks": 4,
+        "offlineVerification": "passed-historical-run-48755391491",
+        "binaryPublication": "not-approved"
+      }
+    },
+    "geometryChoices": {
+      "version": "UG1.1",
+      "count": 6,
+      "order": "free-choice",
+      "links": [
+        {
+          "key": "basis",
+          "title": "かたちの基礎ラボ",
+          "url": "../ability/shape-start.html"
+        },
+        {
+          "key": "workshop",
+          "title": "かたちの工房",
+          "url": "../ability/shape-workshop.html"
+        },
+        {
+          "key": "puzzle",
+          "title": "かたちのパズル",
+          "url": "../ability/shape-puzzle.html"
+        },
+        {
+          "key": "studio",
+          "title": "タングラム自由工房",
+          "url": "../ability/tangram-studio.html"
+        },
+        {
+          "key": "practice",
+          "title": "図形類題・図解プリント",
+          "url": "../admissions/geometry-check.html#gc-practice"
+        },
+        {
+          "key": "paper",
+          "title": "紙のタングラム",
+          "url": "../ability/tangram-studio.html?mode=paper"
+        }
+      ],
+      "visualReview": "GV2.2 representative comparison inspected; full human/device review pending"
+    }
+  },
+  "releaseHandoff": {
+    "version": "V3-H1",
+    "path": "docs/manabitane-handoff.json",
+    "status": "draft-do-not-publish",
+    "officialCatalog": "read-only-observed",
+    "approval": "pending",
+    "productionUrl": null,
+    "legacyAudit": {
+      "version": "LA2",
+      "sourceLedger": "docs/legacy-source-audit.json",
+      "pinnedSourceMatches": 85,
+      "http": "85-reachable-historical",
+      "rights": "unverified",
+      "runtime": "pending",
+      "publishable": false,
+      "lastObserved": {
+        "version": "LA1",
+        "sourceHead": "22f20d8393ce8094d02fe9482a0097e1be413002",
+        "runId": 48700468508,
+        "artifactId": 16481755881,
+        "checkedAt": "2026-12-11T02:44:28.486Z",
+        "targets": 85,
+        "status301": 85,
+        "exactSamePathToManabitane": 85,
+        "finalResponses": "not-yet-probed",
+        "rights": "unverified",
+        "runtime": "pending",
+        "scope": "observed first response only; source and target lesson files not rehosted or altered"
+      },
+      "latestVerified": {
+        "sourceHead": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
+        "runId": 48701862746,
+        "artifactId": 16481113522,
+        "checkedAt": "2026-12-11T02:55:28.259Z",
+        "targets": 85,
+        "followed": 85,
+        "htmlReachable": 85,
+        "rights": "unverified",
+        "runtime": "pending"
+      }
+    },
+    "reviewBundle": {
+      "version": "V3-RC2",
+      "status": "TV2.1-verified-GP2-pending",
+      "baseline": {
+        "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
+        "run": 48701862746,
+        "jobsPassed": 6,
+        "nodeTests": 175,
+        "previewArtifact": 16481068961,
+        "printArtifact": 16481661752,
+        "legacyArtifact": 16481113522,
+        "previewFiles": 161,
+        "videoCount": 6,
+        "pdfBooks": 8,
+        "pdfPages": 168,
+        "legacyHtmlReachable": 85,
+        "legacyCheckedAt": "2026-12-11T02:55:28.259Z",
+        "humanReview": "pending"
+      },
+      "script": "scripts/build-review-bundle.mjs",
+      "publicationApproved": false,
+      "lastSuccessful": {
+        "commit": "4258cc67109e3c5ce11c673773498e8c1cb0734e",
+        "run": 48755391491,
+        "jobsPassed": 7,
+        "nodeTests": 200,
+        "artifactId": 16507810759,
+        "visualArtifact": 16506840900,
+        "verifiedFiles": 396,
+        "inventoryManifestExcluded": true,
+        "appFiles": 194,
+        "videoCount": 8,
+        "pdfBooks": 8,
+        "pdfPages": 168,
+        "legacyHtmlReachable": 85,
+        "geometryScreenshots": 18,
+        "humanReview": "pending"
+      }
+    },
+    "geometryVisualAudit": {
+      "version": "GV2.2",
+      "baseline": "bb0bae7d7fddbc7c4f83cd483f420b347e150917",
+      "artifact": 16485262548,
+      "baseline320": {
+        "workshop": 1198,
+        "puzzle": 1533,
+        "studio": 1308
+      },
+      "changes": "numbered seven-piece selectors with full accessible names, two-row directions, concurrent tablet layout and scroll mode retained",
+      "latestCI": "passed-historical",
+      "humanDeviceReview": "pending",
+      "failedRun": {
+        "commit": "520abf2052f31ab33efd36af793e0d96257b264c",
+        "run": 48710489890,
+        "nodeTests": 185,
+        "passedPrerequisites": 5,
+        "failed": "browser-smoke native touch workshop one-cell drag; no new screenshots",
+        "bundle": "skipped"
+      },
+      "latestVerified": {
+        "commit": "f2f6f48f1f60d9941b3e88d7973311f8a75e91d7",
+        "run": 48734946780,
+        "artifact": 16496338288,
+        "touch": "passed with completed separate emulated touch gestures",
+        "widths": [
+          320,
+          390,
+          1280
+        ],
+        "sectionHeights": {
+          "puzzle320": [
+            1533,
+            1345
+          ],
+          "studio320": [
+            1308,
+            1152
+          ],
+          "puzzle1280": [
+            1433,
+            1044
+          ],
+          "studio1280": [
+            1191,
+            822
+          ]
+        },
+        "boardWidth320": 274,
+        "humanDeviceReview": "pending"
+      }
+    },
+    "geometryPaperAudit": {
+      "version": "GP2",
+      "status": "GP2-verified-historical-GP2.1-pending",
+      "lessonPlanPages": 64,
+      "tangramPages": 17,
+      "mazePages": 4,
+      "totalPages": 85,
+      "books": 14,
+      "physicalPrint": "pending",
+      "visualReview": "pending",
+      "publicationApproved": false,
+      "lastVerified": {
+        "commit": "acbd58390c127d4aeef63a6aca85aae939a0d84c",
+        "run": 48758429207,
+        "artifactId": 16508440290,
+        "books": 14,
+        "pages": 85,
+        "plans": 64,
+        "tangramPages": 17,
+        "mazePages": 4,
+        "hashes": "14 PDFs and 85 PNGs match",
+        "minTextMarginPt": 33.75,
+        "pdfRulerPages": 21,
+        "pdfRulerWidthMM": 50.01,
+        "visualReview": "all 85 page thumbnails checked; representative full-size plan, tangram and maze question checked",
+        "physicalPrint": "pending",
+        "publicationApproved": false
+      }
+    }
+  }
+}

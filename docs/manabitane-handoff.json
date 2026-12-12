@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "handoffId": "math-portal-v3",
+  "status": "draft-do-not-publish",
+  "sourceRepository": "Kou-no1/math-portal",
+  "sourceBranch": "rebuild/unified-math-portal-v23",
+  "verifiedBaseline": {
+    "commit": "907fcbb623b72cd02e2cdcb3046d5598196c6cb0",
+    "runId": 48689885079,
+    "previewArtifactId": 16475318183,
+    "allFiveJobsPassed": true,
+    "inventoryFiles": 153,
+    "offlineAssets": 147,
+    "videoCount": 6,
+    "videoPlaybackOffline": true,
+    "reviewPrintBooks": 8,
+    "reviewPrintPages": 168,
+    "note": "Historical RC1 technical evidence, not verification of later source changes or deployment."
+  },
+  "target": {
+    "repository": "Kou-no1/kou-no1.github.io",
+    "branch": "main",
+    "observedCommit": "47a386b120b889eec7e91397758da9db5f4ee734",
+    "catalogPath": "portal/_catalog.json",
+    "generator": "portal/build.py",
+    "observedItemCount": 46,
+    "existingV3Item": false,
+    "filter": {
+      "status": "published",
+      "review": "eligible"
+    },
+    "action": "no target writes; prepare separate handoff; do not append this draft"
+  },
+  "candidate": {
+    "id": "math-portal",
+    "name": "算数アタック！",
+    "description": "小学1〜6年生の算数を、学年・単元・学びたい内容から選べる学習ポータル。図や操作で基礎を確かめ、必要な復習・発展問題・プリントにつなげます。",
+    "subjects": [
+      "算数"
+    ],
+    "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "gradeScope": "specified",
+    "gradeLabel": "小1〜6・受験算数の発展練習",
+    "audiences": [
+      "家庭",
+      "授業",
+      "先生"
+    ],
+    "appUrl": null,
+    "guideUrl": null,
+    "images": [],
+    "aliases": [
+      "算数アタック",
+      "算数ポータル",
+      "算数",
+      "図形",
+      "学び直し",
+      "文章題",
+      "中学受験",
+      "プリント"
+    ],
+    "publishedOn": null,
+    "updatedOn": null,
+    "changeSummary": "開発候補。公開・掲載は未承認。",
+    "seasonalFeature": null,
+    "recommended": false,
+    "status": "draft",
+    "review": "pending",
+    "student": {
+      "stages": [
+        "lower",
+        "middle",
+        "upper"
+      ],
+      "description": "学びたい算数をえらぼう。図を見て、さわって、考えよう。",
+      "uses": {
+        "lower": "かずやかたちを、図やタップでたしかめよう。",
+        "middle": "計算や図形を、自分のペースでれんしゅうしよう。",
+        "upper": "割合や図形、条件を使う問題にも挑戦しよう。"
+      }
+    }
+  },
+  "localRoutes": {
+    "app": "./",
+    "guide": "./guide/",
+    "tutorials": "./guide/tutorials.html",
+    "shapeStart": "./ability/shape-start.html",
+    "geometryPractice": "./admissions/geometry-check.html#gc-practice",
+    "reviewPrint": "./admissions/reasoning.html?mode=print&pack=review",
+    "shapeWorkshop": "./ability/shape-workshop.html",
+    "shapePuzzle": "./ability/shape-puzzle.html",
+    "tangramStudio": "./ability/tangram-studio.html",
+    "tangramPaper": "./ability/tangram-studio.html?mode=paper",
+    "shapePaths": "./ability/shape-paths.html",
+    "directionLab": "./ability/direction-lab.html",
+    "robotRoute": "./ability/robot-route.html",
+    "robotRoutePlus": "./ability/robot-route-plus.html",
+    "robotMaze": "./ability/robot-maze.html",
+    "geometryLessons": "./guide/geometry-lessons.html",
+    "geometryDemo": "./guide/geometry-demo.html",
+    "geometryExperiment": "./guide/geometry-experiment.html",
+    "areaExperiment": "./guide/area-experiment.html"
+  },
+  "features": {
+    "legacyLinks": {
+      "count": 85,
+      "scope": "link-only",
+      "rights": "unverified",
+      "live": "unverified",
+      "includedInOffline": false
+    },
+    "originalModules": 12,
+    "supplementalUnits": 27,
+    "learningRoutes": 12,
+    "storyFamilies": 18,
+    "exam": {
+      "topics": 36,
+      "generatedConditions": 1080,
+      "notUniqueQuestionBank": true
+    },
+    "simulatedScience": {
+      "legacyOriginalSets": 26,
+      "additionalSets": 6,
+      "notActualSchoolExam": true
+    },
+    "geometry": {
+      "shapeConditions": 128,
+      "practiceConditions": 72,
+      "includesReusedConditions": true,
+      "workshopConditions": 48,
+      "puzzleConditions": 40,
+      "tangramFreeCreation": true,
+      "tangramPaperFigures": 8,
+      "shapeLearningPurposes": 8,
+      "shapeLearningLinks": 24,
+      "directionConditions": 32,
+      "robotConditions": 24,
+      "robotPlusConditions": 24,
+      "robotPlusReusedMaps": 16,
+      "robotMazeFreeCreation": true,
+      "robotMazePaper": true,
+      "lessonPlanConditions": 64,
+      "demoReusedConditions": 128,
+      "demoStages": 580,
+      "experimentFreeCreation": true,
+      "areaExperimentTopics": 4,
+      "areaExperimentDimensionConditions": 1110
+    },
+    "homePack": {
+      "questionSlots": 72,
+      "books": 8,
+      "verifiedBaselinePages": 168
+    },
+    "videos": {
+      "clips": 8,
+      "source": "TV2.1 verified historical eight-clip preview; binary publication not approved"
+    }
+  },
+  "mediaPlan": {
+    "icon": null,
+    "screenshot": null,
+    "demo": null,
+    "proposedDemo": "grade or geometry clip after review",
+    "pathsToConfirm": [
+      "/guide/math-portal/assets/",
+      "/portal/assets/demos/"
+    ],
+    "approvalRequired": true
+  },
+  "gates": [
+    {
+      "id": "technical-baseline",
+      "status": "passed-historical",
+      "evidence": "GitHub Actions 48689885079"
+    },
+    {
+      "id": "technical-current",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "publication-approval",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "legacy-rights-and-attribution",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "legacy-live-85",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "canonical-app-url-and-hosting",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "official-guide-url-and-assets",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "teacher-content-review",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "real-device-accessibility",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "video-full-playback-visual-review",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "physical-print-and-full-detail-review",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "release-pwa-and-record-isolation",
+      "status": "pending",
+      "evidence": null
+    }
+  ],
+  "releasePolicy": {
+    "publishable": false,
+    "mergeMain": false,
+    "modifyOfficialCatalog": false,
+    "modifyLegacyUrls": false,
+    "copyLegacyContent": false,
+    "enablePaidLinks": false,
+    "publicQr": false
+  },
+  "legacyAudit": {
+    "sourceLedger": "docs/legacy-source-audit.json",
+    "pinnedSourceMatches": 85,
+    "sourceTreeMissing": 0,
+    "sourceTreeMismatch": 0,
+    "liveHttp": "85-reachable-historical",
+    "rights": "unverified",
+    "note": "Pinned source verification does not establish current HTTP availability, functionality or permission.",
+    "lastObserved": {
+      "version": "LA1",
+      "sourceHead": "22f20d8393ce8094d02fe9482a0097e1be413002",
+      "runId": 48700468508,
+      "artifactId": 16481755881,
+      "checkedAt": "2026-12-11T02:44:28.486Z",
+      "targets": 85,
+      "status301": 85,
+      "exactSamePathToManabitane": 85,
+      "finalResponses": "not-yet-probed",
+      "rights": "unverified",
+      "runtime": "pending",
+      "scope": "observed first response only; source and target lesson files not rehosted or altered"
+    },
+    "latestVerified": {
+      "sourceHead": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
+      "runId": 48701862746,
+      "artifactId": 16481113522,
+      "checkedAt": "2026-12-11T02:55:28.259Z",
+      "targets": 85,
+      "followed": 85,
+      "htmlReachable": 85,
+      "rights": "unverified",
+      "runtime": "pending"
+    }
+  },
+  "reviewBundle": {
+    "version": "V3-RC2",
+    "status": "TV2.1-verified-GP2-pending",
+    "baseline": {
+      "commit": "7a587f3517c8dfbe35dabb6c377ed876c55f9610",
+      "run": 48701862746,
+      "jobsPassed": 6,
+      "nodeTests": 175,
+      "previewArtifact": 16481068961,
+      "printArtifact": 16481661752,
+      "legacyArtifact": 16481113522,
+      "previewFiles": 161,
+      "videoCount": 6,
+      "pdfBooks": 8,
+      "pdfPages": 168,
+      "legacyHtmlReachable": 85,
+      "legacyCheckedAt": "2026-12-11T02:55:28.259Z",
+      "humanReview": "pending"
+    },
+    "script": "scripts/build-review-bundle.mjs",
+    "publicationApproved": false,
+    "lastSuccessful": {
+      "commit": "4258cc67109e3c5ce11c673773498e8c1cb0734e",
+      "run": 48755391491,
+      "jobsPassed": 7,
+      "nodeTests": 200,
+      "artifactId": 16507810759,
+      "visualArtifact": 16506840900,
+      "verifiedFiles": 396,
+      "inventoryManifestExcluded": true,
+      "appFiles": 194,
+      "videoCount": 8,
+      "pdfBooks": 8,
+      "pdfPages": 168,
+      "legacyHtmlReachable": 85,
+      "geometryScreenshots": 18,
+      "humanReview": "pending"
+    }
+  },
+  "geometryVisualAudit": {
+    "version": "GV2.2",
+    "baseline": "bb0bae7d7fddbc7c4f83cd483f420b347e150917",
+    "artifact": 16485262548,
+    "baseline320": {
+      "workshop": 1198,
+      "puzzle": 1533,
+      "studio": 1308
+    },
+    "changes": "numbered seven-piece selectors with full accessible names, two-row directions, concurrent tablet layout and scroll mode retained",
+    "latestCI": "passed-historical",
+    "humanDeviceReview": "pending",
+    "failedRun": {
+      "commit": "520abf2052f31ab33efd36af793e0d96257b264c",
+      "run": 48710489890,
+      "nodeTests": 185,
+      "passedPrerequisites": 5,
+      "failed": "browser-smoke native touch workshop one-cell drag; no new screenshots",
+      "bundle": "skipped"
+    },
+    "latestVerified": {
+      "commit": "f2f6f48f1f60d9941b3e88d7973311f8a75e91d7",
+      "run": 48734946780,
+      "artifact": 16496338288,
+      "touch": "passed with completed separate emulated touch gestures",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "sectionHeights": {
+        "puzzle320": [
+          1533,
+          1345
+        ],
+        "studio320": [
+          1308,
+          1152
+        ],
+        "puzzle1280": [
+          1433,
+          1044
+        ],
+        "studio1280": [
+          1191,
+          822
+        ]
+      },
+      "boardWidth320": 274,
+      "humanDeviceReview": "pending"
+    }
+  },
+  "geometryPaperAudit": {
+    "version": "GP2",
+    "status": "GP2-verified-historical-GP2.1-pending",
+    "lessonPlanPages": 64,
+    "tangramPages": 17,
+    "mazePages": 4,
+    "totalPages": 85,
+    "books": 14,
+    "physicalPrint": "pending",
+    "visualReview": "pending",
+    "publicationApproved": false,
+    "lastVerified": {
+      "commit": "acbd58390c127d4aeef63a6aca85aae939a0d84c",
+      "run": 48758429207,
+      "artifactId": 16508440290,
+      "books": 14,
+      "pages": 85,
+      "plans": 64,
+      "tangramPages": 17,
+      "mazePages": 4,
+      "hashes": "14 PDFs and 85 PNGs match",
+      "minTextMarginPt": 33.75,
+      "pdfRulerPages": 21,
+      "pdfRulerWidthMM": 50.01,
+      "visualReview": "all 85 page thumbnails checked; representative full-size plan, tangram and maze question checked",
+      "physicalPrint": "pending",
+      "publicationApproved": false
+    }
+  }
+}

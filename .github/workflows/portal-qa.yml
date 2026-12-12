@@ -1,0 +1,223 @@
+name: Portal quality checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: portal-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run dependency-free Node tests
+        run: |
+          node --version
+          node --test tests/*.test.mjs
+      - name: Check generated portal reproducibility
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code -- index.html
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
+      - name: Install Chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Run browser journeys
+        run: node --test tests/browser-smoke.mjs
+      - name: Geometry guidance and accessible control screenshot evidence
+        id: geometry_visual
+        if: ${{ !cancelled() }}
+        env:
+          GEOMETRY_VISUAL_OUTPUT: ${{ runner.temp }}/geometry-visual
+          GEOMETRY_VISUAL_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/capture-geometry-visual.mjs
+      - name: Keep actual geometry screenshots for human review
+        if: ${{ !cancelled() && steps.geometry_visual.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-geometry-visual
+          path: ${{ runner.temp }}/geometry-visual
+          retention-days: 7
+          if-no-files-found: error
+  offline-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
+      - name: Install Chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Run separate offline scope and control checks
+        run: node --test tests/offline-browser.mjs
+  review-print:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
+      - name: Install Chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Install PDF tools and Japanese print fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils fonts-noto-cjk
+      - name: Render and inspect all eight full review print books
+        env:
+          NRP1_ARTIFACT_DIR: ${{ runner.temp }}/nrp1-print-review
+          NRP1_SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/review-print-browser.mjs
+      - name: Keep PDF and grayscale visual-review assets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nrp1-print-review
+          path: ${{ runner.temp }}/nrp1-print-review
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Export geometry lesson plans and separate paper worksheets
+        env:
+          GEOMETRY_PAPER_OUTPUT: ${{ runner.temp }}/geometry-paper
+          GEOMETRY_PAPER_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/audit-geometry-paper.mjs
+      - name: Keep geometry paper PDFs and grayscale review evidence (incomplete if audit fails)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-geometry-paper
+          path: ${{ runner.temp }}/geometry-paper
+          retention-days: 7
+          if-no-files-found: warn
+  tutorial-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
+      - name: Install Chromium and capture tools
+        run: |
+          ./node_modules/.bin/playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+      - name: Record six captioned actual-browser videos
+        env:
+          TUTORIAL_OUTPUT: ${{ runner.temp }}/math-portal-tutorials
+          TUTORIAL_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node scripts/record-tutorials.mjs
+          node scripts/build-tutorial-preview.mjs
+          node scripts/verify-tutorial-preview.mjs
+          python3 scripts/test-preview-launcher.py "$TUTORIAL_OUTPUT/preview-site"
+      - name: Upload review-only videos and site overlay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-tutorials
+          path: |
+            ${{ runner.temp }}/math-portal-tutorials/site-overlay
+            ${{ runner.temp }}/math-portal-tutorials/manifest.json
+            ${{ runner.temp }}/math-portal-tutorials/README.txt
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload complete video-enabled local development preview
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-video-preview
+          path: ${{ runner.temp }}/math-portal-tutorials/preview-site
+          retention-days: 7
+          if-no-files-found: error
+  legacy-link-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Observe 85 legacy links and one verified same-path host redirect
+        env:
+          LEGACY_AUDIT_OUTPUT: ${{ runner.temp }}/math-portal-legacy-audit
+          LEGACY_AUDIT_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/audit-legacy-links.mjs
+      - name: Keep read-only audit results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-legacy-audit
+          path: ${{ runner.temp }}/math-portal-legacy-audit
+          retention-days: 7
+          if-no-files-found: error
+
+  release-review-bundle:
+    needs: [node-tests, browser-smoke, offline-browser, review-print, tutorial-media, legacy-link-audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Get same-run video-enabled preview
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: math-portal-video-preview
+          path: ${{ runner.temp }}/rc2-input/app
+      - name: Get same-run PDF and print QA
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nrp1-print-review
+          path: ${{ runner.temp }}/rc2-input/print-review
+      - name: Get same-run legacy URL audit
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: math-portal-legacy-audit
+          path: ${{ runner.temp }}/rc2-input/link-audit
+      - name: Get same-run geometry screenshot evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: math-portal-geometry-visual
+          path: ${{ runner.temp }}/rc2-input/geometry-visual
+      - name: Get same-run geometry paper evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: math-portal-geometry-paper
+          path: ${{ runner.temp }}/rc2-input/geometry-paper
+      - name: Verify provenance, media, PDFs and external link responses
+        env:
+          RC2_INPUT: ${{ runner.temp }}/rc2-input
+          RC2_OUTPUT: ${{ runner.temp }}/rc2-review
+          RC2_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/build-review-bundle.mjs
+      - name: Upload review-only RC2 bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-portal-V3-RC2-review
+          path: ${{ runner.temp }}/rc2-review
+          retention-days: 7
+          if-no-files-found: error

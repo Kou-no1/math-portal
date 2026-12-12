@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="小学1〜6年生の算数アタック問題を学年・内容から探そう。">
+<meta name="theme-color" content="#234b7a">
+<title>算数アタック！｜1〜6年生の算数ポータル</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/portal.css">
+<script src="./src/learning-model.js" defer></script>
+<script src="./src/portal.js" defer></script>
+<script src="./src/offline.js" defer></script>
+<noscript><style>#topics-view,#search-form,.js-only{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header" id="home"><div class="shell topbar"><a class="brand" href="#home" aria-label="算数アタック、トップへ"><span class="brand-mark" aria-hidden="true">＋</span><span>算数アタック！<small>1〜6年生の算数ポータル</small></span></a><a class="secondary" href="#home">トップへ</a></div></header>
+<main id="main" class="shell" tabindex="-1">
+<section id="home-view" aria-labelledby="home-heading">
+<div class="intro"><div><p class="eyebrow">1年生から6年生まで・既存{{TOTAL}}単元＋新規補助教材</p><h1 id="home-heading">きょうは、なにを学ぶ？</h1><p class="intro-copy">学年や学びたい内容から、算数の問題にチャレンジしよう。</p></div><div class="hero-math" aria-hidden="true"><span>7 × 8</span><span>△　□</span><span>1/2</span></div></div>
+<section class="home-section" aria-labelledby="grades-heading"><div class="section-heading"><h2 id="grades-heading">なんねんせい？</h2><span class="subtle">いまの学年も、復習したい学年も</span></div><div class="grade-grid">{{GRADE_CARDS}}</div></section>
+<div id="saved-grade-view" class="saved-grade js-only" hidden><a id="saved-grade-link" class="primary" href="#home"></a><button id="forget-grade" type="button" class="secondary">学年の記憶を消す</button></div>
+<section id="recent-view" hidden aria-labelledby="recent-heading" class="recent"><div><h2 id="recent-heading">前にえらんだ単元</h2><p>この端末で最後にえらんだ単元だよ。</p></div><a id="recent-link" class="primary" href="#home"></a><button id="forget-recent" class="secondary" type="button">履歴を消す</button></section>
+<nav class="purpose-nav" aria-labelledby="purpose-heading"><h2 id="purpose-heading">やりたいことからえらぶ</h2><div class="purpose-grid"><a class="purpose-card js-only" href="#home-find" data-purpose="home-find"><span class="purpose-art" aria-hidden="true">1/2　△</span><span><strong>単元名・内容から探す</strong><small>分数・九九・面積など</small></span><span aria-hidden="true">›</span></a><a class="purpose-card" href="#home-basics" data-purpose="home-basics"><span class="purpose-art" aria-hidden="true">●●＋●</span><span><strong>基礎から学び直す</strong><small>数・計算・操作・文章題</small></span><span aria-hidden="true">›</span></a><a class="purpose-card" href="#home-geometry" data-purpose="home-geometry"><span class="purpose-art" aria-hidden="true">△　▣</span><span><strong>図形を強くする</strong><small>平面・立体・空間</small></span><span aria-hidden="true">›</span></a><a class="purpose-card" href="#home-reasoning" data-purpose="home-reasoning"><span class="purpose-art" aria-hidden="true">3→5→□</span><span><strong>数・規則・論理</strong><small>整数・条件・学び直し</small></span><span aria-hidden="true">›</span></a><a class="purpose-card" href="#home-exams" data-purpose="home-exams"><span class="purpose-art" aria-hidden="true">図→式</span><span><strong>受験に挑戦する</strong><small>中学受験・適性検査</small></span><span aria-hidden="true">›</span></a><a class="purpose-card" href="#home-paper" data-purpose="home-paper"><span class="purpose-art" aria-hidden="true">□　✓</span><span><strong>プリントで練習する</strong><small>計算・図解・家庭学習</small></span><span aria-hidden="true">›</span></a></div></nav>
+<section class="home-purpose js-only" id="home-find" aria-labelledby="home-find-heading"><div class="section-heading"><h2 id="home-find-heading">単元名・内容からさがす</h2></div><section class="home-section" id="topics-view" aria-labelledby="topics-heading"><div class="section-heading"><h2 id="topics-heading">学びたいことからえらぶ</h2><span class="subtle">学年をこえてさがせる</span></div><div class="topic-grid">{{TOPIC_CARDS}}</div></section>
+<form id="search-form" class="search" role="search"><label for="search-input">単元名からさがす</label><div class="search-row"><input id="search-input" type="search" maxlength="80" placeholder="例：分数、九九、面積"><button class="primary" type="submit">さがす</button></div></form>
+</section>
+<section class="home-purpose" id="home-basics" aria-labelledby="home-basics-heading"><div class="section-heading"><h2 id="home-basics-heading">基礎・復習・操作</h2><span class="subtle">自分のペースで、分かるところから。</span></div><div class="purpose-entry-grid">
+<a class="foundation-entry" href="./ability/"><span class="print-preview" aria-hidden="true">●●＋●<br>→　□＋□</span><span><strong>できるところから学び直す</strong><span>数・図形・文章題の土台をえらび、前の考え方に戻る</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./foundation/"><span class="print-preview" aria-hidden="true">● ● ●<br>7＋□＝10</span><span><strong>基礎からじっくり学ぶ</strong><span>全6学年の新しい補助教材27種類</span></span><span aria-hidden="true">›</span></a>
+<a class="map-entry js-only" href="#map"><span class="map-entry-visual" aria-hidden="true"><span>1/2</span><span>→</span><span>1/2 + 1/3</span></span><span><strong>前の学年から復習する</strong><span>分数・九九・図形など、{{PATH_COUNT}}の学習マップ</span></span><span aria-hidden="true" class="arrow">›</span></a>
+<a class="lab-entry" href="./lab/"><span class="lab-entry-visual" aria-hidden="true"><span class="lab-preview-frac"><i></i><i></i><i></i><i></i></span><span>1/2</span><span class="lab-preview-grid"></span></span><span><strong>さわって算数を理解する</strong><span>分数・筆算・展開図・グラフなど、12の操作教材</span></span><span aria-hidden="true" class="arrow">›</span></a>
+<a class="foundation-entry" href="./review/"><span class="print-preview" aria-hidden="true">8＋7　✓<br>10 / 20</span><span><strong>まとめ練習・分野別練習</strong><span>4分野まとめて、または1分野を集中して練習</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./story/"><span class="print-preview" aria-hidden="true">お話 → 式<br>□ ＋ □</span><span><strong>文章問題から式をつくる</strong><span>全6学年・18題材、式と答えを順番に考える</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./progress/"><span class="print-preview" aria-hidden="true">✓　□　□<br>3 / 6</span><span><strong>じぶんの学習マップ</strong><span>取り組んだ教材・復習したい問題を確認する</span></span><span aria-hidden="true">›</span></a>
+</div></section>
+<section class="home-purpose" id="home-geometry" aria-labelledby="home-geometry-heading"><div class="section-heading"><h2 id="home-geometry-heading">図形・空間を考える</h2><span class="subtle">順序を選び、操作して、考え方を確かめる。</span></div><div class="purpose-entry-grid">
+<a class="foundation-entry" href="./admissions/geometry-route.html"><span class="print-preview" aria-hidden="true">△ → ▱<br>▣ → ◇</span><span><strong>図形学習ナビ</strong><span>形・面積・補助線・立体・展開図から受験図形へ。6段階のおすすめ順</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/geometry-builder.html"><span class="print-preview" aria-hidden="true">△ → ▱<br>点 → 線</span><span><strong>図形思考ラボ</strong><span>点を結んで補助線を2本つくる。面積・相似・対角線を考える</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/solid-thinking.html"><span class="print-preview" aria-hidden="true">▣ → □<br>立体・断面</span><span><strong>立体図形思考ラボ</strong><span>積み木・三面図・交差する穴・断面を操作して考える</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/spatial-advanced.html"><span class="print-preview" aria-hidden="true">▣ → ◇<br>折る・切る</span><span><strong>空間発見ラボ</strong><span>斜め切断・展開図の向かい合う面・同じ頂点を考える</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/geometry-check.html"><span class="print-preview" aria-hidden="true">△ ▣<br>✓ → 復習</span><span><strong>図形総合チェック</strong><span>平面・立体の考え方を確かめ、見直したい教材を選ぶ</span></span><span aria-hidden="true">›</span></a>
+</div></section>
+<section class="home-purpose" id="home-reasoning" aria-labelledby="home-reasoning-heading"><div class="section-heading"><h2 id="home-reasoning-heading">数・規則・論理を考える</h2><span class="subtle">数の土台から受験算数へ。チェック後の学び直しも。</span></div><div class="purpose-entry-grid">
+<a class="foundation-entry" href="./admissions/number-route.html"><span class="print-preview" aria-hidden="true">3 → 5 → □<br>○ ∩ ○</span><span><strong>数・規則・論理 学習ナビ</strong><span>数の土台・数量関係・整数・場合の数から受験算数へ。6段階のおすすめ順</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/reasoning.html"><span class="print-preview" aria-hidden="true">3 → □<br>表 → 根拠</span><span><strong>数・規則・論理 探究センター</strong><span>総合チェック・論理操作・複合問題・図解プリント・理数横断</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/reasoning.html?mode=review"><span class="print-preview" aria-hidden="true">基礎→類題<br>→応用</span><span><strong>つまずきから学び直す</strong><span>12分野、2セット、3段階。ヒントと別の場面で考える問題</span></span><span aria-hidden="true">›</span></a>
+</div></section>
+<section class="home-purpose" id="home-exams" aria-labelledby="home-exams-heading"><div class="section-heading"><h2 id="home-exams-heading">中学受験・公立中高一貫</h2><span class="subtle">学習計画、分野別練習、資料型問題、時間制限付きテスト。</span></div><div class="purpose-entry-grid">
+<a class="foundation-entry" href="./admissions/#technique"><span class="print-preview" aria-hidden="true">A ━━━━<br>B ━━</span><span><strong>算数の技法を身につける</strong><span>線分図・面積図・ダイヤグラム・樹形図・ベン図・数直線を自分でつくる</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/strategy.html"><span class="print-preview" aria-hidden="true">図 → 理由<br>→ 式</span><span><strong>解法発見ラボ</strong><span>どんな図や考え方を使う？ 方法・理由・答えを選んで確かめる</span></span><span aria-hidden="true">›</span></a>
+<a class="print-entry" href="./admissions/#exam"><span class="print-preview" aria-hidden="true">2：3<br>□×□</span><span><strong>中学受験算数コース</strong><span>和差算・速さ・図形・数の性質・推理・特殊算・発展問題など36分野／解答付き</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/#science"><span class="print-preview" aria-hidden="true">資料 → 根拠<br>実験 → 説明</span><span><strong>公立中高一貫・理数コース</strong><span>26資料型大問・94小問／分野別・複数資料・記述</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/reasoning.html?mode=science"><span class="print-preview" aria-hidden="true">表 → 理由<br>数値・記述</span><span><strong>理数横断・追加6大問</strong><span>独自仮想資料12件・24小問。既存の26大問とは別の練習</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/plan.html"><span class="print-preview" aria-hidden="true">週4回<br>✓ □ □</span><span><strong>受験の学習計画・学習マップ</strong><span>算数・作図・理数の練習を振り返って次の教材へ</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/challenge.html"><span class="print-preview" aria-hidden="true">？ → 図 → 式</span><span><strong>初見・総合実力チャレンジ</strong><span>単元名なしの分野横断演習・オリジナル複合問題</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/mock.html"><span class="print-preview" aria-hidden="true">15問<br>20〜45分</span><span><strong>時間制限付き・総合実力テスト</strong><span>30回分／画面でテスト・問題冊子・解答冊子</span></span><span aria-hidden="true">›</span></a>
+<a class="foundation-entry" href="./admissions/science-exam.html"><span class="print-preview" aria-hidden="true">理数3大問<br>資料・記述</span><span><strong>理数系適性検査・総合テスト</strong><span>6回分／時間制限・問題冊子・解答と採点観点の別冊</span></span><span aria-hidden="true">›</span></a>
+</div></section>
+<section class="home-purpose" id="home-paper" aria-labelledby="home-paper-heading"><div class="section-heading"><h2 id="home-paper-heading">紙でも学べるプリント</h2><span class="subtle">問題と解答を別々に印刷。家庭や学校で使う。</span></div><div class="purpose-entry-grid">
+<a class="print-entry" href="./print/"><span class="print-preview" aria-hidden="true">12＋8＝□<br>6×7＝□</span><span><strong>プリントをつくる</strong><span>学年と内容を選んで、問題・解答を印刷</span></span><span aria-hidden="true">›</span></a>
+<a class="print-entry" href="./admissions/reasoning.html?mode=print&amp;pack=review"><span class="print-preview" aria-hidden="true">図 → 式<br>□　✓</span><span><strong>図解家庭学習パック</strong><span>12分野72問の問題・ヒント・解答・家庭用ガイド</span></span><span aria-hidden="true">›</span></a>
+<a class="print-entry" href="./admissions/learning-pack.html"><span class="print-preview" aria-hidden="true">図 → 式<br>資料 → 根拠</span><span><strong>家庭学習パックを印刷する</strong><span>作図・特殊算・理数記述／問題冊子・別冊解答・家庭指導ガイド</span></span><span aria-hidden="true">›</span></a>
+</div></section>
+<p class="micro"><a class="secondary" href="./guide/">保護者・先生向け：使い方ガイド</a></p>
+<p class="micro">カードの式や記号は、学ぶ内容を表す見本です。実際の問題は各教材ページで確認できます。</p>
+</section>
+<section id="results-view" aria-labelledby="results-heading"><div class="result-head"><a class="secondary" href="#home">‹ トップにもどる</a><h2 id="results-heading" tabindex="-1">すべての単元</h2><p id="results-summary" role="status" aria-live="polite">{{TOTAL}}単元</p></div>
+<div id="grade-guide-root" hidden>{{GRADE_GUIDES}}</div>
+{{SUPPLEMENT_RESULTS}}
+<div id="empty" hidden><p>見つからなかったよ。べつのことばでさがしてみよう。</p><a class="primary" href="#home">トップへもどる</a></div>
+<div id="lesson-sections">{{LESSON_SECTIONS}}</div></section>
+<section id="map-view" hidden aria-labelledby="map-heading"><div class="result-head"><a class="secondary" href="#home">‹ トップにもどる</a><h2 id="map-heading" tabindex="-1">算数の学習マップ</h2><p>苦手なところや、もう一度練習したいことをえらぼう。前の学年から順番にたどれるよ。</p></div><div class="map-grid">{{MAP_CARDS}}</div><p class="micro">既存教材を利用した復習コースです。全学年の全単元を網羅するものではありません。</p></section>
+<section id="path-view" hidden><div class="path-nav"><a class="secondary" href="#map">‹ 学習マップへ</a><a class="secondary" href="#home">トップへ</a></div><p id="review-storage-status" role="status" class="micro" hidden></p>{{PATH_PANELS}}<details class="share-box"><summary>先生・保護者の方へ：このコースを共有する</summary><p>同じ復習コースへのリンクです。個人のチェック記録は含まれません。</p><label for="share-url">コースのURL</label><div class="search-row"><input id="share-url" type="text" readonly><button class="secondary" id="copy-url" type="button">コピー</button></div><p id="copy-status" role="status" class="micro"></p></details></section>
+<noscript><p>JavaScriptを使わなくても、下の学年別単元一覧から教材を開けます。内容別検索・学習マップ・履歴機能はJavaScriptが必要です。</p></noscript>
+{{SPECIALIST_GUIDE}}
+<p class="ug-home-link"><a class="secondary" href="./guide/">学習の順番・家庭や授業での使い方</a></p>
+<details class="guide" id="offline-guide"><summary>先生・保護者の方へ：オフライン学習・ホーム画面追加</summary><p>オンラインで一度準備すると、このポータルとオリジナル教材・受験理数ラボなどを通信なしで使うための機能です（開発中）。このポータル専用の配信パスに限ります。既存の外部85単元や専門アプリには通信が必要です。ブラウザーによりキャッシュが消去される場合があります。</p><p id="offline-status" role="status">オフラインの状態を確認しています。</p><div class="guide-actions"><button id="offline-prepare" class="primary" type="button">オフラインの準備をする</button><button id="offline-reload" class="secondary" type="button" hidden>再読み込みして使う</button><button id="offline-check-update" class="secondary" type="button" hidden>更新を確認する</button><button id="offline-remove" class="secondary" type="button" hidden>オフライン準備を解除</button></div><p class="micro">ホーム画面へ追加するには、対応ブラウザーのメニューから「ホーム画面に追加」などを選びます。表示名や追加方法は端末により異なります。記録は端末内のみ。オフライン準備の解除では学習記録を消しません。</p></details>
+<details class="guide"><summary>先生・保護者の方へ／教材について</summary><p>既存の小学1〜6年生「算数アタック」各学年ポータルに掲載された教材への案内です。学年別・内容別の分類は探しやすくするための整理で、全学習指導要領・全単元を網羅するものではありません。学習の完了や正答率はこのポータルで取得しません。<a href="https://www.mext.go.jp/content/1413522_001.pdf#page=66" target="_blank" rel="noopener">文部科学省の学習指導要領（算数）</a>の大枠を参照していますが、個別教材の全内容や正式な配当は未照合です。</p><p>元のポータルには本庄市教育委員会の表記があります。各教材の出典・利用条件は元ページをご確認ください。教材本体は既存URLで開きます。教材の商用利用や販売はこのポータルで行いません。</p><p>選んだ学年、前にえらんだ単元と自分でつけた確認マークを、このブラウザーに保存します。学年を変えても確認マークは消えません。共用端末では別の利用者にもマークが見えることがあります。確認マークは正答率や習熟度の判定ではありません。氏名・解答などはこのポータルから送信しません。</p><button id="clear-reviews" type="button" class="secondary js-only">すべての確認マークを消す</button><p id="clear-status" role="status" class="micro"></p></details>
+</main>
+<footer class="shell">算数アタック！　既存教材の案内ポータル</footer>
+</body>
+</html>

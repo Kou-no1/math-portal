@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>速さ・道のり・時間の自由実験｜算数アタック！</title>
+  <link rel="stylesheet" href="../src/portal.css">
+  <link rel="stylesheet" href="./speed-experiment.css">
+  <script src="./speed-experiment-model.js" defer></script>
+  <script src="./speed-experiment.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header"><div class="shell topbar">
+    <a class="brand" href="../">算数アタック！<small>速さの自由実験</small></a>
+    <a class="secondary" href="../lab/#relation">比例の練習へ</a>
+  </div></header>
+  <main id="main" class="shell se-shell" tabindex="-1">
+    <section id="se-intro">
+      <p class="eyebrow">MANABITANE｜動かして 確かめる</p>
+      <h1>速さ・道のり・時間の 自由実験</h1>
+      <p>1秒ごとに、どれだけ進む？ 動く図とグラフを見くらべよう。</p>
+    </section>
+    <section id="se-stage" aria-label="速さの実験">
+      <div class="se-top">
+        <div id="se-topics" class="se-options" role="group" aria-label="実験の種類"></div>
+        <button id="se-project" type="button" class="secondary" aria-pressed="false">大型表示</button>
+      </div>
+      <div class="se-layout">
+        <section class="se-panel se-settings" aria-labelledby="se-conditions-heading">
+          <h2 id="se-conditions-heading">① 条件を 変える</h2>
+          <p class="se-help">m/秒 は「1秒間に進む m」。<br>実験の間は、同じ速さで進むよ。</p>
+          <div id="se-controls"></div>
+          <p id="se-given"></p>
+          <div class="se-options">
+            <button id="se-example" type="button">見本に 戻す</button>
+            <button id="se-undo" type="button" disabled>条件を 1つ戻す</button>
+          </div>
+        </section>
+        <section class="se-panel se-observation" aria-labelledby="se-observe-heading">
+          <h2 id="se-observe-heading">② 予想して 時間を 動かす</h2>
+          <div class="se-timeline">
+            <div class="se-time-label"><label for="se-time">経過した時間</label><output id="se-time-output" for="se-time" aria-live="off">0 秒</output></div>
+            <input id="se-time" type="range" min="0" max="100" value="0" step="1" aria-describedby="se-time-help">
+            <p id="se-time-help" class="se-help">つまみは0.1秒ずつ。左右の矢印キーでも動かせます。</p>
+            <div class="se-transport">
+              <button id="se-reset" type="button">はじめから</button>
+              <button id="se-step-back" type="button">1秒 戻す</button>
+              <button id="se-play" type="button" class="primary" aria-pressed="false">再生</button>
+              <button id="se-step-forward" type="button">1秒 進む</button>
+            </div>
+          </div>
+          <p id="se-caption" role="status" aria-atomic="true"></p>
+          <div class="se-figures">
+            <figure>
+              <h3>今いる位置</h3>
+              <div id="se-track"></div>
+              <figcaption>0 mはAの出発点。右へ進むと、位置の数が大きくなるよ。</figcaption>
+            </figure>
+            <figure>
+              <h3>時間と位置のグラフ</h3>
+              <div id="se-graph"></div>
+              <figcaption>横：経過した時間 ／ 縦：今いる位置。動かした時刻まで線がのびるよ。</figcaption>
+            </figure>
+          </div>
+          <div class="se-legend" aria-label="図の見分け方"><span class="se-a">● A：丸・実線</span><span class="se-b" id="se-b-legend">▲ B：三角・破線</span></div>
+          <div id="se-readouts" class="se-readouts"></div>
+          <p id="se-position-note" class="se-help"></p>
+          <div class="se-answer-head">
+            <h2>③ 式で 確かめる</h2>
+            <div class="se-options">
+              <button id="se-reveal" type="button" class="primary" aria-controls="se-result">式を 表示する</button>
+              <button id="se-hide" type="button" aria-controls="se-result" hidden>もう一度 予想する</button>
+            </div>
+          </div>
+          <section id="se-result" aria-labelledby="se-result-title" hidden>
+            <h3 id="se-result-title">今の道のり</h3>
+            <strong id="se-answer"></strong>
+            <div id="se-equations"></div>
+          </section>
+        </section>
+      </div>
+    </section>
+    <details id="se-notes" class="guide">
+      <summary>先生・保護者の方へ</summary>
+      <p>1人の移動では、時間・道のり・速さの3つの関係を確かめます。出会いでは2人の道のりの和、追いつきでは道のりの差に着目します。2人は同時に動き始め、観察中は速さも向きも変わりません。追いつきのAは後ろから進みます。</p>
+      <p>グラフは「道のり」ではなく「Aの出発点からの位置」を表します。左へ進むBの位置の値は減りますが、Bの進んだ道のりは増えます。色に加えて、A・Bの文字、丸・三角、実線・破線で区別しています。各モード内では図とグラフの縮尺を固定しています。</p>
+      <p>出会う・追いつく瞬間で実験を一時停止します。Aの速さがB以下のときは20秒間を観察し、追いつかない理由を速さの関係から説明します。再生は実時間と同じ進み方です。動きを減らす設定の端末でも自動再生せず、時間送りやつまみだけで学べます。</p>
+      <p>自由実験は保存・送信・採点を行いません。大型表示は画面内表示で、Escキーでも戻れます。</p>
+      <p class="se-note-links"><a class="secondary" href="./ratio-experiment.html">割合・比の自由実験へ</a><a class="secondary" href="../lab/#relation">比例・反比例の練習へ</a><a class="secondary" href="./">学び方ガイドへ</a></p>
+    </details>
+    <noscript>JavaScriptを有効にしてください。</noscript>
+  </main>
+</body>
+</html>

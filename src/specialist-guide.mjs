@@ -1,0 +1,4 @@
+export function renderSpecialists(c){
+ const e=v=>String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ return `<details class="guide" id="specialist-guide"><summary>先生・保護者の方へ：関連する専門アプリ（確認中）</summary><p>本番での起動確認・児童向け掲載の承認を行う前の連携候補です。ポータルと各アプリの学習記録は共有されません。</p><div class="guide-choice-grid">${(c.specialistApps||[]).map(a=>`<article class="guide-choice" data-specialist-id="${e(a.id)}"><span class="lesson-preview" aria-hidden="true">${e(a.preview)}</span><strong>${e(a.name)}</strong><span>${e(a.purpose)}</span><span class="micro">${e(a.note)}</span><a class="secondary" href="https://github.com/${e(a.repo)}" target="_blank" rel="noopener">リポジトリを確認</a>${a.url?`<a class="secondary" href="${e(a.url)}" target="_blank" rel="noopener">記載された公開先を確認</a>`:""}</article>`).join("")}</div></details>`;
+}
