@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "release": "math-portal-v3",
+  "verifiedAt": "2026-12-12T03:12:12Z",
+  "timezone": "Asia/Tokyo",
+  "productionUrl": "https://manabitane.jp/math-portal/",
+  "sourceHead": "c775982f016760128119faffa2bf98a66be32b2e",
+  "mainBefore": "60054ec1fea102d6c2e601af46b2f7a23296446f",
+  "mergeCommit": "16e0924c16a876f2713132d639ce6ff381ccd7e3",
+  "pullRequest": 2,
+  "qualityRun": {
+    "id": 48918349603,
+    "conclusion": "success",
+    "successfulJobs": 7,
+    "nodeTests": 225
+  },
+  "pagesRun": {
+    "id": 48923163275,
+    "conclusion": "success"
+  },
+  "httpAssets": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/index.html",
+      "type": "text/html",
+      "bytes": 215274,
+      "matchesSource": true,
+      "sha256": "3ff80c23a76f4675aa39cf1dbca9cd110d4a0030269c57560e255159a8e66833"
+    },
+    {
+      "path": "guide/index.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/index.html",
+      "type": "text/html",
+      "bytes": 21079,
+      "matchesSource": true,
+      "sha256": "62c7ec6f484ce9422beaa9170fd115e2044adf793eb5c5e3bfba0ed008c7ee17"
+    },
+    {
+      "path": "guide/geometry-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/geometry-experiment.html",
+      "type": "text/html",
+      "bytes": 3373,
+      "matchesSource": true,
+      "sha256": "11436ef2882faaf386d32041af1a6a5a1844acf00520de5af7c42e8fa6a6625a"
+    },
+    {
+      "path": "guide/area-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/area-experiment.html",
+      "type": "text/html",
+      "bytes": 2951,
+      "matchesSource": true,
+      "sha256": "35fefb1c580960a8a2f39c158cb38f137996ffecb3578cd3bb8ac16851c26b0f"
+    },
+    {
+      "path": "guide/volume-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/volume-experiment.html",
+      "type": "text/html",
+      "bytes": 3328,
+      "matchesSource": true,
+      "sha256": "c7eb707f136c2e6c362957babdc2af9c042ab5a21ecaa879a568eff863fdb461"
+    },
+    {
+      "path": "guide/water-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/water-experiment.html",
+      "type": "text/html",
+      "bytes": 3359,
+      "matchesSource": true,
+      "sha256": "e6fb8659a4f0262fc6082c35116f0ca4b8187ef5549d6b0839499e18a5c83489"
+    },
+    {
+      "path": "guide/net-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/net-experiment.html",
+      "type": "text/html",
+      "bytes": 3844,
+      "matchesSource": true,
+      "sha256": "7af98f30a09f106be0095920918febd1b42538858b0e5883e252829244c37eab"
+    },
+    {
+      "path": "guide/cut-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/cut-experiment.html",
+      "type": "text/html",
+      "bytes": 3642,
+      "matchesSource": true,
+      "sha256": "66d954e473e2a273e548e6b58e7168977aec47b004c8d0b643f0fe37e21ffdf7"
+    },
+    {
+      "path": "guide/fraction-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/fraction-experiment.html",
+      "type": "text/html",
+      "bytes": 3059,
+      "matchesSource": true,
+      "sha256": "5e717e7d712b3fb768d131c4ed739b68d144884c502bff203f49082ade7a1beb"
+    },
+    {
+      "path": "guide/ratio-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/ratio-experiment.html",
+      "type": "text/html",
+      "bytes": 3056,
+      "matchesSource": true,
+      "sha256": "a681d70006df43ca0d64155cef1503593eb952d2c0fe97f14dfadd155cdcf0e7"
+    },
+    {
+      "path": "guide/speed-experiment.html",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/speed-experiment.html",
+      "type": "text/html",
+      "bytes": 6243,
+      "matchesSource": true,
+      "sha256": "e3fb0e30dc615570c3242f7e65f74242f53e64903b31f3265541f4ac26b566e6"
+    },
+    {
+      "path": "guide/speed-experiment-model.js",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/speed-experiment-model.js",
+      "type": "application/javascript",
+      "bytes": 3503,
+      "matchesSource": true,
+      "sha256": "39e2bbbfae8ab9c03e746bd7674a70fe479ac9c1eb7589cc130febd25e267f4f"
+    },
+    {
+      "path": "guide/speed-experiment.js",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/speed-experiment.js",
+      "type": "application/javascript",
+      "bytes": 16792,
+      "matchesSource": true,
+      "sha256": "a59173d7c4918d81938221aa94b37f9280d9e85bb1a4ed5d627e93cf15c387e5"
+    },
+    {
+      "path": "guide/speed-experiment.css",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/guide/speed-experiment.css",
+      "type": "text/css",
+      "bytes": 5578,
+      "matchesSource": true,
+      "sha256": "8e4464e1cfad932f1d880c2803cb16ea3d9b0c65c6f1100dc4f779b10bf9da86"
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "url": "https://manabitane.jp/math-portal/sw.js",
+      "type": "application/javascript",
+      "bytes": 10162,
+      "matchesSource": true,
+      "sha256": "4f71b7c56ff3c8fbf10635ea76bb37746bc1a4cc993134d2fbe3e1bfc76de3cd"
+    }
+  ],
+  "browserObservations": {
+    "surface": "cloud-chrome",
+    "productionNavigation": [
+      "https://manabitane.jp/math-portal/",
+      "https://manabitane.jp/math-portal/guide/",
+      "https://manabitane.jp/math-portal/guide/speed-experiment.html"
+    ],
+    "meeting": {
+      "gapMeters": 12,
+      "speedAMetersPerSecond": 2,
+      "speedBMetersPerSecond": 3,
+      "seconds": 2.4,
+      "positionAMeters": 4.8,
+      "positionBMeters": 4.8,
+      "distanceBMeters": 7.2,
+      "gapAtStopMeters": 0
+    },
+    "catching": {
+      "gapMeters": 24,
+      "speedAMetersPerSecond": 3,
+      "speedBMetersPerSecond": 2,
+      "seconds": 24,
+      "positionAMeters": 72,
+      "positionBMeters": 72,
+      "distanceBMeters": 48,
+      "gapAtStopMeters": 0
+    },
+    "offlinePrepareButtonEnabled": true,
+    "productionOfflineRegistrationPerformed": false,
+    "productionNetworkDisconnectionPerformed": false
+  },
+  "scope": {
+    "actualLearnerDataAccessed": false,
+    "dataMigrationPerformed": false,
+    "officialCatalogChanged": false,
+    "generatedVideoBinariesPublished": false
+  },
+  "followUp": [
+    "physical-device-touch",
+    "screen-reader",
+    "classroom-content-review",
+    "physical-print-scale",
+    "production-offline-update-path",
+    "publication-state-copy"
+  ]
+}
